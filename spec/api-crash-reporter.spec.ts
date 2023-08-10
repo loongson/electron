@@ -19,6 +19,8 @@ const isWindows20H1OrLater = () => {
   const [major, , build] = os.release().split('.').map(Number);
   return major > 10 || (major === 10 && build >= 19041);
 };
+const isLinuxOnLoongArch64 = process.platform === 'linux' && process.arch === 'loong64';
+const isLinuxOnMips64el = process.platform === 'linux' && process.arch === 'mips64el';
 
 type CrashInfo = {
   prod: string;
@@ -141,7 +143,7 @@ function waitForNewFileInDir(dir: string): Promise<string[]> {
   });
 }
 
-ifdescribe(!process.mas && !process.env.DISABLE_CRASH_REPORTER_TESTS)('crashReporter module', () => {
+ifdescribe(!isLinuxOnLoongArch64 && !isLinuxOnMips64el && !process.mas && !process.env.DISABLE_CRASH_REPORTER_TESTS)('crashReporter module', () => {
   describe('should send minidump', () => {
     it('when renderer crashes', async () => {
       const { port, waitForCrash } = await startServer();

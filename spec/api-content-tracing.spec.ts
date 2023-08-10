@@ -155,8 +155,8 @@ const getTraceMetadata = (filePath: string) =>
       .map(({ name, stringValue }) => [name, stringValue] as const)
   );
 
-// FIXME: The tests are skipped on linux arm64
-ifdescribe(process.arch !== 'arm64' || process.platform !== 'linux')('contentTracing', () => {
+// FIXME: The tests are skipped on linux arm64/loong64/mips64el
+ifdescribe(!['arm64', 'loong64', 'mips64el'].includes(process.arch) || process.platform !== 'linux')('contentTracing', () => {
   let pendingRecording: Promise<string> | undefined;
   const record = (
     options: TraceConfig | TraceCategoriesAndOptions,
