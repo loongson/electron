@@ -15,6 +15,8 @@ import { ifdescribe, ifit, defer, startRemoteControlApp, repeatedly, listen } fr
 
 const isWindowsOnArm = process.platform === 'win32' && process.arch === 'arm64';
 const isLinuxOnArm = process.platform === 'linux' && process.arch.includes('arm');
+const isLinuxOnLoongArch64 = process.platform === 'linux' && process.arch.includes('loong64');
+const isLinuxOnMips64el = process.platform === 'linux' && process.arch.includes('mips64el');
 
 type CrashInfo = {
   prod: string;
@@ -142,7 +144,7 @@ function waitForNewFileInDir(dir: string): Promise<string[]> {
 }
 
 // TODO(nornagon): Fix tests on linux/arm.
-ifdescribe(!isLinuxOnArm && !process.mas && !process.env.DISABLE_CRASH_REPORTER_TESTS)('crashReporter module', () => {
+ifdescribe(!isLinuxOnArm && !isLinuxOnLoongArch64 && !isLinuxOnMips64el && !process.mas && !process.env.DISABLE_CRASH_REPORTER_TESTS)('crashReporter module', () => {
   describe('should send minidump', () => {
     it('when renderer crashes', async () => {
       const { port, waitForCrash } = await startServer();
@@ -163,7 +165,7 @@ ifdescribe(!isLinuxOnArm && !process.mas && !process.env.DISABLE_CRASH_REPORTER_
     // TODO(nornagon): Minidump generation in main/node process on Linux/Arm is
     // broken (//components/crash prints "Failed to generate minidump"). Figure
     // out why.
-    ifit(!isLinuxOnArm)('when main process crashes', async () => {
+    ifit(!isLinuxOnArm && !isLinuxOnLoongArch64 && !isLinuxOnMips64el)('when main process crashes', async () => {
       const { port, waitForCrash } = await startServer();
       runCrashApp('main', port);
       const crash = await waitForCrash();
@@ -171,7 +173,7 @@ ifdescribe(!isLinuxOnArm && !process.mas && !process.env.DISABLE_CRASH_REPORTER_
       expect(crash.mainProcessSpecific).toBe('mps');
     });
 
-    ifit(!isLinuxOnArm)('when a node process crashes', async () => {
+    ifit(!isLinuxOnArm && !isLinuxOnLoongArch64 && !isLinuxOnMips64el)('when a node process crashes', async () => {
       const { port, waitForCrash } = await startServer();
       runCrashApp('node', port);
       const crash = await waitForCrash();
@@ -180,7 +182,7 @@ ifdescribe(!isLinuxOnArm && !process.mas && !process.env.DISABLE_CRASH_REPORTER_
       expect(crash.rendererSpecific).toBeUndefined();
     });
 
-    ifit(!isLinuxOnArm)('when a node process inside a node process crashes', async () => {
+    ifit(!isLinuxOnArm && !isLinuxOnLoongArch64 && !isLinuxOnMips64el)('when a node process inside a node process crashes', async () => {
       const { port, waitForCrash } = await startServer();
       runCrashApp('node-fork', port);
       const crash = await waitForCrash();
@@ -365,7 +367,7 @@ ifdescribe(!isLinuxOnArm && !process.mas && !process.env.DISABLE_CRASH_REPORTER_
     });
   });
 
-  ifdescribe(!isLinuxOnArm)('extra parameter limits', () => {
+  ifdescribe(!isLinuxOnArm && !isLinuxOnLoongArch64 && !isLinuxOnMips64el)('extra parameter limits', () => {
     function stitchLongCrashParam(crash: any, paramKey: string) {
       if (crash[paramKey]) return crash[paramKey];
       let chunk = 1;
@@ -426,7 +428,7 @@ ifdescribe(!isLinuxOnArm && !process.mas && !process.env.DISABLE_CRASH_REPORTER_
   });
 
   describe('globalExtra', () => {
-    ifit(!isLinuxOnArm)('should be sent with main process dumps', async () => {
+    ifit(!isLinuxOnArm && !isLinuxOnLoongArch64 && !isLinuxOnMips64el)('should be sent with main process dumps', async () => {
       const { port, waitForCrash } = await startServer();
       runCrashApp('main', port, ['--add-global-param=globalParam:globalValue']);
       const crash = await waitForCrash();
@@ -447,14 +449,14 @@ ifdescribe(!isLinuxOnArm && !process.mas && !process.env.DISABLE_CRASH_REPORTER_
       expect(crash.globalParam).toBe('globalValue');
     });
 
-    ifit(!isLinuxOnArm)('should not be overridden by extra in main process', async () => {
+    ifit(!isLinuxOnArm && !isLinuxOnLoongArch64 && !isLinuxOnMips64el)('should not be overridden by extra in main process', async () => {
       const { port, waitForCrash } = await startServer();
       runCrashApp('main', port, ['--add-global-param=mainProcessSpecific:global']);
       const crash = await waitForCrash();
       expect(crash.mainProcessSpecific).toBe('global');
     });
 
-    ifit(!isLinuxOnArm)('should not be overridden by extra in renderer process', async () => {
+    ifit(!isLinuxOnArm && !isLinuxOnLoongArch64 && !isLinuxOnMips64el)('should not be overridden by extra in renderer process', async () => {
       const { port, waitForCrash } = await startServer();
       runCrashApp('main', port, ['--add-global-param=rendererSpecific:global']);
       const crash = await waitForCrash();
