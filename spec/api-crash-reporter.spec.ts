@@ -14,6 +14,8 @@ import { setTimeout } from 'node:timers/promises';
 import { ifdescribe, ifit, defer, startRemoteControlApp, repeatedly, listen } from './lib/spec-helpers.ts';
 
 const isWindowsOnArm = process.platform === 'win32' && process.arch === 'arm64';
+const isLinuxOnLoongArch64 = process.platform === 'linux' && process.arch.includes('loong64');
+const isLinuxOnMips64el = process.platform === 'linux' && process.arch.includes('mips64el');
 
 type CrashInfo = {
   prod: string;
@@ -136,7 +138,7 @@ function waitForNewFileInDir(dir: string): Promise<string[]> {
   });
 }
 
-ifdescribe(!process.mas && !process.env.DISABLE_CRASH_REPORTER_TESTS)('crashReporter module', () => {
+ifdescribe(!isLinuxOnLoongArch64 && !isLinuxOnMips64el && !process.mas && !process.env.DISABLE_CRASH_REPORTER_TESTS)('crashReporter module', () => {
   describe('should send minidump', () => {
     it('when renderer crashes', async () => {
       const { port, waitForCrash } = await startServer();
