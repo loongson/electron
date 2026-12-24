@@ -22,3 +22,6 @@ cherry-pick-13ed848ed4a0.patch
 skpath_increase_generationid_to_64_bits.patch
 cherry-pick-747cf654ed6f.patch
 cherry-pick-886e42fda116.patch
+skia_remove_clang_musttail_for_mips64el.patch
+skia_fix_loongarch64_build.patch
+loongarch_do_not_call_lasx_init_when_lsx_is_disabled.patch
