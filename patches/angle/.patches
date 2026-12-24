@@ -42,3 +42,4 @@ vulkan_fix_uninitialized_gpu_memory_leak_in_reinitimageasrenderable.patch
 vulkan_fix_uaf_in_vertexarrayvk.patch
 cherry-pick-c5bf49e78850.patch
 cherry-pick-9ff9cd9a543b.patch
+angle_try_egl_platform_x11_and_surfaceless_for_loonggpu.patch
