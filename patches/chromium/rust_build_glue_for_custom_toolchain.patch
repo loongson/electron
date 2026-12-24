@@ -1,0 +1,58 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Tue, 24 Nov 2026 02:05:18 +0000
+Subject: [PATCH 13/16] rust: Rust 1.99 compatibility fixes for LoongArch
+
+diff --git a/build/rust/gni_impl/filter_clang_args.py b/build/rust/gni_impl/filter_clang_args.py
+index ddbc35bcae478..caedb6d9de8f7 100644
+--- a/build/rust/gni_impl/filter_clang_args.py
++++ b/build/rust/gni_impl/filter_clang_args.py
+@@ -27,6 +27,20 @@ def filter_clang_args(clangargs):
+           i += 2
+       elif args[i] == '-ftime-trace':
+         pass
++      # Sanitizer-related flags are irrelevant when libclang only parses
++      # headers, and older libclang (e.g. the LoongArch ABI 1.0 LLVM 22)
++      # does not know some of the newer -fsanitize-* spellings.
++      elif (args[i].startswith('-fsanitize=') or
++            args[i].startswith('-fsanitize-trap=') or
++            args[i].startswith('-fsanitize-ignore-for-') or
++            args[i].startswith('-fsanitize-ignorelist=') or
++            args[i] == '-fno-sanitize-ignorelist'):
++        pass
++      # Flags added by newer Chromium LLVM (23) that the LoongArch ABI 1.0
++      # LLVM 20/22 driver does not know. They have no effect on parsing.
++      elif args[i] in ('-fdiagnostics-show-inlining-chain',
++                       '-fno-lifetime-dse'):
++        pass
+       else:
+         yield args[i]
+       i += 1
+diff --git a/build/rust/gni_impl/rustc_wrapper.py b/build/rust/gni_impl/rustc_wrapper.py
+index f1f3276e61448..139ce1d9f8566 100755
+--- a/build/rust/gni_impl/rustc_wrapper.py
++++ b/build/rust/gni_impl/rustc_wrapper.py
+@@ -124,6 +124,14 @@ def remove_lib_suffix_from_extern_args(text):
+   return text
+ 
+ 
++def convert_linker_l_args(arg):
++  """Rustc parses `-lNAME`; the linker form `-l:filename` has an empty NAME and
++  is rejected by newer rustc. Pass it through to the linker instead."""
++  if arg.startswith("-l:"):
++    return "-Clink-arg=" + arg
++  return arg
++
++
+ def remove_gn_escaping_from_rsp_args(arg):
+   """Remove GN escaping from the `arg`. """
+ 
+@@ -377,6 +385,8 @@ def main():
+     # undesirable.  See also https://crbug.com/498216362#comment9
+     rsp_args = [remove_lib_suffix_from_extern_args(arg) for arg in rsp_args]
+     rustc_args = [remove_lib_suffix_from_extern_args(arg) for arg in rustc_args]
++  rsp_args = [convert_linker_l_args(arg) for arg in rsp_args]
++  rustc_args = [convert_linker_l_args(arg) for arg in rustc_args]
+   rsp_args = [remove_gn_escaping_from_rsp_args(arg) for arg in rsp_args]
+   rsp_args = _ExpandNestedRustStyleRspFiles(rsp_args)
+   out_rsp = str(args.rsp) + ".rust"

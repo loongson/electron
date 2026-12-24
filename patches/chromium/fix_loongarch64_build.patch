@@ -1,0 +1,194 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Fri, 10 Apr 2026 09:37:51 +0000
+Subject: [PATCH 09/16] Fix LoongArch64 build
+
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+index 537694da1276f..c7864f525e93d 100644
+--- a/build/config/compiler/BUILD.gn
++++ b/build/config/compiler/BUILD.gn
+@@ -284,8 +284,8 @@ assert(is_bot ||
+ #
+ # Since this is referenced both when passing the file and when deciding which
+ # warnings to enable, store it in a separate variable here.
+-use_clang_warning_suppression_file =
+-    is_clang && clang_warning_suppression_file != ""
++use_clang_warning_suppression_file = false
++#    is_clang && clang_warning_suppression_file != ""
+ 
+ # default_include_dirs ---------------------------------------------------------
+ #
+@@ -576,11 +576,15 @@ config("compiler") {
+   if (is_clang) {
+     # Flags for diagnostics.
+     cflags += [ "-fcolor-diagnostics" ]
+-    if (!is_win) {
+-      cflags += [ "-fdiagnostics-show-inlining-chain" ]
+-    } else {
+-      # Combine after https://github.com/llvm/llvm-project/pull/192241
+-      cflags += [ "/clang:-fdiagnostics-show-inlining-chain" ]
++    # The LoongArch ABI 1.0 LLVM 20/22 toolchain does not know this
++    # LLVM 23 flag. It only affects diagnostics.
++    if (clang_version == "23") {
++      if (!is_win) {
++        cflags += [ "-fdiagnostics-show-inlining-chain" ]
++      } else {
++        # Combine after https://github.com/llvm/llvm-project/pull/192241
++        cflags += [ "/clang:-fdiagnostics-show-inlining-chain" ]
++      }
+     }
+     if (diagnostics_print_source_range_info && !is_win) {
+       cflags += [ "-fdiagnostics-print-source-range-info" ]
+@@ -615,7 +619,7 @@ config("compiler") {
+     # The performance improvement does not seem worth the risk. See
+     # https://crbug.com/484082200 for background and https://crrev.com/c/7593035
+     # for discussion.
+-    if (!is_wasm) {
++    if (!is_wasm && clang_version == "23") {
+       cflags += [ "-fno-lifetime-dse" ]
+     }
+ 
+@@ -660,7 +664,8 @@ config("compiler") {
+     # TODO(crbug.com/376278218): This causes segfault on Linux ARM builds.
+     # It also causes segfault on Linux s390x:
+     # https://github.com/llvm/llvm-project/issues/149511
+-    if (is_linux && use_lld && current_cpu != "arm" && current_cpu != "s390x") {
++    if (is_linux && use_lld && current_cpu != "arm" && current_cpu != "s390x" &&
++        current_cpu != "mips64el") {
+       cflags += [ "-Wa,--crel,--allow-experimental-crel" ]
+     }
+   }
+@@ -1339,6 +1344,9 @@ config("compiler_cpu_abi") {
+   ldflags = cpu_abi_ldflags
+   defines = cpu_abi_defines
+   asmflags = cflags
++  if (current_cpu == "mips64el") {
++    rustflags = [ "-Cllvm-args=-mips-jalr-reloc=false" ]
++  }
+ }
+ 
+ # This provides options to tweak code generation that are necessary
+@@ -1929,7 +1937,6 @@ config("default_warnings") {
+       "-Wno-nontrivial-memcall",
+ 
+       # TODO(crbug.com/432275627): Fix and re-enable.
+-      "-Wno-uninitialized-const-pointer",
+ 
+       # TODO(crbug.com/495753203): Fix and re-enable.
+       "-Wno-unused-but-set-global",
+@@ -1974,7 +1981,7 @@ config("default_warnings") {
+       # https://clang.llvm.org/docs/DiagnosticsReference.html#wunique-object-duplication
+       # If you still have trouble resolving it, file a bug asking for advice in
+       # the Chromium > Tools > LLVM component, and cc dloehr and thakis.
+-      cflags_cc += [ "-Wunique-object-duplication" ]
++      cflags_cc += []
+     }
+ 
+     if (is_wasm) {
+@@ -2316,7 +2323,6 @@ config("thin_archive") {
+     # archives.
+     arflags = [
+       "-T",
+-      "-S",
+     ]
+   } else if (is_win && use_lld) {
+     arflags = [ "/llvmlibthin" ]
+@@ -2374,7 +2380,7 @@ config("wglobal_constructors") {
+ config("unnecessary_virtual_specifier_warning") {
+   cflags = []
+   if (is_chromeos) {
+-    cflags += [ "-Wno-unnecessary-virtual-specifier" ]
++    cflags += []
+   }
+ }
+ 
+diff --git a/build/toolchain/gcc_toolchain.gni b/build/toolchain/gcc_toolchain.gni
+index 1f434d4ead440..54ba1c18337b2 100644
+--- a/build/toolchain/gcc_toolchain.gni
++++ b/build/toolchain/gcc_toolchain.gni
+@@ -443,9 +443,13 @@ template("single_gcc_toolchain") {
+       tocfile = sofile + ".TOC"
+ 
+       soname_flag = ""
++      start_group_flag = ""
++      end_group_flag = ""
+       if (current_os != "aix") {
+         # -soname flag is not available on aix ld
+         soname_flag = "-Wl,-soname=\"$soname\""
++        start_group_flag = "-Wl,--start-group"
++        end_group_flag = "-Wl,--end-group "
+       }
+       if (use_mold_separate_debug_file) {
+         main_so_file = sofile
+@@ -458,7 +462,7 @@ template("single_gcc_toolchain") {
+         # TODO(40208899): See if it adding --detach for local builds helps.
+         link_command += "\"-Wl,--separate-debug-file=$sofile_with_symbols\" -Wl,--no-detach "
+       }
+-      link_command += "@\"$rspfile\" {{rlibs}}"
++      link_command += "@\"$rspfile\" $start_group_flag {{rlibs}} $end_group_flag "
+ 
+       # Generate a map file to be used for binary size analysis.
+       # Map file adds ~10% to the link time on a z620.
+@@ -654,7 +658,7 @@ template("single_gcc_toolchain") {
+       # We need to specify link groups, at least, for single pass linkers. I.e.
+       # Rust libraries are alpha-sorted instead of by dependencies so they fail
+       # to link if not properly ordered or grouped.
+-      link_command += "$start_group_flag @\"$rspfile\" $end_group_flag {{solibs}} {{libs}} $start_group_flag {{rlibs}} $end_group_flag"
++      link_command += "$start_group_flag @\"$rspfile\" {{solibs}} {{libs}} {{rlibs}} $end_group_flag"
+ 
+       # Generate a map file to be used for binary size analysis.
+       # Map file adds ~10% to the link time on a z620.
+@@ -1010,6 +1014,12 @@ template("clang_toolchain") {
+ 
+     cc = "${prefix}/clang"
+     cxx = "${prefix}/clang++"
++    if (clang_cc_path != "") {
++      cc = clang_cc_path
++    }
++    if (clang_cxx_path != "") {
++      cxx = clang_cxx_path
++    }
+     ld = cxx
+     readelf = "${prefix}/llvm-readelf"
+     ar = "${prefix}/llvm-ar"
+diff --git a/build/toolchain/toolchain.gni b/build/toolchain/toolchain.gni
+index 17d08eb0fa66e..52cc0b5466557 100644
+--- a/build/toolchain/toolchain.gni
++++ b/build/toolchain/toolchain.gni
+@@ -41,7 +41,7 @@ declare_args() {
+ }
+ 
+ declare_args() {
+-  clang_version = "23"
++  clang_version = "20"
+ }
+ 
+ # Extension for shared library files (including leading dot).
+diff --git a/pdf/pdfium/pdfium_api_wrappers.cc b/pdf/pdfium/pdfium_api_wrappers.cc
+index 2ac530f59e42e..52884b2991b76 100644
+--- a/pdf/pdfium/pdfium_api_wrappers.cc
++++ b/pdf/pdfium/pdfium_api_wrappers.cc
+@@ -190,7 +190,7 @@ std::u16string GetPageObjectMarkName(FPDF_PAGEOBJECTMARK mark) {
+ 
+   // Number of characters, including the NUL.
+   const size_t expected_size = base::checked_cast<size_t>(buflen_bytes / 2);
+-  PDFiumAPIStringBufferAdapter adapter(&name, expected_size,
++  internal::PDFiumAPIStringBufferAdapter<std::u16string> adapter(&name, expected_size,
+                                        /*check_expected_size=*/true);
+   unsigned long actual_buflen_bytes = 0;  // NOLINT(runtime/int)
+   bool result =
+diff --git a/third_party/simdutf/simdutf.h b/third_party/simdutf/simdutf.h
+index a7a27a6697988..5b421a32b1bbe 100644
+--- a/third_party/simdutf/simdutf.h
++++ b/third_party/simdutf/simdutf.h
+@@ -874,8 +874,8 @@ struct simdutf_riscv_hwprobe {
+ #if defined(__loongarch__) && defined(__linux__)
+   #include <sys/auxv.h>
+ // bits/hwcap.h
+-// #define HWCAP_LOONGARCH_LSX             (1 << 4)
+-// #define HWCAP_LOONGARCH_LASX            (1 << 5)
++ #define HWCAP_LOONGARCH_LSX             (1 << 4)
++ #define HWCAP_LOONGARCH_LASX            (1 << 5)
+ #endif
+ 
+ namespace simdutf {

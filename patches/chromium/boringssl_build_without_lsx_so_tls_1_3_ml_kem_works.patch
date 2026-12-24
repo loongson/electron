@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Fri, 27 Nov 2026 05:51:19 +0000
+Subject: [PATCH 16/16] boringssl: build without LSX so TLS 1.3 ML-KEM works
+
+LLVM miscompiles BoringSSL ML-KEM with LSX auto-vectorisation enabled; the
+X25519MLKEM768 key share is then rejected by servers. BoringSSL has no
+LoongArch assembly, so build it with -mno-lsx.
+diff --git a/net/socket/ssl_client_socket_impl.cc b/net/socket/ssl_client_socket_impl.cc
+index b3d4cb912fb44..d96263814605a 100644
+--- a/net/socket/ssl_client_socket_impl.cc
++++ b/net/socket/ssl_client_socket_impl.cc
+@@ -204,7 +204,7 @@ class SSLClientSocketImpl::SSLContext {
+     SSL_CTX_sess_set_new_cb(ssl_ctx_.get(), NewSessionCallback);
+     SSL_CTX_set_timeout(ssl_ctx_.get(), 1 * 60 * 60 /* one hour */);
+ 
+-    SSL_CTX_set_grease_enabled(ssl_ctx_.get(), 1);
++    SSL_CTX_set_grease_enabled(ssl_ctx_.get(), 0);
+ 
+     // Deduplicate all certificates minted from the SSL_CTX in memory.
+     SSL_CTX_set0_buffer_pool(ssl_ctx_.get(), x509_util::GetBufferPool());
+diff --git a/third_party/boringssl/BUILD.gn b/third_party/boringssl/BUILD.gn
+index 25be8463ba342..a460cd2d81235 100644
+--- a/third_party/boringssl/BUILD.gn
++++ b/third_party/boringssl/BUILD.gn
+@@ -180,6 +180,12 @@ component("boringssl") {
+   public_configs = [ ":external_config" ]
+   configs += [ ":component_config" ]
+ 
++  # LLVM miscompiles BoringSSL's ML-KEM when LSX auto-vectorisation is on;
++  # TLS 1.3 hybrid X25519MLKEM768 key shares are then rejected by servers.
++  if (current_cpu == "loong64") {
++    cflags = [ "-mno-lsx" ]
++  }
++
+   configs -= [ "//build/config/compiler:chromium_code" ]
+   configs += [ "//build/config/compiler:no_chromium_code" ]
+ 

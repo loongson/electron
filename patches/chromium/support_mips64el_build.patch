@@ -1,0 +1,40 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Fri, 10 Apr 2026 09:39:24 +0000
+Subject: [PATCH 10/16] support mips64el build
+
+diff --git a/build/config/clang/BUILD.gn b/build/config/clang/BUILD.gn
+index c38670a24486e..4b2b84c753f4c 100644
+--- a/build/config/clang/BUILD.gn
++++ b/build/config/clang/BUILD.gn
+@@ -198,6 +198,8 @@ template("clang_lib") {
+           _dir = "aarch64-unknown-linux-gnu"
+         } else if (current_cpu == "loong64") {
+           _dir = "loongarch64-unknown-linux-gnu"
++        } else if (current_cpu == "mips64el") {
++          _dir = "mips64el-unknown-linux-gnu"
+         } else if (current_cpu == "riscv64") {
+           _dir = "riscv64-unknown-linux-gnu"
+         } else if (current_cpu == "ppc64") {
+@@ -227,6 +229,8 @@ template("clang_lib") {
+           _suffix = "-aarch64-android"
+         } else if (current_cpu == "riscv64") {
+           _suffix = "-riscv64-android"
++        } else if (current_cpu == "mips64el") {
++          _dir = "mips64el-unknown-linux-gnu"
+         } else {
+           assert(false)  # Unhandled cpu type
+         }
+diff --git a/build/config/rust.gni b/build/config/rust.gni
+index 72565862a4d34..cb36ded884447 100644
+--- a/build/config/rust.gni
++++ b/build/config/rust.gni
+@@ -247,6 +247,8 @@ if (is_linux || is_chromeos) {
+     rust_abi_target = "s390x-unknown-linux-gnu"
+   } else if (current_cpu == "loong64") {
+     rust_abi_target = "loongarch64-unknown-linux-gnu"
++  } else if (current_cpu == "mips64el") {
++    rust_abi_target = "mips64el-unknown-linux-gnuabi64"
+   } else {
+     # Best guess for other future platforms.
+     rust_abi_target = current_cpu + "-unknown-linux-gnu"

@@ -1,0 +1,176 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Fri, 10 Apr 2026 09:12:48 +0000
+Subject: [PATCH 08/16] Remove -mlasx, support 2k3000
+
+diff --git a/gpu/config/software_rendering_list.json b/gpu/config/software_rendering_list.json
+index a7c3a650d5469..06c0ecd23ca72 100644
+--- a/gpu/config/software_rendering_list.json
++++ b/gpu/config/software_rendering_list.json
+@@ -1549,6 +1549,51 @@
+       "features": [
+         "skia_graphite"
+       ]
++    },
++    {
++      "id": 201,
++      "description": "Disable GSGPU in Linux",
++      "os": {
++        "type": "linux"
++      },
++      "vendor_id": "0x0014",
++      "device_id": ["0x7a36"],
++      "multi_gpu_category": "any",
++      "gl_renderer": ".*LoongGPU.*",
++      "features": [
++        "all",
++       {"exceptions": [
++         "accelerated_webgl",
++         "accelerated_webgl2"
++       ]}
++      ]
++    },
++    {
++      "id": 202,
++      "description": "Disable JM GPU in Linux",
++      "os": {
++        "type": "linux"
++      },
++      "vendor_id": "0x0731",
++      "device_id": ["0x7200"],
++      "gl_renderer": ".*MWV206.*",
++      "features": [
++        "all"
++      ]
++    },
++    {
++      "id": 203,
++      "description": "Disable 2k3000 in Linux",
++      "os": {
++        "type": "linux"
++      },
++      "vendor_id": "0x0014",
++      "device_id": ["0x7a46"],
++      "multi_gpu_category": "any",
++      "gl_renderer": ".*LoongGPU.*",
++      "features": [
++        "all"
++      ]
+     }
+   ]
+ }
+diff --git a/skia/BUILD.gn b/skia/BUILD.gn
+index 9b70ea8c924dc..4a5219ad60e68 100644
+--- a/skia/BUILD.gn
++++ b/skia/BUILD.gn
+@@ -6,6 +6,7 @@ import("//build/buildflag_header.gni")
+ import("//build/config/avx512.gni")
+ import("//build/config/compiler/compiler.gni")
+ import("//build/config/features.gni")
++import("//build/config/loongarch64.gni")
+ import("//build/config/freetype/freetype.gni")
+ import("//build/config/rust.gni")
+ import("//build/config/sanitizers/sanitizers.gni")
+@@ -17,6 +18,14 @@ import("//third_party/skia/gn/shared_sources.gni")
+ import("//third_party/skia/modules/pathops/pathops.gni")
+ import("//third_party/skia/modules/skcms/skcms.gni")
+ import("features.gni")
++if (current_cpu == "loong64" && !loongarch64_use_lsx) {
++  # These sources contain explicit LSX intrinsics and require -mlsx.
++  skia_core_sources -= [
++    "//third_party/skia/src/core/SkBitmapProcState_opts_lasx.cpp",
++    "//third_party/skia/src/core/SkBlitRow_opts_lasx.cpp",
++    "//third_party/skia/src/core/SkSwizzler_opts_lasx.cpp",
++  ]
++}
+ 
+ if (current_cpu == "arm") {
+   import("//build/config/arm.gni")
+@@ -163,7 +172,7 @@ config("skia_config") {
+       configs += [ "//third_party/dawn/include/dawn:public" ]
+     }
+   }
+-  if (current_cpu == "loong64") {
++  if (current_cpu == "loong64" && loongarch64_use_lsx) {
+     cflags = [
+       "-mlsx",
+       "-flax-vector-conversions=all",
+@@ -324,7 +333,7 @@ component("skia") {
+       "ext/convolver_neon.cc",
+       "ext/convolver_neon.h",
+     ]
+-  } else if (current_cpu == "loong64") {
++  } else if (current_cpu == "loong64" && loongarch64_use_lsx) {
+     sources += [
+       "ext/convolver_LSX.cc",
+       "ext/convolver_LSX.h",
+@@ -533,7 +542,10 @@ component("skia") {
+ 
+   if (!is_debug) {
+     configs -= [ "//build/config/compiler:default_optimization" ]
+-    configs += [ "//build/config/compiler:optimize_max" ]
++    if (!defined(cflags)) {
++      cflags = []
++    }
++    cflags += [ "-O1" ]
+   }
+ 
+   frameworks = []
+@@ -832,7 +844,12 @@ template("skia_source_set") {
+ 
+     if (!is_debug) {
+       configs -= [ "//build/config/compiler:default_optimization" ]
+-      configs += [ "//build/config/compiler:optimize_max" ]
++      # LLVM 22 (ABI 1.0) crashes/miscompiles in LoongArch LSX DAG selection
++      # at -O2. Use -O1 for Skia code (LSX is mandatory for its sources).
++      if (!defined(cflags)) {
++        cflags = []
++      }
++      cflags += [ "-O1" ]
+     }
+ 
+     configs -= [ "//build/config/compiler:chromium_code" ]
+@@ -955,11 +972,11 @@ if (current_cpu == "x86" || current_cpu == "x64") {
+   }
+ }
+ 
+-if (current_cpu == "loong64") {
++if (current_cpu == "loong64" && loongarch64_use_lsx) {
+   skia_source_set("skia_opts_lasx") {
+     sources = skia_opts.lasx_sources
+     cflags = [
+-      "-mlasx",
++      "-mlsx",
+       "-flax-vector-conversions=all",
+     ]
+     visibility = [ ":skia_opts" ]
+@@ -998,7 +1015,9 @@ skia_source_set("skia_opts") {
+   } else if (current_cpu == "riscv64") {
+     # Conditional and empty body needed to avoid assert() below.
+   } else if (current_cpu == "loong64") {
+-    deps += [ ":skia_opts_lasx" ]
++    if (loongarch64_use_lsx) {
++      deps += [ ":skia_opts_lasx" ]
++    }
+   } else {
+     assert(false, "Unknown cpu target")
+   }
+@@ -1035,7 +1054,7 @@ config("skcms_library_config") {
+   if ((is_linux || is_chromeos) && !is_clang && current_cpu == "arm") {
+     cflags += [ "-mfp16-format=ieee" ]
+   }
+-  if (current_cpu == "loong64") {
++  if (current_cpu == "loong64" && loongarch64_use_lsx) {
+     cflags += [ "-mlsx" ]
+   }
+ 
+@@ -1129,6 +1148,9 @@ if (skia_support_gpu) {
+   skia_source_set("skia_graphite_private") {
+     sources = skia_graphite_sources + skia_graphite_precompile_sources +
+               skia_sksl_graphite_modules_sources
++    # LLVM 22 (ABI 1.0) miscompiles/crashes in LoongArch LSX DAG selection
++    # for parts of Graphite at -O2; -O1 is safe.
++    cflags = [ "-O1" ]
+     if (skia_use_dawn) {
+       sources += skia_graphite_dawn_sources
+     }

@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Tue, 24 Nov 2026 02:05:16 +0000
+Subject: [PATCH 11/16] toolchain: allow separate C and C++ clang paths
+
+diff --git a/build/config/clang/clang.gni b/build/config/clang/clang.gni
+index 48311fbb59664..1b6d219186b00 100644
+--- a/build/config/clang/clang.gni
++++ b/build/config/clang/clang.gni
+@@ -80,6 +80,13 @@ declare_args() {
+ 
+   clang_base_path = default_clang_base_path
+ 
++  # Optional overrides for the C and C++ compilers. Empty means use
++  # "$clang_base_path/bin/clang" and "$clang_base_path/bin/clang++".
++  # They allow mixing compiler versions when a particular ABI 1.0 LLVM
++  # release has a codegen/frontend bug in one language only.
++  clang_cc_path = ""
++  clang_cxx_path = ""
++
+   # Specifies whether or not bitcode should be embedded during compilation. This
+   # is used for creating a MLGO corpus from Chromium in the non-ThinLTO case.
+   clang_embed_bitcode = false
