@@ -1,0 +1,100 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Mingtao Zhou <zhoumingtao@loongson.cn>
+Date: Tue, 3 Jan 2023 09:24:19 +0000
+Subject: [PATCH] add support loongarch64 abi 1.0
+
+support abi 1.0
+diff --git a/linux_syscall_support.h b/linux_syscall_support.h
+index af7d2dd..ace285c 100644
+--- a/linux_syscall_support.h
++++ b/linux_syscall_support.h
+@@ -88,7 +88,7 @@
+ #if (defined(__i386__) || defined(__x86_64__) || defined(__ARM_ARCH_3__) ||   \
+      defined(__mips__) || defined(__PPC__) || defined(__ARM_EABI__) || \
+      defined(__aarch64__) || defined(__s390__) || defined(__e2k__) ||  \
+-     (defined(__riscv) && __riscv_xlen == 64) || defined(__loongarch_lp64))  \
++     (defined(__riscv) && __riscv_xlen == 64) || defined(__loongarch64))  \
+   && (defined(__linux) || defined(__ANDROID__))
+ 
+ #ifndef SYS_CPLUSPLUS
+@@ -310,7 +310,7 @@ struct kernel_old_sigaction {
+ } __attribute__((packed,aligned(4)));
+ #elif (defined(__mips__) && _MIPS_SIM == _MIPS_SIM_ABI32)
+   #define kernel_old_sigaction kernel_sigaction
+-#elif defined(__aarch64__) || defined(__riscv) || defined(__loongarch_lp64)
++#elif defined(__aarch64__) || defined(__riscv) || defined(__loongarch64)
+   // No kernel_old_sigaction defined for arm64 riscv and loongarch64.
+ #endif
+ 
+@@ -323,7 +323,7 @@ struct kernel_old_sigaction {
+  * actual number of signals is obviously the same, but the constants
+  * differ by one.
+  */
+-#ifdef __mips__
++#if defined(__mips__) || defined(__loongarch64)
+ #define KERNEL_NSIG 128
+ #else
+ #define KERNEL_NSIG  64
+@@ -350,7 +350,7 @@ struct kernel_sigaction {
+     void             (*sa_sigaction_)(int, siginfo_t *, void *);
+   };
+   unsigned long      sa_flags;
+-#if !defined(__riscv) && !defined(__loongarch_lp64)
++#if !defined(__riscv)
+   void               (*sa_restorer)(void);
+ #endif
+   struct kernel_sigset_t sa_mask;
+@@ -602,7 +602,7 @@ struct kernel_stat {
+   kernel_blkcnt_t    st_blocks;
+   int                st_pad4[14];
+ };
+-#elif defined(__aarch64__) || defined(__riscv) || defined(__loongarch_lp64)
++#elif defined(__aarch64__) || defined(__riscv) || defined(__loongarch64)
+ typedef long kernel_blkcnt_t;
+ typedef int kernel_blksize_t;
+ typedef unsigned long kernel_dev_t;
+@@ -1253,7 +1253,7 @@ struct kernel_statx {
+ #define __NR_getrandom          (__NR_SYSCALL_BASE + 384)
+ #endif
+ /* End of ARM 3/EABI definitions                                             */
+-#elif defined(__aarch64__) || defined(__riscv) || defined(__loongarch_lp64)
++#elif defined(__aarch64__) || defined(__riscv) || defined(__loongarch64)
+ #ifndef __NR_setxattr
+ #define __NR_setxattr             5
+ #endif
+@@ -1309,7 +1309,7 @@ struct kernel_statx {
+ #ifndef __NR_readlinkat
+ #define __NR_readlinkat          78
+ #endif
+-#if !defined(__loongarch_lp64)
++#if !defined(__loongarch64)
+ #ifndef __NR_newfstatat
+ #define __NR_newfstatat          79
+ #endif
+@@ -2073,7 +2073,7 @@ struct kernel_statx {
+   #undef  LSS_RETURN
+   #if defined(__i386__) || defined(__x86_64__) || defined(__ARM_ARCH_3__) \
+        || defined(__ARM_EABI__) || defined(__aarch64__) || defined(__s390__) \
+-       || defined(__e2k__) || defined(__riscv) || defined(__loongarch_lp64)
++       || defined(__e2k__) || defined(__riscv) || defined(__loongarch64)
+   /* Failing system calls return a negative result in the range of
+    * -1..-4095. These are "errno" values with the sign inverted.
+    */
+@@ -3962,7 +3962,7 @@ struct kernel_statx {
+                               "b[4]", "b[5]", "pred0");
+       LSS_RETURN(int, __res);
+     }
+-  #elif defined(__loongarch_lp64)
++  #elif defined(__loongarch64)
+     /* Most definitions of _syscallX() neglect to mark "memory" as being
+      * clobbered. This causes problems with compilers, that do a better job
+      * at optimizing across __asm__ calls.
+@@ -5322,7 +5322,7 @@ struct kernel_statx {
+ // TODO: define this in an arch-independant way instead of inlining the clone
+ //       syscall body.
+ 
+-# if defined(__aarch64__) || defined(__riscv) || defined(__loongarch_lp64)
++# if defined(__aarch64__) || defined(__riscv) || defined(__loongarch64)
+   LSS_INLINE pid_t LSS_NAME(fork)(void) {
+     // No fork syscall on aarch64 - implement by means of the clone syscall.
+     // Note that this does not reset glibc's cached view of the PID/TID, so
