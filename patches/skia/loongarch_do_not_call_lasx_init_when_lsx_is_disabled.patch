@@ -1,0 +1,57 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Tue, 3 Nov 2026 09:13:56 +0000
+Subject: [PATCH 3/3] LoongArch: do not call Lasx init when LSX is disabled
+
+diff --git a/src/core/SkBitmapProcState_opts.cpp b/src/core/SkBitmapProcState_opts.cpp
+index 58cbdda37b..15f97a5910 100644
+--- a/src/core/SkBitmapProcState_opts.cpp
++++ b/src/core/SkBitmapProcState_opts.cpp
+@@ -32,7 +32,7 @@ namespace SkOpts {
+             if (SkCpu::Supports(SkX64::SSSE3)) { Init_BitmapProcState_ssse3(); }
+         #endif
+     #elif defined(SK_CPU_LOONGARCH)
+-        #if SK_CPU_LSX_LEVEL < SK_CPU_LSX_LEVEL_LASX
++        #if defined(__loongarch_sx) && !defined(__loongarch_asx)
+             if (SkCpu::Supports(SkLoongArch::ASX)) { Init_BitmapProcState_lasx(); }
+         #endif
+     #endif
+diff --git a/src/core/SkBlitRow_opts.cpp b/src/core/SkBlitRow_opts.cpp
+index da48a55d0c..055d9cc4d8 100644
+--- a/src/core/SkBlitRow_opts.cpp
++++ b/src/core/SkBlitRow_opts.cpp
+@@ -32,7 +32,7 @@ namespace SkOpts {
+             if (SkCpu::Supports(SkX64::ML3)) { Init_BlitRow_ml3(); }
+         #endif
+     #elif defined(SK_CPU_LOONGARCH)
+-        #if SK_CPU_LSX_LEVEL < SK_CPU_LSX_LEVEL_LASX
++        #if defined(__loongarch_sx) && !defined(__loongarch_asx)
+             if (SkCpu::Supports(SkLoongArch::ASX)) { Init_BlitRow_lasx(); }
+         #endif
+     #endif
+diff --git a/src/core/SkOpts.cpp b/src/core/SkOpts.cpp
+index adfbdc30f0..08be087d62 100644
+--- a/src/core/SkOpts.cpp
++++ b/src/core/SkOpts.cpp
+@@ -64,7 +64,7 @@ namespace SkOpts {
+         #endif
+ 
+     #elif defined(SK_CPU_LOONGARCH)
+-        #if SK_CPU_LSX_LEVEL < SK_CPU_LSX_LEVEL_LASX
++        #if defined(__loongarch_sx) && !defined(__loongarch_asx)
+             if (SkCpu::Supports(SkLoongArch::ASX)) { Init_lasx(); }
+         #endif
+     #endif
+diff --git a/src/core/SkSwizzler_opts.cpp b/src/core/SkSwizzler_opts.cpp
+index 6d37af434f..9efb8299ea 100644
+--- a/src/core/SkSwizzler_opts.cpp
++++ b/src/core/SkSwizzler_opts.cpp
+@@ -47,7 +47,7 @@ namespace SkOpts {
+             if (SkCpu::Supports(SkX64::ML3)) { Init_Swizzler_ml3(); }
+         #endif
+     #elif defined(SK_CPU_LOONGARCH)
+-        #if SK_CPU_LSX_LEVEL < SK_CPU_LSX_LEVEL_LASX
++        #if defined(__loongarch_sx) && !defined(__loongarch_asx)
+             if (SkCpu::Supports(SkLoongArch::ASX)) { Init_Swizzler_lasx(); }
+         #endif
+     #endif

@@ -1,0 +1,17 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Fri, 25 Jul 2025 09:36:05 +0000
+Subject: [PATCH 2/3] skia fix loongarch64 build
+
+diff --git a/src/core/SkCpu.cpp b/src/core/SkCpu.cpp
+index 2382922a2e..570b1d99c0 100644
+--- a/src/core/SkCpu.cpp
++++ b/src/core/SkCpu.cpp
+@@ -32,6 +32,7 @@
+     #endif
+ #elif defined(SK_CPU_LOONGARCH)
+     #include <sys/auxv.h>
++    #include <asm/hwcap.h>
+ #endif
+ 
+ namespace {
