@@ -1,0 +1,214 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 04:12:41 +0000
+Subject: [PATCH] loongarch64: enable LSX for Skia/libyuv, keep LASX off
+
+diff --git a/skia/BUILD.gn b/skia/BUILD.gn
+index 55557976ba36e..f8fac1170ca74 100644
+--- a/skia/BUILD.gn
++++ b/skia/BUILD.gn
+@@ -18,7 +18,7 @@ import("//third_party/skia/gn/shared_sources.gni")
+ import("//third_party/skia/modules/pathops/pathops.gni")
+ import("//third_party/skia/modules/skcms/skcms.gni")
+ import("features.gni")
+-if (current_cpu == "loong64" && !loongarch64_use_lsx) {
++if (current_cpu == "loong64" && !loongarch64_use_lasx) {
+   # These sources contain explicit LSX intrinsics and require -mlsx.
+   skia_core_sources -= [
+     "//third_party/skia/src/core/SkBitmapProcState_opts_lasx.cpp",
+@@ -173,6 +173,9 @@ config("skia_config") {
+       configs += [ "//third_party/dawn/include/dawn:public" ]
+     }
+   }
++}
++
++config("skia_lsx") {
+   if (current_cpu == "loong64" && loongarch64_use_lsx) {
+     cflags = [
+       "-mlsx",
+@@ -491,6 +494,7 @@ component("skia") {
+   configs -= [ "//build/config/compiler:chromium_code" ]
+   configs += [
+     ":skia_config",
++    ":skia_lsx",
+     ":skia_library_config",
+     "//build/config/compiler:no_chromium_code",
+   ]
+@@ -579,6 +583,10 @@ component("skia") {
+     sources += skia_sksl_pipeline_sources
+     sources += skia_sksl_codegen_sources
+     sources += skia_shared_gpu_sources
++    if (current_cpu == "loong64" && loongarch64_use_lsx) {
++      sources -= [ "//third_party/skia/src/gpu/ganesh/ops/QuadPerEdgeAA.cpp" ]
++      deps += [ ":skia_isel_no_lsx" ]
++    }
+     if (skia_use_gl) {
+       public += skia_gpu_gl_public
+       sources += skia_gpu_gl_private
+@@ -838,7 +846,7 @@ source_set("rust_exif_ffi_cpp") {
+ # skia.
+ template("skia_source_set") {
+   source_set(target_name) {
+-    forward_variables_from(invoker, "*")
++    forward_variables_from(invoker, "*", [ "no_lsx" ])
+ 
+     check_includes = false
+ 
+@@ -850,6 +858,9 @@ template("skia_source_set") {
+         cflags = []
+       }
+       cflags += [ "-O1" ]
++      if (defined(invoker.no_lsx) && invoker.no_lsx) {
++        cflags += [ "-mno-lsx" ]
++      }
+     }
+ 
+     configs -= [ "//build/config/compiler:chromium_code" ]
+@@ -864,6 +875,10 @@ template("skia_source_set") {
+       "//build/config/compiler:no_chromium_code",
+     ]
+ 
++    if (!defined(invoker.no_lsx) || !invoker.no_lsx) {
++      configs += [ ":skia_lsx" ]
++    }
++
+     # TODO(crbug.com/40031409): Fix code that adds exit-time destructors and
+     # enable the diagnostic by removing this line.
+     configs += [ "//build/config/compiler:no_exit_time_destructors" ]
+@@ -911,6 +926,9 @@ config("skia_avx512_flags") {
+ skia_source_set("skia_core_and_effects") {
+   defines = []
+   sources = skia_core_sources
++  if (current_cpu == "loong64" && loongarch64_use_lsx) {
++    sources -= [ "//third_party/skia/src/core/SkMaskBlurFilter.cpp" ]
++  }
+   sources += skia_colorfilters_sources
+   sources += skia_effects_sources
+   sources += skia_effects_imagefilter_sources
+@@ -945,6 +963,9 @@ skia_source_set("skia_core_and_effects") {
+     # in SkOpts_SetTarget.h.
+     use_libcxx_modules = false
+   }
++  if (current_cpu == "loong64" && loongarch64_use_lsx) {
++    deps += [ ":skia_core_isel_no_lsx" ]
++  }
+ }
+ 
+ # Bits that involve special vector-y hardware.
+@@ -972,13 +993,11 @@ if (current_cpu == "x86" || current_cpu == "x64") {
+   }
+ }
+ 
+-if (current_cpu == "loong64" && loongarch64_use_lsx) {
++if (current_cpu == "loong64" && loongarch64_use_lasx) {
+   skia_source_set("skia_opts_lasx") {
++    no_lsx = true
+     sources = skia_opts.lasx_sources
+-    cflags = [
+-      "-mlsx",
+-      "-flax-vector-conversions=all",
+-    ]
++    cflags = [ "-mlasx" ]
+     visibility = [ ":skia_opts" ]
+   }
+ }
+@@ -1015,7 +1034,7 @@ skia_source_set("skia_opts") {
+   } else if (current_cpu == "riscv64") {
+     # Conditional and empty body needed to avoid assert() below.
+   } else if (current_cpu == "loong64") {
+-    if (loongarch64_use_lsx) {
++    if (loongarch64_use_lasx) {
+       deps += [ ":skia_opts_lasx" ]
+     }
+   } else {
+@@ -1158,6 +1177,15 @@ if (skia_support_gpu) {
+     if (skia_use_dawn) {
+       deps += [ "//third_party/dawn/include/dawn:cpp_headers" ]
+     }
++    if (current_cpu == "loong64" && loongarch64_use_lsx) {
++      sources -= [
++        "//third_party/skia/src/gpu/graphite/ClipStack.cpp",
++        "//third_party/skia/src/gpu/graphite/RasterPathUtils.cpp",
++        "//third_party/skia/src/gpu/graphite/TextureFormatXferFn.cpp",
++        "//third_party/skia/src/gpu/graphite/geom/Transform.cpp",
++      ]
++      deps += [ ":skia_graphite_isel_no_lsx" ]
++    }
+     visibility = [ ":skia" ]
+   }
+ }
+@@ -1325,3 +1353,38 @@ if (!is_ios) {
+ group("fuzzers") {
+   deps = [ "//skia/tools/fuzzers" ]
+ }
++
++if (current_cpu == "loong64" && loongarch64_use_lsx) {
++  skia_source_set("skia_isel_no_lsx") {
++    no_lsx = true
++    sources = [ "//third_party/skia/src/gpu/ganesh/ops/QuadPerEdgeAA.cpp" ]
++    deps = [ "//gpu/config:workaround_list" ]
++    visibility = [ ":*" ]
++  }
++
++  skia_source_set("skia_core_isel_no_lsx") {
++    no_lsx = true
++    sources = [
++      "//third_party/skia/src/core/SkMaskBlurFilter.cpp",
++      "//skia/lasx_stubs.cc",
++    ]
++    deps = [ "//gpu/config:workaround_list" ]
++    visibility = [ ":*" ]
++  }
++
++  skia_source_set("skia_graphite_isel_no_lsx") {
++    no_lsx = true
++    sources = [
++      "//third_party/skia/src/gpu/graphite/ClipStack.cpp",
++      "//third_party/skia/src/gpu/graphite/RasterPathUtils.cpp",
++      "//third_party/skia/src/gpu/graphite/TextureFormatXferFn.cpp",
++      "//third_party/skia/src/gpu/graphite/geom/Transform.cpp",
++    ]
++    cflags = [ "-O1" ]
++    deps = [ "//gpu/config:workaround_list" ]
++    if (skia_use_dawn) {
++      deps += [ "//third_party/dawn/include/dawn:cpp_headers" ]
++    }
++    visibility = [ ":*" ]
++  }
++}
+diff --git a/skia/lasx_stubs.cc b/skia/lasx_stubs.cc
+new file mode 100644
+index 0000000000000..44f9002007cd2
+--- /dev/null
++++ b/skia/lasx_stubs.cc
+@@ -0,0 +1,12 @@
++// Copyright 2026 The Chromium Authors
++// Use of this source code is governed by a BSD-style license that can be
++// found in the LICENSE file.
++
++namespace SkOpts {
++
++void Init_BitmapProcState_lasx() {}
++void Init_BlitRow_lasx() {}
++void Init_Swizzler_lasx() {}
++void Init_lasx() {}
++
++}  // namespace SkOpts
+diff --git a/third_party/blink/renderer/platform/BUILD.gn b/third_party/blink/renderer/platform/BUILD.gn
+index 6357038c3dbd0..304c1f162068b 100644
+--- a/third_party/blink/renderer/platform/BUILD.gn
++++ b/third_party/blink/renderer/platform/BUILD.gn
+@@ -1728,13 +1728,6 @@ component("platform") {
+     }
+   }
+ 
+-  if (current_cpu == "loong64" && loongarch64_use_lsx) {
+-    cflags = [
+-      "-mlsx",
+-      "-flax-vector-conversions=all",
+-    ]
+-  }
+-
+   if (is_apple) {
+     sources += [
+       "fonts/mac/font_platform_data_mac.h",

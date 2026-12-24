@@ -1,0 +1,97 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 26 Nov 2026 09:46:22 +0000
+Subject: [PATCH 05/11] rust: build glue for a custom Rust toolchain without
+ Crubit
+
+rust.gni gate for Crubit, filter unsupported clang arguments for bindgen and
+teach rustc_wrapper.py about -l: linker arguments. Corresponds to ABI 1.0
+patches 0015/0017.
+diff --git a/build/config/rust.gni b/build/config/rust.gni
+index 3b5db82dd161e..18ea927c799b3 100644
+--- a/build/config/rust.gni
++++ b/build/config/rust.gni
+@@ -235,6 +235,8 @@ if (is_linux || is_chromeos) {
+     rust_abi_target = "s390x-unknown-linux-gnu"
+   } else if (current_cpu == "loong64") {
+     rust_abi_target = "loongarch64-unknown-linux-gnu"
++  } else if (current_cpu == "mips64el") {
++    rust_abi_target = "mips64el-unknown-linux-gnuabi64"
+   } else {
+     # Best guess for other future platforms.
+     rust_abi_target = current_cpu + "-unknown-linux-gnu"
+diff --git a/build/rust/gni_impl/filter_clang_args.py b/build/rust/gni_impl/filter_clang_args.py
+index ddbc35bcae478..caedb6d9de8f7 100644
+--- a/build/rust/gni_impl/filter_clang_args.py
++++ b/build/rust/gni_impl/filter_clang_args.py
+@@ -27,6 +27,20 @@ def filter_clang_args(clangargs):
+           i += 2
+       elif args[i] == '-ftime-trace':
+         pass
++      # Sanitizer-related flags are irrelevant when libclang only parses
++      # headers, and older libclang (e.g. the LoongArch ABI 1.0 LLVM 22)
++      # does not know some of the newer -fsanitize-* spellings.
++      elif (args[i].startswith('-fsanitize=') or
++            args[i].startswith('-fsanitize-trap=') or
++            args[i].startswith('-fsanitize-ignore-for-') or
++            args[i].startswith('-fsanitize-ignorelist=') or
++            args[i] == '-fno-sanitize-ignorelist'):
++        pass
++      # Flags added by newer Chromium LLVM (23) that the LoongArch ABI 1.0
++      # LLVM 20/22 driver does not know. They have no effect on parsing.
++      elif args[i] in ('-fdiagnostics-show-inlining-chain',
++                       '-fno-lifetime-dse'):
++        pass
+       else:
+         yield args[i]
+       i += 1
+diff --git a/build/rust/gni_impl/rustc_wrapper.py b/build/rust/gni_impl/rustc_wrapper.py
+index 3b540b80cd6dc..2228fa6e60a3a 100755
+--- a/build/rust/gni_impl/rustc_wrapper.py
++++ b/build/rust/gni_impl/rustc_wrapper.py
+@@ -124,6 +124,14 @@ def remove_lib_suffix_from_extern_args(text):
+   return text
+ 
+ 
++def convert_linker_l_args(arg):
++  """Rustc parses `-lNAME`; the linker form `-l:filename` has an empty NAME and
++  is rejected by newer rustc. Pass it through to the linker instead."""
++  if arg.startswith("-l:"):
++    return "-Clink-arg=" + arg
++  return arg
++
++
+ def remove_gn_escaping_from_rsp_args(arg):
+   """Remove GN escaping from the `arg`. """
+ 
+@@ -383,6 +391,8 @@ def main():
+     # undesirable.  See also https://crbug.com/498216362#comment9
+     rsp_args = [remove_lib_suffix_from_extern_args(arg) for arg in rsp_args]
+     rustc_args = [remove_lib_suffix_from_extern_args(arg) for arg in rustc_args]
++  rsp_args = [convert_linker_l_args(arg) for arg in rsp_args]
++  rustc_args = [convert_linker_l_args(arg) for arg in rustc_args]
+   rsp_args = [remove_gn_escaping_from_rsp_args(arg) for arg in rsp_args]
+   rsp_args = _ExpandNestedRustStyleRspFiles(rsp_args)
+   out_rsp = str(args.rsp) + ".rust"
+diff --git a/build/rust/tests/test_cpp_api_from_rust/BUILD.gn b/build/rust/tests/test_cpp_api_from_rust/BUILD.gn
+index 5152b13c018e9..0e77d4a33fa03 100644
+--- a/build/rust/tests/test_cpp_api_from_rust/BUILD.gn
++++ b/build/rust/tests/test_cpp_api_from_rust/BUILD.gn
+@@ -2,9 +2,11 @@
+ # Use of this source code is governed by a BSD-style license that can be
+ # found in the LICENSE file.
+ 
++import("//build/config/rust.gni")
+ import("//build/rust/rust_static_library.gni")
+ 
+-rust_static_library("other_lib") {
++if (enable_cpp_api_from_rust) {
++  rust_static_library("other_lib") {
+   crate_root = "other.rs"
+   sources = [ crate_root ]
+   testonly = true
+@@ -37,3 +39,4 @@ source_set("test_cpp_api_from_rust") {
+   ]
+   testonly = true
+ }
++}

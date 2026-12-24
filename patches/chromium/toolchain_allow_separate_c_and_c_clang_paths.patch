@@ -1,0 +1,97 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 26 Nov 2026 09:46:19 +0000
+Subject: [PATCH 03/11] toolchain: allow separate C and C++ clang paths
+
+The ABI 2.0 toolchain mixes clang versions for C and C++ (LLVM 20/21),
+so expose clang_cc_path/clang_cxx_path in clang.gni and honour them in the
+clang toolchain. Corresponds to ABI 1.0 patch 0013.
+diff --git a/build/config/clang/BUILD.gn b/build/config/clang/BUILD.gn
+index c38670a24486e..4b2b84c753f4c 100644
+--- a/build/config/clang/BUILD.gn
++++ b/build/config/clang/BUILD.gn
+@@ -198,6 +198,8 @@ template("clang_lib") {
+           _dir = "aarch64-unknown-linux-gnu"
+         } else if (current_cpu == "loong64") {
+           _dir = "loongarch64-unknown-linux-gnu"
++        } else if (current_cpu == "mips64el") {
++          _dir = "mips64el-unknown-linux-gnu"
+         } else if (current_cpu == "riscv64") {
+           _dir = "riscv64-unknown-linux-gnu"
+         } else if (current_cpu == "ppc64") {
+@@ -227,6 +229,8 @@ template("clang_lib") {
+           _suffix = "-aarch64-android"
+         } else if (current_cpu == "riscv64") {
+           _suffix = "-riscv64-android"
++        } else if (current_cpu == "mips64el") {
++          _dir = "mips64el-unknown-linux-gnu"
+         } else {
+           assert(false)  # Unhandled cpu type
+         }
+diff --git a/build/config/clang/clang.gni b/build/config/clang/clang.gni
+index ebb47e22a3da0..223f5fed56e1c 100644
+--- a/build/config/clang/clang.gni
++++ b/build/config/clang/clang.gni
+@@ -80,6 +80,13 @@ declare_args() {
+ 
+   clang_base_path = default_clang_base_path
+ 
++  # Optional overrides for the C and C++ compilers. Empty means use
++  # "$clang_base_path/bin/clang" and "$clang_base_path/bin/clang++".
++  # They allow mixing compiler versions when a particular ABI 1.0 LLVM
++  # release has a codegen/frontend bug in one language only.
++  clang_cc_path = ""
++  clang_cxx_path = ""
++
+   # Specifies whether or not bitcode should be embedded during compilation. This
+   # is used for creating a MLGO corpus from Chromium in the non-ThinLTO case.
+   clang_embed_bitcode = false
+diff --git a/build/toolchain/gcc_toolchain.gni b/build/toolchain/gcc_toolchain.gni
+index 9c90e9a2bb506..199f20cf314ca 100644
+--- a/build/toolchain/gcc_toolchain.gni
++++ b/build/toolchain/gcc_toolchain.gni
+@@ -454,9 +454,13 @@ template("single_gcc_toolchain") {
+       tocfile = sofile + ".TOC"
+ 
+       soname_flag = ""
++      start_group_flag = ""
++      end_group_flag = ""
+       if (current_os != "aix") {
+         # -soname flag is not available on aix ld
+         soname_flag = "-Wl,-soname=\"$soname\""
++        start_group_flag = "-Wl,--start-group"
++        end_group_flag = "-Wl,--end-group "
+       }
+       if (use_mold_separate_debug_file) {
+         main_so_file = sofile
+@@ -469,7 +473,7 @@ template("single_gcc_toolchain") {
+         # TODO(40208899): See if it adding --detach for local builds helps.
+         link_command += "\"-Wl,--separate-debug-file=$sofile_with_symbols\" -Wl,--no-detach "
+       }
+-      link_command += "@\"$rspfile\" {{rlibs}}"
++      link_command += "@\"$rspfile\" $start_group_flag {{rlibs}} $end_group_flag "
+ 
+       # Generate a map file to be used for binary size analysis.
+       # Map file adds ~10% to the link time on a z620.
+@@ -665,7 +669,7 @@ template("single_gcc_toolchain") {
+       # We need to specify link groups, at least, for single pass linkers. I.e.
+       # Rust libraries are alpha-sorted instead of by dependencies so they fail
+       # to link if not properly ordered or grouped.
+-      link_command += "$start_group_flag @\"$rspfile\" $end_group_flag {{solibs}} {{libs}} $start_group_flag {{rlibs}} $end_group_flag"
++      link_command += "$start_group_flag @\"$rspfile\" {{solibs}} {{libs}} {{rlibs}} $end_group_flag"
+ 
+       # Generate a map file to be used for binary size analysis.
+       # Map file adds ~10% to the link time on a z620.
+@@ -1021,6 +1025,12 @@ template("clang_toolchain") {
+ 
+     cc = "${prefix}/clang"
+     cxx = "${prefix}/clang++"
++    if (clang_cc_path != "") {
++      cc = clang_cc_path
++    }
++    if (clang_cxx_path != "") {
++      cxx = clang_cxx_path
++    }
+     ld = cxx
+     readelf = "${prefix}/llvm-readelf"
+     ar = "${prefix}/llvm-ar"

@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 04:12:44 +0000
+Subject: [PATCH] sandbox: allow AT_EMPTY_PATH statx on LoongArch64
+
+diff --git a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
+index 588311279ae67..6cc8eebff16e4 100644
+--- a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
++++ b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
+@@ -320,9 +320,22 @@ ResultExpr EvaluateSyscallImpl(int fs_denied_errno,
+   // to something safe using a signal handler. Returning ENOSYS will cause glibc
+   // to fallback to old stat paths.
+   if (sysno == __NR_statx) {
++    const Arg<int> flags(2);
+     const Arg<int> mask(3);
++#if defined(__loongarch64)
++    // LoongArch64 glibc implements fstat() with statx() and does not fall back
++    // to the legacy fstat/fstatat syscalls when statx() returns ENOSYS. Allow
++    // the AT_EMPTY_PATH + STATX_BASIC_STATS form, which is the equivalent of
++    // fstat() on an already-open descriptor (and is consistent with
++    // IsAllowedFileSystemAccessViaFd() allowing __NR_fstat).
++    return If(AllOf((flags & AT_EMPTY_PATH) == AT_EMPTY_PATH,
++                    mask == STATX_BASIC_STATS),
++              Allow())
++        .Else(Error(fs_denied_errno));
++#else
+     return If(mask == STATX_BASIC_STATS, Error(ENOSYS))
+         .Else(Error(fs_denied_errno));
++#endif
+   }
+ 
+ #if defined(__NR_prlimit64)
