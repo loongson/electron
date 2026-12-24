@@ -18,5 +18,6 @@
   { "patch_dir": "src/electron/patches/libyuv", "repo": "src/third_party/libyuv" },
   { "patch_dir": "src/electron/patches/pdfium", "repo": "src/third_party/pdfium" },
   { "patch_dir": "src/electron/patches/fontconfig", "repo": "src/third_party/fontconfig/src" },
-  { "patch_dir": "src/electron/patches/breakpad", "repo": "src/third_party/breakpad/breakpad" }
+  { "patch_dir": "src/electron/patches/breakpad", "repo": "src/third_party/breakpad/breakpad" },
+  { "patch_dir": "src/electron/patches/lss", "repo": "src/third_party/lss" }
 ]
