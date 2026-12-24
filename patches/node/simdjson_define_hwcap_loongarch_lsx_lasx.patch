@@ -1,0 +1,26 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Tue, 3 Nov 2026 02:35:14 +0000
+Subject: [PATCH] simdjson: define HWCAP_LOONGARCH_{LSX,LASX} for ABI 1.0
+ sysroots
+
+diff --git a/deps/simdjson/simdjson.cpp b/deps/simdjson/simdjson.cpp
+index 71f443b3d2b..8c948acf2a2 100644
+--- a/deps/simdjson/simdjson.cpp
++++ b/deps/simdjson/simdjson.cpp
+@@ -8138,6 +8138,15 @@ static inline uint32_t detect_supported_architectures() {
+ 
+ #elif defined(__loongarch__)
+ 
++// The LoongArch ABI 1.0 sysroot (Debian bullseye) does not define the LSX/LASX
++// HWCAP bits that newer <asm/hwcap.h> headers provide.
++#if defined(__linux__) && !defined(HWCAP_LOONGARCH_LSX)
++#define HWCAP_LOONGARCH_LSX (1 << 4)
++#endif
++#if defined(__linux__) && !defined(HWCAP_LOONGARCH_LASX)
++#define HWCAP_LOONGARCH_LASX (1 << 5)
++#endif
++
+ static inline uint32_t detect_supported_architectures() {
+   uint32_t host_isa = instruction_set::DEFAULT;
+   #if defined(__linux__)
