@@ -1,0 +1,46 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 04:12:37 +0000
+Subject: [PATCH] ANGLE: try EGL_PLATFORM_X11 and surfaceless for LoongGPU
+
+diff --git a/src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp b/src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp
+index e9baec4337..e690afb192 100644
+--- a/src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp
++++ b/src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp
+@@ -8,6 +8,8 @@
+ 
+ #include "libANGLE/renderer/gl/egl/FunctionsEGL.h"
+ 
++#include <cstdlib>
++
+ #include <algorithm>
+ 
+ #include "common/platform.h"
+@@ -289,6 +291,27 @@ egl::Error FunctionsEGL::initialize(EGLAttrib platformType, EGLNativeDisplayType
+         mEGLDisplay = getNativeDisplay(&majorVersion, &minorVersion);
+     }
+     if (mEGLDisplay == EGL_NO_DISPLAY)
++    {
++        if (getenv("DISPLAY") != nullptr)
++        {
++            mEGLDisplay = getPlatformDisplay(EGL_PLATFORM_X11_EXT, nativeDisplay);
++            if (mEGLDisplay != EGL_NO_DISPLAY &&
++                mFnPtrs->initializePtr(mEGLDisplay, &majorVersion, &minorVersion) != EGL_TRUE)
++            {
++                mEGLDisplay = EGL_NO_DISPLAY;
++            }
++        }
++        if (mEGLDisplay == EGL_NO_DISPLAY)
++        {
++            mEGLDisplay = getPlatformDisplay(EGL_PLATFORM_SURFACELESS_MESA, EGL_DEFAULT_DISPLAY);
++            if (mEGLDisplay != EGL_NO_DISPLAY &&
++                mFnPtrs->initializePtr(mEGLDisplay, &majorVersion, &minorVersion) != EGL_TRUE)
++            {
++                mEGLDisplay = EGL_NO_DISPLAY;
++            }
++        }
++    }
++    if (mEGLDisplay == EGL_NO_DISPLAY)
+     {
+         return egl::Error(EGL_NOT_INITIALIZED, "Failed to get system egl display");
+     }

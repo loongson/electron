@@ -65,3 +65,4 @@ cherry-pick-f563ee491c2e.patch
 cherry-pick-b40b5946cd4c.patch
 cherry-pick-16cbe9bd3a21.patch
 cherry-pick-7f60c15c1106.patch
+angle_try_egl_platform_x11_and_surfaceless_for_loong.patch
