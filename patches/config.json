@@ -16,5 +16,6 @@
   { "patch_dir": "src/electron/patches/pdfium", "repo": "src/third_party/pdfium" },
   { "patch_dir": "src/electron/patches/dawn", "repo": "src/third_party/dawn" },
   { "patch_dir": "src/electron/patches/minigbm", "repo": "src/third_party/minigbm/src" },
-  { "patch_dir": "src/electron/patches/breakpad", "repo": "src/third_party/breakpad/breakpad" }
+  { "patch_dir": "src/electron/patches/breakpad", "repo": "src/third_party/breakpad/breakpad" },
+  { "patch_dir": "src/electron/patches/lss", "repo": "src/third_party/lss" }
 ]
