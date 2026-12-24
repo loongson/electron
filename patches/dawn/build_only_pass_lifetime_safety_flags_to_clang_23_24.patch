@@ -1,0 +1,30 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Tue, 24 Nov 2026 07:30:24 +0000
+Subject: [PATCH] build: only pass lifetime-safety flags to clang 23/24
+
+diff --git a/src/utils/BUILD.gn b/src/utils/BUILD.gn
+index bdb1f213cc..cc61ef90aa 100644
+--- a/src/utils/BUILD.gn
++++ b/src/utils/BUILD.gn
+@@ -32,6 +32,7 @@
+ import("../../scripts/dawn_features.gni")
+ import("../../scripts/dawn_overrides_with_defaults.gni")
+ 
++import("//build/toolchain/toolchain.gni")
+ import("//build_overrides/build.gni")
+ import("${dawn_root}/scripts/dawn_nocompile.gni")
+ 
+@@ -214,6 +215,12 @@ config("dawn_warnings") {
+       # the analysis pass.
+       "-Wno-lifetime-safety-all",
+     ]
++    if (clang_version == "23" || clang_version == "24") {
++      cflags += [
++        "-Xclang=-fno-lifetime-safety-inference",
++        "-Xclang=-fno-experimental-lifetime-safety-tu-analysis",
++      ]
++    }
+ 
+     # P3. Checks that could be nice but probably don't help with hardening.
+     cflags += [

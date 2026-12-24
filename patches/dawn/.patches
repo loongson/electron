@@ -8,3 +8,4 @@ cherry-pick-fa6d8546f008.patch
 cherry-pick-4a4e5d06e909.patch
 cherry-pick-3c84c0a3fbb3.patch
 cherry-pick-7792484a781c.patch
+build_only_pass_lifetime_safety_flags_to_clang_23_24.patch
