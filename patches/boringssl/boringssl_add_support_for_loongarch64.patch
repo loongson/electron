@@ -1,0 +1,32 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 19:07:18 +0000
+Subject: [PATCH] boringssl add support for loongarch64
+
+diff --git a/crypto/rand/getrandom_fillin.h b/crypto/rand/getrandom_fillin.h
+index 29ab78a4f..663b5f6df 100644
+--- a/crypto/rand/getrandom_fillin.h
++++ b/crypto/rand/getrandom_fillin.h
+@@ -32,6 +32,8 @@
+ #define EXPECTED_NR_getrandom 384
+ #elif defined(OPENSSL_RISCV64)
+ #define EXPECTED_NR_getrandom 278
++#elif defined(OPENSSL_LOONG64)
++#define EXPECTED_NR_getrandom 278
+ #endif
+ 
+ #if defined(EXPECTED_NR_getrandom)
+diff --git a/include/openssl/target.h b/include/openssl/target.h
+index 8d4763d0b..6f61270ad 100644
+--- a/include/openssl/target.h
++++ b/include/openssl/target.h
+@@ -54,6 +54,9 @@
+ #define OPENSSL_32_BIT
+ #elif defined(__myriad2__)
+ #define OPENSSL_32_BIT
++#elif defined(__loongarch64)
++#define OPENSSL_64_BIT
++#define OPENSSL_LOONG64
+ #else
+ // The list above enumerates the platforms that BoringSSL supports. For these
+ // platforms we keep a reasonable bar of not breaking them: automated test
