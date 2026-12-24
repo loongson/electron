@@ -1,0 +1,3 @@
+switch_to_llvm_16_support.patch
+support_mips64el.patch
+llvm_16_out_of_line_resourcepriorityqueue_destructor.patch
