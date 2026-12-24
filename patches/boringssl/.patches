@@ -1,2 +1,3 @@
 expose_ripemd160.patch
 feat_expose_several_extra_cipher_functions.patch
+boringssl_add_support_for_loongarch64.patch
