@@ -3,3 +3,6 @@ cherry-pick-f4bee18dadeb.patch
 cherry-pick-5eed87f44b0a.patch
 cherry-pick-fb424c4f78d1.patch
 cherry-pick-42a2a7a2b2ce.patch
+ffmpeg_add_support_for_loongarch64.patch
+add_support_for_mips64el.patch
+regenerate_loong64_ffmpeg_config_for_chromium_156.patch
