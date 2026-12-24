@@ -78,3 +78,4 @@ cherry-pick-e1ac1f641ab1.patch
 cherry-pick-80cfe7f0b126.patch
 cherry-pick-bd5b925e0678.patch
 cherry-pick-49b69c460a6f.patch
+loongarch64_use_assemblerbase_kmaximalbuffersize_in_baseline_compiler.patch
