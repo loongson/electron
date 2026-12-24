@@ -1,0 +1,94 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 19:09:02 +0000
+Subject: [PATCH] skia: LoongArch64 LSX support and LASX init guards
+
+diff --git a/modules/skcms/src/skcms_internals.h b/modules/skcms/src/skcms_internals.h
+index 02aa7b77a5..7666d6c7cc 100644
+--- a/modules/skcms/src/skcms_internals.h
++++ b/modules/skcms/src/skcms_internals.h
+@@ -53,6 +53,7 @@ extern "C" {
+                                                  && !defined(__riscv) \
+                                                  && !defined(__powerpc__) \
+                                                  && !defined(__loongarch__) \
++                                                 && !defined(__mips__) \
+                                                  && !defined(_WIN32) && !defined(__SYMBIAN32__)
+             #define SKCMS_HAS_MUSTTAIL 1
+         #endif
+diff --git a/src/core/SkBitmapProcState_opts.cpp b/src/core/SkBitmapProcState_opts.cpp
+index 3961d720bb..9f305aa35d 100644
+--- a/src/core/SkBitmapProcState_opts.cpp
++++ b/src/core/SkBitmapProcState_opts.cpp
+@@ -32,7 +32,7 @@ namespace SkOpts {
+             if (SkCpu::Supports(SkCpu::SSSE3)) { Init_BitmapProcState_ssse3(); }
+         #endif
+     #elif defined(SK_CPU_LOONGARCH)
+-        #if SK_CPU_LSX_LEVEL < SK_CPU_LSX_LEVEL_LASX
++        #if defined(__loongarch_sx) && !defined(__loongarch_asx)
+             if (SkCpu::Supports(SkCpu::LOONGARCH_ASX)) { Init_BitmapProcState_lasx(); }
+         #endif
+     #endif
+diff --git a/src/core/SkBlitRow_opts.cpp b/src/core/SkBlitRow_opts.cpp
+index 6b125ac834..a01ff8da4a 100644
+--- a/src/core/SkBlitRow_opts.cpp
++++ b/src/core/SkBlitRow_opts.cpp
+@@ -32,7 +32,7 @@ namespace SkOpts {
+             if (SkCpu::Supports(SkCpu::HSW)) { Init_BlitRow_hsw(); }
+         #endif
+     #elif defined(SK_CPU_LOONGARCH)
+-        #if SK_CPU_LSX_LEVEL < SK_CPU_LSX_LEVEL_LASX
++        #if defined(__loongarch_sx) && !defined(__loongarch_asx)
+             if (SkCpu::Supports(SkCpu::LOONGARCH_ASX)) { Init_BlitRow_lasx(); }
+         #endif
+     #endif
+diff --git a/src/core/SkCpu.cpp b/src/core/SkCpu.cpp
+index cdac7db2be..f27abb0062 100644
+--- a/src/core/SkCpu.cpp
++++ b/src/core/SkCpu.cpp
+@@ -73,6 +73,7 @@
+     }
+ #elif defined(SK_CPU_LOONGARCH)
+     #include <sys/auxv.h>
++    #include <asm/hwcap.h>
+     static uint32_t read_cpu_features(void)
+     {
+         uint64_t features = 0;
+diff --git a/src/core/SkOpts.cpp b/src/core/SkOpts.cpp
+index 6b48eb6357..8f02abeb6e 100644
+--- a/src/core/SkOpts.cpp
++++ b/src/core/SkOpts.cpp
+@@ -61,7 +61,7 @@ namespace SkOpts {
+         #endif
+ 
+     #elif defined(SK_CPU_LOONGARCH)
+-        #if SK_CPU_LSX_LEVEL < SK_CPU_LSX_LEVEL_LASX
++        #if defined(__loongarch_sx) && !defined(__loongarch_asx)
+             if (SkCpu::Supports(SkCpu::LOONGARCH_ASX)) { Init_lasx(); }
+         #endif
+     #endif
+diff --git a/src/core/SkRasterPipeline.h b/src/core/SkRasterPipeline.h
+index 2a2fd2cc42..7d0cbc8136 100644
+--- a/src/core/SkRasterPipeline.h
++++ b/src/core/SkRasterPipeline.h
+@@ -28,7 +28,7 @@ struct skcms_TransferFunction;
+ 
+ #if __has_cpp_attribute(clang::musttail) && !defined(__EMSCRIPTEN__) && !defined(SK_CPU_ARM32) && \
+         !defined(SK_CPU_LOONGARCH) && !defined(SK_CPU_PPC) && \
+-        !(defined(_WIN32) && defined(SK_BUILD_FOR_ANDROID_FRAMEWORK))
++        !(defined(_WIN32) && defined(SK_BUILD_FOR_ANDROID_FRAMEWORK))  && !defined(__mips__)
+     // [[clang::musttail]] is disabled for the Android version of Skia running on Windows as it
+     // causes crashes (This is probably related to http://crbug.com/1505442).
+     #define SK_HAS_MUSTTAIL 1
+diff --git a/src/core/SkSwizzler_opts.cpp b/src/core/SkSwizzler_opts.cpp
+index 0665a19fbb..03aea97c9c 100644
+--- a/src/core/SkSwizzler_opts.cpp
++++ b/src/core/SkSwizzler_opts.cpp
+@@ -47,7 +47,7 @@ namespace SkOpts {
+             if (SkCpu::Supports(SkCpu::HSW)) { Init_Swizzler_hsw(); }
+         #endif
+     #elif defined(SK_CPU_LOONGARCH)
+-        #if SK_CPU_LSX_LEVEL < SK_CPU_LSX_LEVEL_LASX
++        #if defined(__loongarch_sx) && !defined(__loongarch_asx)
+             if (SkCpu::Supports(SkCpu::LOONGARCH_ASX)) { Init_Swizzler_lasx(); }
+         #endif
+     #endif
