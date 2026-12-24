@@ -3,3 +3,6 @@ cherry-pick-c215948793b4.patch
 cherry-pick-24e65cdd9b64.patch
 cherry-pick-ec8f263f86be.patch
 cherry-pick-fa42313961da.patch
+remove_clang_musttail_for_mips64el.patch
+skia_fix_loongarch64_build.patch
+loongarch_do_not_call_lasx_init_when_lsx_is_disabled.patch
