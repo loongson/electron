@@ -1,0 +1,42 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 02:12:50 +0000
+Subject: [PATCH] sandbox: allow AT_EMPTY_PATH statx on LoongArch64
+
+LoongArch64 glibc implements fstat() with statx() and has no fallback to
+the legacy fstat/fstatat syscalls when statx() returns ENOSYS. The renderer
+policy returned ENOSYS for statx(STATX_BASIC_STATS), so fstat() on an
+already-open descriptor failed inside sandboxed renderers. As a result
+base::File::GetInfo()/MemoryMappedFile could not map font file handles
+received from the FontDataService and text layout produced empty metrics.
+
+Allow the AT_EMPTY_PATH + STATX_BASIC_STATS form on LoongArch64 (equivalent
+to fstat() on an fd, which the policy already allows via __NR_fstat), while
+keeping path-based statx denied.
+diff --git a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
+index 71e8dad50208a..639d9121a30d7 100644
+--- a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
++++ b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
+@@ -312,9 +312,22 @@ ResultExpr EvaluateSyscallImpl(int fs_denied_errno,
+   // to something safe using a signal handler. Returning ENOSYS will cause glibc
+   // to fallback to old stat paths.
+   if (sysno == __NR_statx) {
++    const Arg<int> flags(2);
+     const Arg<int> mask(3);
++#if defined(__loongarch64)
++    // LoongArch64 glibc implements fstat() with statx() and does not fall back
++    // to the legacy fstat/fstatat syscalls when statx() returns ENOSYS. Allow
++    // the AT_EMPTY_PATH + STATX_BASIC_STATS form, which is the equivalent of
++    // fstat() on an already-open descriptor (and is consistent with
++    // IsAllowedFileSystemAccessViaFd() allowing __NR_fstat).
++    return If(AllOf((flags & AT_EMPTY_PATH) == AT_EMPTY_PATH,
++                    mask == STATX_BASIC_STATS),
++              Allow())
++        .Else(Error(fs_denied_errno));
++#else
+     return If(mask == STATX_BASIC_STATS, Error(ENOSYS))
+         .Else(Error(fs_denied_errno));
++#endif
+   }
+ 
+ #if defined(__NR_prlimit64)

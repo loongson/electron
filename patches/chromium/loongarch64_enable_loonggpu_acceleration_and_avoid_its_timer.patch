@@ -1,0 +1,84 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Mon, 21 Dec 2026 02:45:37 +0000
+Subject: [PATCH] loongarch64: enable LoongGPU acceleration and avoid its
+ timer-query crash
+
+diff --git a/gpu/config/gpu_driver_bug_list.json b/gpu/config/gpu_driver_bug_list.json
+index 4cac0c6c20863..70faac0b7a205 100644
+--- a/gpu/config/gpu_driver_bug_list.json
++++ b/gpu/config/gpu_driver_bug_list.json
+@@ -4020,6 +4020,23 @@
+       "features": [
+         "check_graphics_reset_status_after_readback"
+       ]
++    },
++    {
++      "id": 511,
++      "description": "LoongGPU (LG200/LG100): EXT_disjoint_timer_query crashes ANGLE's GL backend, keep it disabled.",
++      "os": {
++        "type": "linux"
++      },
++      "vendor_id": "0x0014",
++      "gl_renderer": ".*LoongGPU.*",
++      "features": [
++        "disable_timestamp_queries"
++      ],
++      "disabled_extensions": [
++        "GL_EXT_disjoint_timer_query",
++        "GL_EXT_disjoint_timer_query_webgl2"
++      ]
+     }
++
+   ]
+ }
+diff --git a/gpu/config/software_rendering_list.json b/gpu/config/software_rendering_list.json
+index 06c0ecd23ca72..df964be8ae674 100644
+--- a/gpu/config/software_rendering_list.json
++++ b/gpu/config/software_rendering_list.json
+@@ -1550,24 +1550,6 @@
+         "skia_graphite"
+       ]
+     },
+-    {
+-      "id": 201,
+-      "description": "Disable GSGPU in Linux",
+-      "os": {
+-        "type": "linux"
+-      },
+-      "vendor_id": "0x0014",
+-      "device_id": ["0x7a36"],
+-      "multi_gpu_category": "any",
+-      "gl_renderer": ".*LoongGPU.*",
+-      "features": [
+-        "all",
+-       {"exceptions": [
+-         "accelerated_webgl",
+-         "accelerated_webgl2"
+-       ]}
+-      ]
+-    },
+     {
+       "id": 202,
+       "description": "Disable JM GPU in Linux",
+@@ -1580,20 +1562,6 @@
+       "features": [
+         "all"
+       ]
+-    },
+-    {
+-      "id": 203,
+-      "description": "Disable 2k3000 in Linux",
+-      "os": {
+-        "type": "linux"
+-      },
+-      "vendor_id": "0x0014",
+-      "device_id": ["0x7a46"],
+-      "multi_gpu_category": "any",
+-      "gl_renderer": ".*LoongGPU.*",
+-      "features": [
+-        "all"
+-      ]
+     }
+   ]
+ }

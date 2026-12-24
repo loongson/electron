@@ -1,0 +1,23 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 26 Nov 2026 13:59:04 +0000
+Subject: [PATCH 12/12] sandbox: treat mmap as a memory-management syscall on
+ LoongArch64
+
+SyscallSets::IsMmap() did not list __loongarch64 (Chromium 156 refactored
+the mmap checks into this helper), so mmap fell through to the default
+policy and every sandboxed renderer died in InitTracing():
+  seccomp-bpf failure in syscall nr=0xde arg4=0x20022   (MAP_STACK)
+diff --git a/sandbox/linux/seccomp-bpf-helpers/syscall_sets.cc b/sandbox/linux/seccomp-bpf-helpers/syscall_sets.cc
+index aecd9c2e97de0..d3371315a957f 100644
+--- a/sandbox/linux/seccomp-bpf-helpers/syscall_sets.cc
++++ b/sandbox/linux/seccomp-bpf-helpers/syscall_sets.cc
+@@ -587,7 +587,7 @@ bool SyscallSets::IsAllowedAddressSpaceAccess(int sysno) {
+ bool SyscallSets::IsMmap(int sysno) {
+   switch (sysno) {
+ #if defined(__i386__) || defined(__x86_64__) || defined(__mips__) || \
+-    defined(__aarch64__)
++    defined(__aarch64__) || defined(__loongarch64)
+     case __NR_mmap:
+ #endif
+ #if !defined(__LP64__)

@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 26 Nov 2026 09:46:23 +0000
+Subject: [PATCH 05/12] remove clang::musttail
+
+LLVM rejects musttail on LoongArch64 (failed tail call elimination), so
+disable the attribute. Corresponds to ABI 1.0 patch 0008.
+diff --git a/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h b/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h
+index a4ec37a12fe6d..1cbd75fef5fbb 100644
+--- a/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h
++++ b/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h
+@@ -157,7 +157,7 @@
+ //     PA_MUSTTAIL return Func1(d + 1);  // `Func1()` will be tail-called.
+ //   }
+ // ```
+-#if __has_cpp_attribute(clang::musttail)
++#if __has_cpp_attribute(clang::musttail) && !defined(__loongarch__) && !defined(__mips__)
+ #define PA_MUSTTAIL [[clang::musttail]]
+ #else
+ #define PA_MUSTTAIL
+diff --git a/base/compiler_specific.h b/base/compiler_specific.h
+index 9da9f1113d611..1e5bb47809f6d 100644
+--- a/base/compiler_specific.h
++++ b/base/compiler_specific.h
+@@ -198,7 +198,7 @@
+ //     MUSTTAIL return Func1(d + 1);  // `Func1()` will be tail-called.
+ //   }
+ // ```
+-#if __has_cpp_attribute(clang::musttail)
++#if __has_cpp_attribute(clang::musttail) && !defined(__loongarch__) && !defined(__mips__)
+ #define MUSTTAIL [[clang::musttail]]
+ #else
+ #define MUSTTAIL

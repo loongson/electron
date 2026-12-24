@@ -1,0 +1,21 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Tue, 24 Nov 2026 17:12:01 +0000
+Subject: [PATCH 11/12] resources: drop absolute toolchain paths from allowlist
+ depfile
+
+diff --git a/tools/resources/generate_resource_allowlist.py b/tools/resources/generate_resource_allowlist.py
+index d10a0ec2428b3..79d1304622fe1 100755
+--- a/tools/resources/generate_resource_allowlist.py
++++ b/tools/resources/generate_resource_allowlist.py
+@@ -169,6 +169,10 @@ def WriteResourceAllowlist(args):
+     sys.stdout.write(output_content)
+ 
+   if args.depfile:
++    # The ABI 1.0 compiler-rt lives outside the source tree and appears as an
++    # absolute path in linker input lists. Depfiles require relative paths, so
++    # drop external toolchain files from the dependency list.
++    deps = {dep for dep in deps if not os.path.isabs(dep)}
+     action_helpers.write_depfile(args.depfile, args.output, deps)
+ 
+ 
