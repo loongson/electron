@@ -100,3 +100,4 @@ cherry-pick-67691470653a.patch
 cherry-pick-906ad3fd3071.patch
 cherry-pick-8988bdf12f3b.patch
 cherry-pick-5cbd3b1344b5.patch
+angle_try_egl_platform_x11_and_surfaceless_for_loonggpu.patch
