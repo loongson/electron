@@ -68,6 +68,10 @@ bool ElectronRuntimeAPIDelegate::GetPlatformInfo(PlatformInfo* info) {
     info->arch = extensions::api::runtime::PlatformArch::kX86_32;
   } else if (arch == "x64") {
     info->arch = extensions::api::runtime::PlatformArch::kX86_64;
+  } else if (arch == "loongarch64") {
+    info->arch = extensions::api::runtime::PlatformArch::kLoong64;
+  } else if (arch == "mips64el") {
+    info->arch = extensions::api::runtime::PlatformArch::kMips64el;
   } else {
     NOTREACHED();
   }

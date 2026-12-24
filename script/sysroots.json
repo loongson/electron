@@ -55,6 +55,13 @@
         "Tarball": "debian_bullseye_ppc64el_sysroot.tar.xz",
         "URL": "https://dev-cdn.electronjs.org/linux-sysroots"
     },
+    "bullseye_looong64": {
+        "Key": "20250129T203412Z-2",
+        "Sha256Sum": "9922c66285fa037aaddb4afd4bb13eaaa65fdd889b35d94c61fb4e4076c228f0",
+        "SysrootDir": "debian_bullseye_looong64-sysroot",
+        "Tarball": "debian_bullseye_looong64_sysroot.tar.xz",
+        "URL": "https://dev-cdn.electronjs.org/linux-sysroots"
+    },
     "trixie_riscv64": {
         "Key": "20250129T203412Z-2",
         "Sha256Sum": "d997eaa308ce148c4a429549ca360bf3f58b5861fe7f5f1d826ccf0a8eccbe48",
