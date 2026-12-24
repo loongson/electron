@@ -1,1 +1,5 @@
 link_with_loader_path.patch
+ffmpeg_add_support_for_loongarch64.patch
+add_support_for_mips64el.patch
+add_config_vvc_sei_defined.patch
+loong64_regenerate_ffmpeg_config_from_current_riscv6.patch

@@ -1,0 +1,29 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Fri, 10 Apr 2026 09:43:19 +0000
+Subject: [PATCH 3/4] add CONFIG_VVC_SEI defined
+
+diff --git a/chromium/config/Chrome/linux/loong64/config.h b/chromium/config/Chrome/linux/loong64/config.h
+index 3fb442dbb8..9f86da28ff 100644
+--- a/chromium/config/Chrome/linux/loong64/config.h
++++ b/chromium/config/Chrome/linux/loong64/config.h
+@@ -767,6 +767,7 @@
+ #define CONFIG_VP3DSP 0
+ #define CONFIG_VP56DSP 0
+ #define CONFIG_VP8DSP 0
++#define CONFIG_VVC_SEI 0
+ #define CONFIG_WMA_FREQS 0
+ #define CONFIG_WMV2DSP 0
+ #endif /* FFMPEG_CONFIG_H */
+diff --git a/chromium/config/Chrome/linux/mips64el/config.h b/chromium/config/Chrome/linux/mips64el/config.h
+index 8a6457e75c..a67506a516 100644
+--- a/chromium/config/Chrome/linux/mips64el/config.h
++++ b/chromium/config/Chrome/linux/mips64el/config.h
+@@ -767,6 +767,7 @@
+ #define CONFIG_VP3DSP 0
+ #define CONFIG_VP56DSP 0
+ #define CONFIG_VP8DSP 0
++#define CONFIG_VVC_SEI 0
+ #define CONFIG_WMA_FREQS 0
+ #define CONFIG_WMV2DSP 0
+ #endif /* FFMPEG_CONFIG_H */
