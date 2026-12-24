@@ -1,0 +1,73 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 15:45:06 +0000
+Subject: [PATCH] ui: fix unsupported DRM macro definitions
+
+diff --git a/ui/gfx/linux/drm_util_linux.cc b/ui/gfx/linux/drm_util_linux.cc
+index f121133c8241b..615737ba4dda6 100644
+--- a/ui/gfx/linux/drm_util_linux.cc
++++ b/ui/gfx/linux/drm_util_linux.cc
+@@ -47,18 +47,22 @@ int GetFourCCFormatFromSharedImageFormat(const viz::SharedImageFormat& format) {
+   if (format == viz::SinglePlaneFormat::kRGBA_1010102) {
+     return DRM_FORMAT_ABGR2101010;
+   }
++#if defined(DRM_FORMAT_ABGR16161616F)
+   if (format == viz::SinglePlaneFormat::kRGBA_F16) {
+     return DRM_FORMAT_ABGR16161616F;
+   }
++#endif
+   if (format == viz::MultiPlaneFormat::kYV12) {
+     return DRM_FORMAT_YVU420;
+   }
+   if (format == viz::MultiPlaneFormat::kNV12) {
+     return DRM_FORMAT_NV12;
+   }
++#if defined(DRM_FORMAT_P010)
+   if (format == viz::MultiPlaneFormat::kP010) {
+     return DRM_FORMAT_P010;
+   }
++#endif
+   // Other formats are not supported.
+   return DRM_FORMAT_INVALID;
+ }
+@@ -87,10 +91,14 @@ viz::SharedImageFormat GetSharedImageFormatFromFourCCFormat(int format) {
+       return viz::MultiPlaneFormat::kNV12;
+     case DRM_FORMAT_YVU420:
+       return viz::MultiPlaneFormat::kYV12;
++#if defined(DRM_FORMAT_P010)
+     case DRM_FORMAT_P010:
+       return viz::MultiPlaneFormat::kP010;
++#endif
++#if defined(DRM_FORMAT_ABGR16161616F)
+     case DRM_FORMAT_ABGR16161616F:
+       return viz::SinglePlaneFormat::kRGBA_F16;
++#endif
+     default:
+       NOTREACHED();
+   }
+@@ -109,8 +117,12 @@ bool IsValidDrmFormat(uint32_t current_format) {
+     case DRM_FORMAT_RGB565:
+     case DRM_FORMAT_NV12:
+     case DRM_FORMAT_YVU420:
++#if defined(DRM_FORMAT_P010)
+     case DRM_FORMAT_P010:
++#endif
++#if defined(DRM_FORMAT_ABGR16161616F)
+     case DRM_FORMAT_ABGR16161616F:
++#endif
+       return true;
+     default:
+       return false;
+@@ -133,8 +145,12 @@ const char* DrmFormatToString(uint32_t format) {
+     STRINGIFY(DRM_FORMAT_RGB565);
+     STRINGIFY(DRM_FORMAT_NV12);
+     STRINGIFY(DRM_FORMAT_YVU420);
++#if defined(DRM_FORMAT_P010)
+     STRINGIFY(DRM_FORMAT_P010);
++#endif
++#if defined(DRM_FORMAT_ABGR16161616F)
+     STRINGIFY(DRM_FORMAT_ABGR16161616F);
++#endif
+     case DRM_FORMAT_INVALID:  // fallthroughs
+     default:
+       return "DRM_FORMAT_INVALID";

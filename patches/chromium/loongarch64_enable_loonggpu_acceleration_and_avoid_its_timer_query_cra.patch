@@ -1,0 +1,34 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 15:45:33 +0000
+Subject: [PATCH] loongarch64: enable LoongGPU acceleration and avoid its
+ timer-query crash
+
+diff --git a/gpu/config/gpu_driver_bug_list.json b/gpu/config/gpu_driver_bug_list.json
+index 0881a3bd76513..97960695b3c60 100644
+--- a/gpu/config/gpu_driver_bug_list.json
++++ b/gpu/config/gpu_driver_bug_list.json
+@@ -3962,6 +3962,23 @@
+       "features": [
+         "adjust_src_dst_region_for_blitframebuffer"
+       ]
++    },
++    {
++      "id": 511,
++      "description": "LoongGPU (LG200/LG100): EXT_disjoint_timer_query crashes ANGLE's GL backend, keep it disabled.",
++      "os": {
++        "type": "linux"
++      },
++      "vendor_id": "0x0014",
++      "gl_renderer": ".*LoongGPU.*",
++      "features": [
++        "disable_timestamp_queries"
++      ],
++      "disabled_extensions": [
++        "GL_EXT_disjoint_timer_query",
++        "GL_EXT_disjoint_timer_query_webgl2"
++      ]
+     }
++
+   ]
+ }

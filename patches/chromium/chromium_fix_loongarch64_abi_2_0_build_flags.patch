@@ -1,0 +1,146 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 15:45:14 +0000
+Subject: [PATCH] Chromium: fix LoongArch64 ABI 2.0 build flags
+
+diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
+index fb33361e1a283..6e8684f33d1d4 100644
+--- a/build/config/compiler/BUILD.gn
++++ b/build/config/compiler/BUILD.gn
+@@ -292,8 +292,8 @@ assert(is_bot ||
+ #
+ # Since this is referenced both when passing the file and when deciding which
+ # warnings to enable, store it in a separate variable here.
+-use_clang_warning_suppression_file =
+-    is_clang && clang_warning_suppression_file != ""
++use_clang_warning_suppression_file = false
++#    is_clang && clang_warning_suppression_file != ""
+ 
+ # default_include_dirs ---------------------------------------------------------
+ #
+@@ -628,7 +628,7 @@ config("compiler") {
+     # The performance improvement does not seem worth the risk. See
+     # https://crbug.com/484082200 for background and https://crrev.com/c/7593035
+     # for discussion.
+-    if (!is_wasm) {
++    if (!is_wasm && clang_version == "23") {
+       cflags += [ "-fno-lifetime-dse" ]
+     }
+ 
+@@ -673,7 +673,8 @@ config("compiler") {
+     # TODO(crbug.com/376278218): This causes segfault on Linux ARM builds.
+     # It also causes segfault on Linux s390x:
+     # https://github.com/llvm/llvm-project/issues/149511
+-    if (is_linux && use_lld && current_cpu != "arm" && current_cpu != "s390x") {
++    if (is_linux && use_lld && current_cpu != "arm" && current_cpu != "s390x" &&
++        current_cpu != "mips64el") {
+       cflags += [ "-Wa,--crel,--allow-experimental-crel" ]
+     }
+   }
+@@ -1651,10 +1652,6 @@ config("compiler_cpu_abi") {
+         cflags += [ "--target=loongarch64-linux-gnu" ]
+         ldflags += [ "--target=loongarch64-linux-gnu" ]
+       }
+-      cflags += [
+-        "-mabi=lp64d",
+-        "-mcmodel=medium",
+-      ]
+     } else if (current_cpu == "s390x") {
+       if (is_clang) {
+         cflags += [ "--target=s390x-unknown-linux-gnu" ]
+@@ -1666,6 +1663,9 @@ config("compiler_cpu_abi") {
+   }
+ 
+   asmflags = cflags
++  if (current_cpu == "mips64el") {
++    rustflags = [ "-Cllvm-args=-mips-jalr-reloc=false" ]
++  }
+ }
+ 
+ # This provides options to tweak code generation that are necessary
+@@ -1911,7 +1911,8 @@ config("clang_warning_suppression") {
+ #
+ # See also: https://crbug.com/40891132#comment10
+ config("sanitize_c_array_bounds") {
+-  if (!is_ubsan && is_clang && !(is_asan && target_cpu == "x86")) {
++  if (!is_ubsan && is_clang && clang_version == "23" &&
++      !(is_asan && target_cpu == "x86")) {
+     cflags = [
+       "-fsanitize=array-bounds",
+       "-fsanitize-trap=array-bounds",
+@@ -1935,7 +1936,7 @@ config("sanitize_c_array_bounds") {
+ # functions (https://crbug.com/489565636). This is equivalent to inserting
+ # `NOTREACHED()` at the end of such functions.
+ config("sanitize_return") {
+-  if (!is_ubsan && is_clang) {
++  if (!is_ubsan && is_clang && clang_version == "23") {
+     cflags = [
+       "-fsanitize=return",
+       "-fsanitize-trap=return",
+@@ -2282,8 +2283,6 @@ config("default_warnings") {
+       # TODO(crbug.com/376641662): Fix and re-enable.
+       "-Wno-nontrivial-memcall",
+ 
+-      # TODO(crbug.com/432275627): Fix and re-enable.
+-      "-Wno-uninitialized-const-pointer",
+     ]
+ 
+     cflags_cc += [
+@@ -2324,7 +2323,7 @@ config("default_warnings") {
+       # https://clang.llvm.org/docs/DiagnosticsReference.html#wunique-object-duplication
+       # If you still have trouble resolving it, file a bug asking for advice in the
+       # Chromium > Tools > LLVM component, and cc dloehr and thakis.
+-      cflags_cc += [ "-Wunique-object-duplication" ]
++      cflags_cc += []
+     }
+ 
+     if (is_wasm) {
+@@ -2665,7 +2664,6 @@ config("thin_archive") {
+     # archives.
+     arflags = [
+       "-T",
+-      "-S",
+     ]
+   } else if (is_win && use_lld) {
+     arflags = [ "/llvmlibthin" ]
+@@ -2723,7 +2721,7 @@ config("wglobal_constructors") {
+ config("unnecessary_virtual_specifier_warning") {
+   cflags = []
+   if (is_chromeos) {
+-    cflags += [ "-Wno-unnecessary-virtual-specifier" ]
++    cflags += []
+   }
+ }
+ 
+diff --git a/build/toolchain/gcc_toolchain.gni b/build/toolchain/gcc_toolchain.gni
+index 6c3298cbebd92..9bd14c56ddb57 100644
+--- a/build/toolchain/gcc_toolchain.gni
++++ b/build/toolchain/gcc_toolchain.gni
+@@ -939,6 +939,12 @@ template("clang_toolchain") {
+ 
+     cc = "${prefix}/clang"
+     cxx = "${prefix}/clang++"
++    if (clang_cc_path != "") {
++      cc = clang_cc_path
++    }
++    if (clang_cxx_path != "") {
++      cxx = clang_cxx_path
++    }
+     ld = cxx
+     readelf = "${prefix}/llvm-readelf"
+     ar = "${prefix}/llvm-ar"
+diff --git a/third_party/simdutf/simdutf.h b/third_party/simdutf/simdutf.h
+index a7a27a6697988..9d915152d5188 100644
+--- a/third_party/simdutf/simdutf.h
++++ b/third_party/simdutf/simdutf.h
+@@ -874,8 +874,8 @@ struct simdutf_riscv_hwprobe {
+ #if defined(__loongarch__) && defined(__linux__)
+   #include <sys/auxv.h>
+ // bits/hwcap.h
+-// #define HWCAP_LOONGARCH_LSX             (1 << 4)
+-// #define HWCAP_LOONGARCH_LASX            (1 << 5)
++#define HWCAP_LOONGARCH_LSX             (1 << 4)
++#define HWCAP_LOONGARCH_LASX            (1 << 5)
+ #endif
+ 
+ namespace simdutf {
