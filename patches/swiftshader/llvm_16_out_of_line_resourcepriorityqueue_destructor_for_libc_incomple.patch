@@ -1,0 +1,31 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 15:47:34 +0000
+Subject: [PATCH] llvm-16: out-of-line ResourcePriorityQueue destructor for
+ libc++ incomplete type
+
+diff --git a/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h b/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h
+index bd63dd875..0af4f4720 100644
+--- a/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h
++++ b/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h
+@@ -75,6 +75,7 @@ namespace llvm {
+ 
+   public:
+     ResourcePriorityQueue(SelectionDAGISel *IS);
++    ~ResourcePriorityQueue() override;
+ 
+     bool isBottomUp() const override { return false; }
+ 
+diff --git a/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp b/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp
+index e0e8d503c..8da044713 100644
+--- a/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp
++++ b/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp
+@@ -40,6 +40,8 @@ static cl::opt<int> RegPressureThreshold(
+     "dfa-sched-reg-pressure-threshold", cl::Hidden, cl::init(5),
+     cl::desc("Track reg pressure and switch priority to in-depth"));
+ 
++ResourcePriorityQueue::~ResourcePriorityQueue() = default;
++
+ ResourcePriorityQueue::ResourcePriorityQueue(SelectionDAGISel *IS)
+     : Picker(this), InstrItins(IS->MF->getSubtarget().getInstrItineraryData()) {
+   const TargetSubtargetInfo &STI = IS->MF->getSubtarget();

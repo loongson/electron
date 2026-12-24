@@ -1,0 +1,3 @@
+swiftshader_switch_to_llvm_16_support.patch
+swiftshader_support_mips64el.patch
+llvm_16_out_of_line_resourcepriorityqueue_destructor_for_libc_incomple.patch
