@@ -1,0 +1,56 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 19:09:21 +0000
+Subject: [PATCH] swiftshader: llvm-16 and mips64el support
+
+diff --git a/src/Reactor/BUILD.gn b/src/Reactor/BUILD.gn
+index 67dfeb0ec..dcb13614a 100644
+--- a/src/Reactor/BUILD.gn
++++ b/src/Reactor/BUILD.gn
+@@ -307,7 +307,7 @@ if (supports_subzero) {
+ 
+ if (supports_llvm) {
+   swiftshader_source_set("swiftshader_llvm_reactor") {
+-    llvm_dir = "../../third_party/llvm-10.0"
++    llvm_dir = "../../third_party/llvm-16.0"
+ 
+     deps = [
+       ":swiftshader_reactor_base",
+diff --git a/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h b/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h
+index bd63dd875..0af4f4720 100644
+--- a/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h
++++ b/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h
+@@ -75,6 +75,7 @@ namespace llvm {
+ 
+   public:
+     ResourcePriorityQueue(SelectionDAGISel *IS);
++    ~ResourcePriorityQueue() override;
+ 
+     bool isBottomUp() const override { return false; }
+ 
+diff --git a/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp b/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp
+index e0e8d503c..8da044713 100644
+--- a/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp
++++ b/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp
+@@ -40,6 +40,8 @@ static cl::opt<int> RegPressureThreshold(
+     "dfa-sched-reg-pressure-threshold", cl::Hidden, cl::init(5),
+     cl::desc("Track reg pressure and switch priority to in-depth"));
+ 
++ResourcePriorityQueue::~ResourcePriorityQueue() = default;
++
+ ResourcePriorityQueue::ResourcePriorityQueue(SelectionDAGISel *IS)
+     : Picker(this), InstrItins(IS->MF->getSubtarget().getInstrItineraryData()) {
+   const TargetSubtargetInfo &STI = IS->MF->getSubtarget();
+diff --git a/third_party/marl/BUILD.gn b/third_party/marl/BUILD.gn
+index 4c0264892..12a53d56d 100644
+--- a/third_party/marl/BUILD.gn
++++ b/third_party/marl/BUILD.gn
+@@ -71,7 +71,7 @@ swiftshader_source_set("Marl") {
+         "src/osfiber_asm_arm.h",
+         "src/osfiber_asm_arm.S",
+       ]
+-    } else if (current_cpu == "mips64") {
++    } else if (current_cpu == "mips64el") {
+       sources += [
+         "src/osfiber_mips64.c",
+         "src/osfiber_asm_mips64.h",
