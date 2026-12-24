@@ -1,0 +1,37 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: zhoumingtao <zhoumingtao@loongson.cn>
+Date: Thu, 24 Dec 2026 15:46:32 +0000
+Subject: [PATCH] webrtc: support LoongArch64 and mips64el
+
+diff --git a/BUILD.gn b/BUILD.gn
+index 4d154f8e19..5688a51ed5 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -421,6 +421,14 @@ config("common_config") {
+     defines += [ "WEBRTC_HAS_NEON" ]
+   }
+ 
++  if (current_cpu == "loong64") {
++    defines += [ "WEBRTC_ARCH_LOONGARCH64" ]
++  }
++
++  if (current_cpu == "mips64el") {
++    defines += [ "WEBRTC_ARCH_MIPS64EL" ]
++  }
++
+   if (current_cpu == "arm") {
+     defines += [ "WEBRTC_ARCH_ARM" ]
+     if (arm_version >= 7) {
+diff --git a/rtc_base/platform_thread_types.cc b/rtc_base/platform_thread_types.cc
+index 20bf4afc44..614f20809b 100644
+--- a/rtc_base/platform_thread_types.cc
++++ b/rtc_base/platform_thread_types.cc
+@@ -16,7 +16,7 @@
+ #include <sys/prctl.h>
+ #include <sys/syscall.h>
+ 
+-#if !defined(WEBRTC_ARCH_ARM) && !defined(WEBRTC_ARCH_ARM64)
++#if !defined(WEBRTC_ARCH_ARM) && !defined(WEBRTC_ARCH_ARM64) && !defined(WEBRTC_ARCH_LOONGARCH64) && !defined(WEBRTC_ARCH_MIPS64EL)
+ #include <asm/unistd_64.h>
+ #endif
+ #endif
