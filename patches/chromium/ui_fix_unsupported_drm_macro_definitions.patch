@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 15:45:06 +0000
-Subject: [PATCH] ui: fix unsupported DRM macro definitions
+Subject: ui: fix unsupported DRM macro definitions
+
 
 diff --git a/ui/gfx/linux/drm_util_linux.cc b/ui/gfx/linux/drm_util_linux.cc
-index f121133c8241b..615737ba4dda6 100644
+index f121133c8241b8b742ba963ed67bf2a6b4015ce5..615737ba4dda604dd7b4e97b73f302e5b5e51258 100644
 --- a/ui/gfx/linux/drm_util_linux.cc
 +++ b/ui/gfx/linux/drm_util_linux.cc
 @@ -47,18 +47,22 @@ int GetFourCCFormatFromSharedImageFormat(const viz::SharedImageFormat& format) {

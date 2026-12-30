@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Nicol=C3=A1s=20Pe=C3=B1a?= <npm@chromium.org>
+From: =?utf-8?q?Nicol=C3=A1s=20Pe=C3=B1a?= <npm@chromium.org>
 Date: Fri, 21 Aug 2026 06:53:42 -0700
 Subject: [M152] [FedCM] Fix UAF when double clicking user other account
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

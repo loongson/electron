@@ -4,7 +4,7 @@ Date: Wed, 13 May 2026 15:51:57 +0200
 Subject: [M149] Reland "[scanner] Fix integer overflow in LiteralBuffer and
  guard stream limits"
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

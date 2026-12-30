@@ -3,7 +3,7 @@ From: Jakob Linke <jgruber@chromium.org>
 Date: Thu, 30 Apr 2026 09:32:00 +0200
 Subject: [array-buffer] Defer AttachView in DataView ctor past detach check
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 The DataView constructor registered the new view on the underlying

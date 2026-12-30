@@ -1,11 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 15:47:34 +0000
-Subject: [PATCH] llvm-16: out-of-line ResourcePriorityQueue destructor for
- libc++ incomplete type
+Subject: llvm-16: out-of-line ResourcePriorityQueue destructor for libc++
+ incomplete type
 
 diff --git a/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h b/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h
-index bd63dd875..0af4f4720 100644
+index bd63dd8756210fd28a63df4010f2caa36e0ad282..0af4f4720212b956b077521bd1a874cd0cbc7974 100644
 --- a/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h
 +++ b/third_party/llvm-16.0/llvm/include/llvm/CodeGen/ResourcePriorityQueue.h
 @@ -75,6 +75,7 @@ namespace llvm {
@@ -17,7 +17,7 @@ index bd63dd875..0af4f4720 100644
      bool isBottomUp() const override { return false; }
  
 diff --git a/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp b/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp
-index e0e8d503c..8da044713 100644
+index e0e8d503ca92a515153797bc2ea2eee953f0554e..8da044713c7e54dc8141587c5045e7f4eb906c5d 100644
 --- a/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp
 +++ b/third_party/llvm-16.0/llvm/lib/CodeGen/SelectionDAG/ResourcePriorityQueue.cpp
 @@ -40,6 +40,8 @@ static cl::opt<int> RegPressureThreshold(

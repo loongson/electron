@@ -1,11 +1,12 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 15:45:32 +0000
-Subject: [PATCH] loongarch64: enable LSX for Skia/libyuv, keep LASX off
+Subject: loongarch64: enable LSX for Skia/libyuv, keep LASX off
+
 
 diff --git a/skia/lasx_stubs.cc b/skia/lasx_stubs.cc
 new file mode 100644
-index 0000000000000..44f9002007cd2
+index 0000000000000000000000000000000000000000..44f9002007cd21f3b1f17c348cc22c1f40cf88c0
 --- /dev/null
 +++ b/skia/lasx_stubs.cc
 @@ -0,0 +1,12 @@

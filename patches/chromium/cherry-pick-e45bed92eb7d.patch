@@ -3,7 +3,7 @@ From: Dale Curtis <dalecurtis@chromium.org>
 Date: Mon, 5 Oct 2026 03:56:40 -0700
 Subject: [M150-LTS] Fix bugs during TextTrackContainer::UpdateDisplay
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 In TextTrackContainer::UpdateDisplay, active_cues was held as a const

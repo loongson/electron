@@ -1,10 +1,10 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Simon=20Z=C3=BCnd?= <szuend@chromium.org>
+From: =?utf-8?q?Simon=20Z=C3=BCnd?= <szuend@chromium.org>
 Date: Tue, 8 Sep 2026 12:16:18 +0200
 Subject: [compiler][objects] Record CompilationKind and outer_language_mode in
  ScriptFlags
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Record CompilationKind and outer_language_mode in ScriptFlags to

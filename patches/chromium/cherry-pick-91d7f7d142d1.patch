@@ -4,7 +4,7 @@ Date: Thu, 21 May 2026 02:34:40 -0700
 Subject: [M149] Roll inspector_protocol to
  d025eb48e8febbe8b846b2675e031295c8ef605e
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit ede5808211a1400283b09d958a988010cabde9e2)

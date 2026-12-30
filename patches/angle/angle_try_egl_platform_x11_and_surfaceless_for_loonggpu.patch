@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 15:46:30 +0000
-Subject: [PATCH] ANGLE: try EGL_PLATFORM_X11 and surfaceless for LoongGPU
+Subject: ANGLE: try EGL_PLATFORM_X11 and surfaceless for LoongGPU
+
 
 diff --git a/src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp b/src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp
-index 6687dccb23..a7d3b5ae3f 100644
+index 6687dccb23b3b6a2b7efab41c4b36a1d549b24ce..a7d3b5ae3f985dbcd3bc1b5aca6989eed78b5318 100644
 --- a/src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp
 +++ b/src/libANGLE/renderer/gl/egl/FunctionsEGL.cpp
 @@ -8,6 +8,8 @@

@@ -4,7 +4,7 @@ Date: Thu, 17 Sep 2026 13:49:15 +0200
 Subject: [M152] [compiler] Don't assume a memory fence for generated-code
  feedback
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

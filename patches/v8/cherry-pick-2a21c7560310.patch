@@ -3,7 +3,7 @@ From: Leszek Swirski <leszeks@chromium.org>
 Date: Wed, 29 Jul 2026 17:43:31 +0200
 Subject: [parser] Use creation-time scope in VariableDeclarationParsingScope
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 When parsing variable declarations that have destructuring, inner expressions within destructuring patterns can push child scopes (such as ClassScope) onto parser()->scope(), e.g. `let [class x{...x}]`

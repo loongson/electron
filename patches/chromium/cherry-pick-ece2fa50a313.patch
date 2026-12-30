@@ -1,10 +1,10 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mark Mentovai <mark@chromium.org>
 Date: Tue, 28 Jul 2026 11:32:41 -0400
-Subject: =?UTF-8?q?Fix=20MemorySnapshotSanitized=20for=2032-bit=20builds,?=
- =?UTF-8?q?=20where=20size=5Ft=20=E2=89=A0=20VMAddress?=
+Subject: =?utf-8?q?Fix=20MemorySnapshotSanitized=20for=2032-bit=20builds,?=
+ =?utf-8?q?=20where=20size=5Ft=20=E2=89=A0=20VMAddress?=
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 By explicitly requesting the desired specialization of std::min, this

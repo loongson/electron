@@ -1,5 +1,5 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Dominik=20R=C3=B6ttsches?= <drott@chromium.org>
+From: =?utf-8?q?Dominik=20R=C3=B6ttsches?= <drott@chromium.org>
 Date: Thu, 3 Sep 2026 15:12:47 +0300
 Subject: Add FcRwLock for POSIX
 

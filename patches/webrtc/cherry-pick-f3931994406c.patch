@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Erik=20Spr=C3=A5ng?= <sprang@webrtc.org>
+From: =?utf-8?q?Erik=20Spr=C3=A5ng?= <sprang@webrtc.org>
 Date: Tue, 21 Apr 2026 15:12:32 +0200
 Subject: [M148] Remove audio stream from old sync group on update.
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

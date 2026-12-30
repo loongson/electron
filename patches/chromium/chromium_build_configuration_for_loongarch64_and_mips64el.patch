@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 15:45:02 +0000
-Subject: [PATCH] Chromium: build configuration for LoongArch64 and mips64el
+Subject: Chromium: build configuration for LoongArch64 and mips64el
+
 
 diff --git a/build/linux/sysroot_scripts/sysroots.json b/build/linux/sysroot_scripts/sysroots.json
-index 06d88056a640a..bc9cbc1444562 100644
+index 06d88056a640acc6c0bef47dc70fe8cff78805c8..bc9cbc144456267b646bc811d7dd1d41ff8423f4 100644
 --- a/build/linux/sysroot_scripts/sysroots.json
 +++ b/build/linux/sysroot_scripts/sysroots.json
 @@ -35,6 +35,12 @@
@@ -21,7 +22,7 @@ index 06d88056a640a..bc9cbc1444562 100644
          "Sha256Sum": "8b37b8eefac38284c327146c05fa315b392c90a559888790a12b05a28fbcee40",
          "SysrootDir": "debian_bullseye_ppc64el-sysroot",
 diff --git a/third_party/breakpad/BUILD.gn b/third_party/breakpad/BUILD.gn
-index f90260b668753..1628787d44aa1 100644
+index f90260b668753b050ecdf06230da84f991f978e0..1628787d44aa1688097730b51ba3fd2cb24318ba 100644
 --- a/third_party/breakpad/BUILD.gn
 +++ b/third_party/breakpad/BUILD.gn
 @@ -248,6 +248,8 @@ if (!is_win) {
@@ -34,7 +35,7 @@ index f90260b668753..1628787d44aa1 100644
          "breakpad/src/processor/stackwalker_mips.h",
          "breakpad/src/processor/stackwalker_ppc.cc",
 diff --git a/third_party/dav1d/config/linux-noasm/generic/config.h b/third_party/dav1d/config/linux-noasm/generic/config.h
-index 354b0e47ab54f..7fe7e1590645f 100644
+index 354b0e47ab54f8d7293fdaf54944eb5b97106b65..7fe7e1590645faa3144fca6792d6139e175366c7 100644
 --- a/third_party/dav1d/config/linux-noasm/generic/config.h
 +++ b/third_party/dav1d/config/linux-noasm/generic/config.h
 @@ -5,6 +5,8 @@

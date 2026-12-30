@@ -3,7 +3,7 @@ From: Lukasz Anforowicz <lukasza@chromium.org>
 Date: Fri, 11 Sep 2026 16:21:53 -0700
 Subject: [orb] Add `text/pdf` to the `opaque-blocklisted-never-sniffed` list.
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 ORB already protects `application/pdf` so this should be a reasonable

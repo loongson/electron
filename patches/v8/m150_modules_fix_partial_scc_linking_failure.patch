@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Olivier=20Fl=C3=BCckiger?= <olivf@chromium.org>
+From: =?utf-8?q?Olivier=20Fl=C3=BCckiger?= <olivf@chromium.org>
 Date: Thu, 24 Sep 2026 14:00:46 +0000
 Subject: [M150] [modules] Fix partial SCC linking failure
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

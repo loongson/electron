@@ -1,11 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 15:46:32 +0000
-Subject: [PATCH] simdjson: define HWCAP_LOONGARCH_{LSX,LASX} for LoongArch64
- ABI 2.0
+Subject: simdjson: define HWCAP_LOONGARCH_{LSX,LASX} for LoongArch64 ABI 2.0
+
 
 diff --git a/deps/simdjson/simdjson.cpp b/deps/simdjson/simdjson.cpp
-index 6fa9693596b..5ec8606ad79 100644
+index 6fa9693596be0c3c0492c6d15e1af7f1383faeae..5ec8606ad7932174cc2dd25c24f95277a4966661 100644
 --- a/deps/simdjson/simdjson.cpp
 +++ b/deps/simdjson/simdjson.cpp
 @@ -8138,6 +8138,15 @@ static inline uint32_t detect_supported_architectures() {

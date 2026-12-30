@@ -3,7 +3,7 @@ From: Emmanuele Bassi <ebassi@igalia.com>
 Date: Thu, 9 Jul 2026 04:09:31 -0700
 Subject: Protect ParseChunk against re-entrancy
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 The chunk parser in libxml2 is not safe from re-entrancy: the parser

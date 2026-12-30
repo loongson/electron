@@ -4,7 +4,7 @@ Date: Tue, 6 Oct 2026 13:20:31 +0000
 Subject: [M150-LTS][debug] Step into function when OOM break fires at function
  entry
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 When the inspector's near-heap-limit callback requests an OOM break and

@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Dominic=20Battr=C3=A9?= <battre@chromium.org>
+From: =?utf-8?q?Dominic=20Battr=C3=A9?= <battre@chromium.org>
 Date: Tue, 14 Jul 2026 01:33:47 -0700
 Subject: Fix heap-buffer-overflow in SubstringSetMatcher
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 SubstringSetMatcher::AhoCorasickNode::SetEdge could overflow its

@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 15:45:14 +0000
-Subject: [PATCH] Chromium: fix LoongArch64 ABI 2.0 build flags
+Subject: Chromium: fix LoongArch64 ABI 2.0 build flags
+
 
 diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
-index fb33361e1a283..6e8684f33d1d4 100644
+index fb33361e1a28374f105ec5b7c36d409ca3fcb520..6e8684f33d1d44834b64fe04a1e09fc1107f93a1 100644
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
 @@ -292,8 +292,8 @@ assert(is_bot ||
@@ -113,7 +114,7 @@ index fb33361e1a283..6e8684f33d1d4 100644
  }
  
 diff --git a/build/toolchain/gcc_toolchain.gni b/build/toolchain/gcc_toolchain.gni
-index 6c3298cbebd92..9bd14c56ddb57 100644
+index 6c3298cbebd926f400e0d29ac67dfaf49fc77ed3..9bd14c56ddb57956ad8138513a79eeb5bdea06b7 100644
 --- a/build/toolchain/gcc_toolchain.gni
 +++ b/build/toolchain/gcc_toolchain.gni
 @@ -939,6 +939,12 @@ template("clang_toolchain") {
@@ -130,7 +131,7 @@ index 6c3298cbebd92..9bd14c56ddb57 100644
      readelf = "${prefix}/llvm-readelf"
      ar = "${prefix}/llvm-ar"
 diff --git a/third_party/simdutf/simdutf.h b/third_party/simdutf/simdutf.h
-index a7a27a6697988..9d915152d5188 100644
+index a7a27a6697988672a8a8cd2d4650e1c8a1c334bb..9d915152d518843c15460bedf6c024f9308f29b7 100644
 --- a/third_party/simdutf/simdutf.h
 +++ b/third_party/simdutf/simdutf.h
 @@ -874,8 +874,8 @@ struct simdutf_riscv_hwprobe {

@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 15:47:34 +0000
-Subject: [PATCH] skia: remove clang::musttail for mips64el
+Subject: skia: remove clang::musttail for mips64el
+
 
 diff --git a/modules/skcms/src/skcms_internals.h b/modules/skcms/src/skcms_internals.h
-index 02aa7b77a5..7666d6c7cc 100644
+index 02aa7b77a586c9e0e13e366aa43cdb563a57341b..7666d6c7ccdbe8ea582f47ef9c2d4e14fda9c54a 100644
 --- a/modules/skcms/src/skcms_internals.h
 +++ b/modules/skcms/src/skcms_internals.h
 @@ -53,6 +53,7 @@ extern "C" {
@@ -16,7 +17,7 @@ index 02aa7b77a5..7666d6c7cc 100644
              #define SKCMS_HAS_MUSTTAIL 1
          #endif
 diff --git a/src/core/SkRasterPipeline.h b/src/core/SkRasterPipeline.h
-index 2a2fd2cc42..7d0cbc8136 100644
+index 2a2fd2cc423362490b4b3b6c5043c6b8bcb9fbbf..7d0cbc8136cc0d5f9d539f8b70f5f38dd96369bd 100644
 --- a/src/core/SkRasterPipeline.h
 +++ b/src/core/SkRasterPipeline.h
 @@ -28,7 +28,7 @@ struct skcms_TransferFunction;

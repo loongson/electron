@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Erik=20Spr=C3=A5ng?= <sprang@chromium.org>
+From: =?utf-8?q?Erik=20Spr=C3=A5ng?= <sprang@chromium.org>
 Date: Wed, 1 Jul 2026 13:30:17 -0700
 Subject: [M148] Add better handling of RtcVideoDecoderAdapter init timeout.
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

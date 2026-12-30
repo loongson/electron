@@ -4,7 +4,7 @@ Date: Tue, 21 Apr 2026 19:48:39 +0200
 Subject: [maglev] Fix scope tracking at dead merge points in resumable
  functions
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 MarkBytecodeDead failed to update current_scope_info_ from the merge state
