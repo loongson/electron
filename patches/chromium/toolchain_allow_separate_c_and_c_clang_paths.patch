@@ -1,13 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:19 +0000
-Subject: [PATCH 03/12] toolchain: allow separate C and C++ clang paths
+Subject: toolchain: allow separate C and C++ clang paths
 
 The ABI 2.0 toolchain mixes clang versions for C and C++ (LLVM 20/21),
 so expose clang_cc_path/clang_cxx_path in clang.gni and honour them in the
 clang toolchain. Corresponds to ABI 1.0 patch 0013.
+
 diff --git a/build/config/clang/BUILD.gn b/build/config/clang/BUILD.gn
-index 299504f395cd0..65f47d8f88354 100644
+index 299504f395cd043c2efb38fa3c4e8a575146275b..65f47d8f8835480bd0b06488df8aaa5e65ee270e 100644
 --- a/build/config/clang/BUILD.gn
 +++ b/build/config/clang/BUILD.gn
 @@ -210,6 +210,8 @@ template("clang_lib") {
@@ -29,7 +30,7 @@ index 299504f395cd0..65f47d8f88354 100644
            assert(false)  # Unhandled cpu type
          }
 diff --git a/build/config/clang/clang.gni b/build/config/clang/clang.gni
-index 1e5dc57538e47..f0f33ecfd35c8 100644
+index 1e5dc57538e4702ea7ccaa77b83c19f5c80e655f..f0f33ecfd35c860c8a041cfa11cdc01ec16cd1a1 100644
 --- a/build/config/clang/clang.gni
 +++ b/build/config/clang/clang.gni
 @@ -85,6 +85,13 @@ declare_args() {
@@ -47,7 +48,7 @@ index 1e5dc57538e47..f0f33ecfd35c8 100644
    # is used for creating a MLGO corpus from Chromium in the non-ThinLTO case.
    clang_embed_bitcode = false
 diff --git a/build/toolchain/gcc_toolchain.gni b/build/toolchain/gcc_toolchain.gni
-index 612864d0dc573..79ee815486d33 100644
+index 612864d0dc5732f4aae74c35f7ac69e5cf7c9a97..79ee815486d33a494fce96bedd31ae0a282a7d84 100644
 --- a/build/toolchain/gcc_toolchain.gni
 +++ b/build/toolchain/gcc_toolchain.gni
 @@ -455,9 +455,13 @@ template("single_gcc_toolchain") {

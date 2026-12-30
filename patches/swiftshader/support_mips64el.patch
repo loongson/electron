@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Wed, 24 Jul 2024 07:20:29 +0000
-Subject: [PATCH 2/3] support mips64el
+Subject: support mips64el
+
 
 diff --git a/third_party/marl/BUILD.gn b/third_party/marl/BUILD.gn
-index 4c0264892..12a53d56d 100644
+index 4c0264892fb77d00b0ade0ba521dd6c3ea59ac20..12a53d56db372facd59061d4b191dc4870353269 100644
 --- a/third_party/marl/BUILD.gn
 +++ b/third_party/marl/BUILD.gn
 @@ -71,7 +71,7 @@ swiftshader_source_set("Marl") {

@@ -1,11 +1,12 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Tue, 31 Dec 2024 06:47:32 +0000
-Subject: [PATCH] breakpad add support for loongarch64
+Subject: breakpad add support for loongarch64
 
 support ABI 1.0
+
 diff --git a/Makefile.am b/Makefile.am
-index ee781aad..75e4f3ed 100644
+index ee781aad732b8d3cd41533ff7ebe8866c0e34b7a..75e4f3ede8d54c05157841bfa57a8dcebea5fe5d 100644
 --- a/Makefile.am
 +++ b/Makefile.am
 @@ -216,6 +216,7 @@ check_PROGRAMS += \
@@ -91,7 +92,7 @@ index ee781aad..75e4f3ed 100644
  	src/processor/stackwalker_ppc64.o \
  	src/processor/stackwalker_riscv.o \
 diff --git a/src/client/linux/dump_writer_common/raw_context_cpu.h b/src/client/linux/dump_writer_common/raw_context_cpu.h
-index ea4b6f6a..4126c6a1 100644
+index ea4b6f6a2957df86ea803ffb9cdd60067c776e33..4126c6a13a1c9d826f15f16e42533a6d5d129015 100644
 --- a/src/client/linux/dump_writer_common/raw_context_cpu.h
 +++ b/src/client/linux/dump_writer_common/raw_context_cpu.h
 @@ -51,6 +51,8 @@ typedef MDRawContextRISCV64 RawContextCPU;
@@ -104,7 +105,7 @@ index ea4b6f6a..4126c6a1 100644
  #error "This code has not been ported to your platform yet."
  #endif
 diff --git a/src/client/linux/dump_writer_common/thread_info.cc b/src/client/linux/dump_writer_common/thread_info.cc
-index 6288a056..0a163fd5 100644
+index 6288a056e09c5fbdafae59b0b2fe5267c5a08474..0a163fd5540cfba6a1429f4de9af6405d72b6428 100644
 --- a/src/client/linux/dump_writer_common/thread_info.cc
 +++ b/src/client/linux/dump_writer_common/thread_info.cc
 @@ -336,7 +336,23 @@ void ThreadInfo::FillCPUContext(RawContextCPU* out) const {
@@ -157,7 +158,7 @@ index 6288a056..0a163fd5 100644
  #  error "Unexpected __riscv_flen"
  # endif
 diff --git a/src/client/linux/dump_writer_common/thread_info.h b/src/client/linux/dump_writer_common/thread_info.h
-index af786bcc..5cd36fae 100644
+index af786bcc9680fcb7bc6ec4b994eee7b518cde4c1..5cd36faea7a1fe9f2700a58ca138adc489137705 100644
 --- a/src/client/linux/dump_writer_common/thread_info.h
 +++ b/src/client/linux/dump_writer_common/thread_info.h
 @@ -70,6 +70,9 @@ struct ThreadInfo {
@@ -171,7 +172,7 @@ index af786bcc..5cd36fae 100644
  
    // Returns the instruction pointer (platform-dependent impl.).
 diff --git a/src/client/linux/dump_writer_common/ucontext_reader.cc b/src/client/linux/dump_writer_common/ucontext_reader.cc
-index 76497683..fff38548 100644
+index 764976835550b1f16299edd93a4a60e9d00611ab..fff385482a8bda8f680e0b36fcb74589f6e2918b 100644
 --- a/src/client/linux/dump_writer_common/ucontext_reader.cc
 +++ b/src/client/linux/dump_writer_common/ucontext_reader.cc
 @@ -324,6 +324,27 @@ void UContextReader::FillCPUContext(RawContextCPU* out, const ucontext_t* uc) {
@@ -203,7 +204,7 @@ index 76497683..fff38548 100644
  
  }  // namespace google_breakpad
 diff --git a/src/client/linux/handler/exception_handler.cc b/src/client/linux/handler/exception_handler.cc
-index c16d4b29..6ab65a6e 100644
+index c16d4b29c97fe51a7012815a550faafb75575f07..6ab65a6e07593ac7f837cd8aa50a9e47faca5881 100644
 --- a/src/client/linux/handler/exception_handler.cc
 +++ b/src/client/linux/handler/exception_handler.cc
 @@ -731,6 +731,9 @@ bool ExceptionHandler::WriteMinidump() {
@@ -217,7 +218,7 @@ index c16d4b29..6ab65a6e 100644
  # error "This code has not been ported to your platform yet."
  #endif
 diff --git a/src/client/linux/handler/exception_handler.h b/src/client/linux/handler/exception_handler.h
-index 079a29ac..caafc9ec 100644
+index 079a29ac6fa2f239fdfff3cfb6034df13b94271f..caafc9ec0f5bdaa7dfb438b579e2ee12993b7294 100644
 --- a/src/client/linux/handler/exception_handler.h
 +++ b/src/client/linux/handler/exception_handler.h
 @@ -42,7 +42,7 @@
@@ -230,7 +231,7 @@ index 079a29ac..caafc9ec 100644
  // In case of MIPS and RISCV Linux FP state is already part of ucontext_t
  // so 'float_state' is not required.
 diff --git a/src/client/linux/microdump_writer/microdump_writer.cc b/src/client/linux/microdump_writer/microdump_writer.cc
-index 34a6eb63..ba75a194 100644
+index 34a6eb631184d6e0dc32bd938d98f561162a04bf..ba75a194d12565bb0c03a8a827cfe829f2b357d7 100644
 --- a/src/client/linux/microdump_writer/microdump_writer.cc
 +++ b/src/client/linux/microdump_writer/microdump_writer.cc
 @@ -351,6 +351,8 @@ class MicrodumpWriter {
@@ -243,7 +244,7 @@ index 34a6eb63..ba75a194 100644
  # error "This code has not been ported to your platform yet"
  #endif
 diff --git a/src/client/linux/microdump_writer/microdump_writer_unittest.cc b/src/client/linux/microdump_writer/microdump_writer_unittest.cc
-index 427e516c..cca4c9b0 100644
+index 427e516ccff02771ae1c184f4c8f0cb89d19421f..cca4c9b0490abaee095378e0ebc28e59305064a7 100644
 --- a/src/client/linux/microdump_writer/microdump_writer_unittest.cc
 +++ b/src/client/linux/microdump_writer/microdump_writer_unittest.cc
 @@ -282,9 +282,15 @@ TEST(MicrodumpWriterTest, BasicWithMappings) {
@@ -263,7 +264,7 @@ index 427e516c..cca4c9b0 100644
    ASSERT_NE(std::string::npos,
              buf.find("M 00001000 0000002A 00001000 "
 diff --git a/src/client/linux/minidump_writer/linux_core_dumper.cc b/src/client/linux/minidump_writer/linux_core_dumper.cc
-index 4bf9094e..c1141746 100644
+index 4bf9094e98259fefd951e12b0180fc14cad4c459..c1141746e11da453d669e71a99dd7fd09800584b 100644
 --- a/src/client/linux/minidump_writer/linux_core_dumper.cc
 +++ b/src/client/linux/minidump_writer/linux_core_dumper.cc
 @@ -46,6 +46,19 @@
@@ -317,7 +318,7 @@ index 4bf9094e..c1141746 100644
            crash_thread_ = pid;
            crash_signal_ = status->pr_info.si_signo;
 diff --git a/src/client/linux/minidump_writer/linux_dumper.h b/src/client/linux/minidump_writer/linux_dumper.h
-index 3a8715c6..dbc73486 100644
+index 3a8715c607562f0fa4434def859bcf636f1b3709..dbc73486ac2974d4784b96ef056a8043ad1dc0aa 100644
 --- a/src/client/linux/minidump_writer/linux_dumper.h
 +++ b/src/client/linux/minidump_writer/linux_dumper.h
 @@ -64,7 +64,8 @@ namespace google_breakpad {
@@ -331,7 +332,7 @@ index 3a8715c6..dbc73486 100644
  #endif
  
 diff --git a/src/client/linux/minidump_writer/linux_dumper_unittest_helper.cc b/src/client/linux/minidump_writer/linux_dumper_unittest_helper.cc
-index fddfd3ca..eba8f7bc 100644
+index fddfd3ca92a0d4feb1ed2ca0087a9668c19e032c..eba8f7bc729f999c09c4a9e5f9ef489dc1e1fd8b 100644
 --- a/src/client/linux/minidump_writer/linux_dumper_unittest_helper.cc
 +++ b/src/client/linux/minidump_writer/linux_dumper_unittest_helper.cc
 @@ -57,6 +57,8 @@
@@ -344,7 +345,7 @@ index fddfd3ca..eba8f7bc 100644
  #error This test has not been ported to this platform.
  #endif
 diff --git a/src/client/linux/minidump_writer/linux_ptrace_dumper.cc b/src/client/linux/minidump_writer/linux_ptrace_dumper.cc
-index 6e0b41d8..cb29ae68 100644
+index 6e0b41d85227980f107c655d19c44824096fcd92..cb29ae68e612c09b3a1aa69138179b1495778e42 100644
 --- a/src/client/linux/minidump_writer/linux_ptrace_dumper.cc
 +++ b/src/client/linux/minidump_writer/linux_ptrace_dumper.cc
 @@ -57,6 +57,19 @@
@@ -392,7 +393,7 @@ index 6e0b41d8..cb29ae68 100644
  # error "This code hasn't been ported to your platform yet."
  #endif
 diff --git a/src/client/linux/minidump_writer/linux_ptrace_dumper_unittest.cc b/src/client/linux/minidump_writer/linux_ptrace_dumper_unittest.cc
-index c33d448a..f776dadc 100644
+index c33d448abcc8e4aef56a583d1f20b31f4cbb87e9..f776dadc24182c73e1931510a200d5cb91e132cd 100644
 --- a/src/client/linux/minidump_writer/linux_ptrace_dumper_unittest.cc
 +++ b/src/client/linux/minidump_writer/linux_ptrace_dumper_unittest.cc
 @@ -469,6 +469,9 @@ TEST(LinuxPtraceDumperTest, VerifyStackReadWithMultipleThreads) {
@@ -415,7 +416,7 @@ index c33d448a..f776dadc 100644
  #error This test has not been ported to this platform.
  #endif
 diff --git a/src/client/linux/minidump_writer/minidump_writer.cc b/src/client/linux/minidump_writer/minidump_writer.cc
-index 70bd93c8..f26a82c9 100644
+index 70bd93c817e5ac3a0044ddf59bdb762e64fb4a5e..f26a82c9c4bf746559cfee52e6b5c65c96c9ebda 100644
 --- a/src/client/linux/minidump_writer/minidump_writer.cc
 +++ b/src/client/linux/minidump_writer/minidump_writer.cc
 @@ -957,7 +957,7 @@ class MinidumpWriter {
@@ -437,7 +438,7 @@ index 70bd93c8..f26a82c9 100644
          MD_CPU_ARCHITECTURE_X86;
  #else
 diff --git a/src/client/linux/minidump_writer/minidump_writer.h b/src/client/linux/minidump_writer/minidump_writer.h
-index 24e3c7bd..4b0dbdb9 100644
+index 24e3c7bdc263ee0aac184d1407300bd1a598f617..4b0dbdb9acdb0d493a774fec7d37a68431b20a5f 100644
 --- a/src/client/linux/minidump_writer/minidump_writer.h
 +++ b/src/client/linux/minidump_writer/minidump_writer.h
 @@ -47,7 +47,7 @@ class ExceptionHandler;
@@ -450,7 +451,7 @@ index 24e3c7bd..4b0dbdb9 100644
  #endif
  
 diff --git a/src/client/linux/minidump_writer/minidump_writer_unittest.cc b/src/client/linux/minidump_writer/minidump_writer_unittest.cc
-index 449ac189..9661ffd3 100644
+index 449ac189d530bb0d017cb63cf8ecf0bb47cb7e77..9661ffd30e35927e28d8b5eba1ff68a1cbd150cf 100644
 --- a/src/client/linux/minidump_writer/minidump_writer_unittest.cc
 +++ b/src/client/linux/minidump_writer/minidump_writer_unittest.cc
 @@ -723,6 +723,9 @@ TEST(MinidumpWriterTest, InvalidStackPointer) {
@@ -464,7 +465,7 @@ index 449ac189..9661ffd3 100644
  # error "This code has not been ported to your platform yet."
  #endif
 diff --git a/src/common/dwarf_cfi_to_module.cc b/src/common/dwarf_cfi_to_module.cc
-index c9f47079..4b5b33c4 100644
+index c9f47079113a15414de4b77ea43971ef0f2f827e..4b5b33c43cf422ef7cd3a6ec1b5c23381c6ae4e1 100644
 --- a/src/common/dwarf_cfi_to_module.cc
 +++ b/src/common/dwarf_cfi_to_module.cc
 @@ -149,6 +149,22 @@ vector<std::string> DwarfCFIToModule::RegisterNames::MIPS() {
@@ -491,7 +492,7 @@ index c9f47079..4b5b33c4 100644
    static const char *const names[] = {
      "pc",  "ra",  "sp",  "gp",  "tp",  "t0",  "t1",  "t2",
 diff --git a/src/common/dwarf_cfi_to_module.h b/src/common/dwarf_cfi_to_module.h
-index 3fdef9fa..9c15323e 100644
+index 3fdef9fa023854030fd8fc6017a7b9a02d245621..9c15323e73e5e7a83be23742641b67349557800f 100644
 --- a/src/common/dwarf_cfi_to_module.h
 +++ b/src/common/dwarf_cfi_to_module.h
 @@ -116,6 +116,9 @@ class DwarfCFIToModule: public CallFrameInfo::Handler {
@@ -505,7 +506,7 @@ index 3fdef9fa..9c15323e 100644
      // Given STRINGS, an array of C strings with SIZE elements, return an
      // equivalent vector<std::string>.
 diff --git a/src/common/linux/breakpad_getcontext.S b/src/common/linux/breakpad_getcontext.S
-index bb3d5c64..0ba64ca1 100644
+index bb3d5c64e61ecfd3c99c960ac70a934ce814e3c7..0ba64ca1c932eaffe56e80ff65a874eca98b21b2 100644
 --- a/src/common/linux/breakpad_getcontext.S
 +++ b/src/common/linux/breakpad_getcontext.S
 @@ -275,10 +275,10 @@ breakpad_getcontext:
@@ -622,7 +623,7 @@ index bb3d5c64..0ba64ca1 100644
  /* The x64 implementation of breakpad_getcontext was derived in part
     from the implementation of libunwind which requires the following
 diff --git a/src/common/linux/dump_symbols.cc b/src/common/linux/dump_symbols.cc
-index 615aecd0..3d8efcd8 100644
+index 615aecd02d69ecbb21fc8472b83065ba79f1beac..3d8efcd82cc75dab8a325a452bfd6049b245ff0f 100644
 --- a/src/common/linux/dump_symbols.cc
 +++ b/src/common/linux/dump_symbols.cc
 @@ -110,6 +110,10 @@ using google_breakpad::wasteful_vector;
@@ -655,7 +656,7 @@ index 615aecd0..3d8efcd8 100644
      default: return nullptr;
    }
 diff --git a/src/common/linux/memory_mapped_file.cc b/src/common/linux/memory_mapped_file.cc
-index 9b1d5ab7..17c54f84 100644
+index 9b1d5ab7646374a974a9c99106efb3a1170e0702..17c54f843a87ee9a160756a008446db665fa77be 100644
 --- a/src/common/linux/memory_mapped_file.cc
 +++ b/src/common/linux/memory_mapped_file.cc
 @@ -72,7 +72,8 @@ bool MemoryMappedFile::Map(const char* path, size_t offset) {
@@ -669,7 +670,7 @@ index 9b1d5ab7..17c54f84 100644
    struct kernel_stat st;
    __builtin_memset(&st, 0, sizeof(st));
 diff --git a/src/common/linux/memory_mapped_file_unittest.cc b/src/common/linux/memory_mapped_file_unittest.cc
-index 28f004fe..e4292d64 100644
+index 28f004fe0e0943bba1ab46354b879dbd5ef156ff..e4292d64078fd7378705a6cc56a25290b2a6a577 100644
 --- a/src/common/linux/memory_mapped_file_unittest.cc
 +++ b/src/common/linux/memory_mapped_file_unittest.cc
 @@ -178,7 +178,11 @@ TEST_F(MemoryMappedFileTest, RemapAfterMap) {
@@ -685,7 +686,7 @@ index 28f004fe..e4292d64 100644
    size_t data1_size = sizeof(data1);
    for (size_t i = 0; i < data1_size; ++i) {
 diff --git a/src/common/linux/ucontext_constants.h b/src/common/linux/ucontext_constants.h
-index 3dcdecb0..60e0ff66 100644
+index 3dcdecb08bb3eafa6cf55aecfcf19ed4f48af833..60e0ff6628923ba57692b430a33c07384a1d7d7d 100644
 --- a/src/common/linux/ucontext_constants.h
 +++ b/src/common/linux/ucontext_constants.h
 @@ -115,6 +115,19 @@
@@ -709,7 +710,7 @@ index 3dcdecb0..60e0ff66 100644
  
  #define MCONTEXT_GREGS_OFFSET     40
 diff --git a/src/common/memory_allocator_unittest.cc b/src/common/memory_allocator_unittest.cc
-index 08e0f8b8..705abb6a 100644
+index 08e0f8b8398f6c303f2875c7dfd92ac71c85dac3..705abb6a342159700bf7382135f22d22268144cb 100644
 --- a/src/common/memory_allocator_unittest.cc
 +++ b/src/common/memory_allocator_unittest.cc
 @@ -63,7 +63,7 @@ TEST(PageAllocatorTest, LargeObject) {
@@ -723,7 +724,7 @@ index 08e0f8b8..705abb6a 100644
    for (unsigned i = 1; i < 10; ++i) {
 diff --git a/src/google_breakpad/common/minidump_cpu_loongarch64.h b/src/google_breakpad/common/minidump_cpu_loongarch64.h
 new file mode 100644
-index 00000000..a0945a38
+index 0000000000000000000000000000000000000000..a0945a38106be4c1b41a91986a5f3034c2ceb27d
 --- /dev/null
 +++ b/src/google_breakpad/common/minidump_cpu_loongarch64.h
 @@ -0,0 +1,146 @@
@@ -874,7 +875,7 @@ index 00000000..a0945a38
 +
 +#endif  // GOOGLE_BREAKPAD_COMMON_MINIDUMP_CPU_LOONGARCH64_H__
 diff --git a/src/google_breakpad/common/minidump_format.h b/src/google_breakpad/common/minidump_format.h
-index 959d15ba..c06ed3a7 100644
+index 959d15ba2f40124c84b070f9d74f6151261171a5..c06ed3a7455493b0470ea7fc48ceb53088eb882a 100644
 --- a/src/google_breakpad/common/minidump_format.h
 +++ b/src/google_breakpad/common/minidump_format.h
 @@ -120,6 +120,7 @@ typedef struct {
@@ -894,7 +895,7 @@ index 959d15ba..c06ed3a7 100644
  } MDCPUArchitecture;
  
 diff --git a/src/google_breakpad/processor/dump_context.h b/src/google_breakpad/processor/dump_context.h
-index 7a1c643e..a4af1600 100644
+index 7a1c643e2df81c53f41e5934a167aef70748b81d..a4af16001304817603f6566553fb787b5abe777c 100644
 --- a/src/google_breakpad/processor/dump_context.h
 +++ b/src/google_breakpad/processor/dump_context.h
 @@ -63,6 +63,7 @@ class DumpContext : public DumpObject {
@@ -922,7 +923,7 @@ index 7a1c643e..a4af1600 100644
  
    // Store this separately because of the weirdo AMD64 context
 diff --git a/src/google_breakpad/processor/stack_frame_cpu.h b/src/google_breakpad/processor/stack_frame_cpu.h
-index 086a6f5a..090b9306 100644
+index 086a6f5a487869066a8b7c8b79a63af840407691..090b9306d46e3581d9c143615dd395442de269b6 100644
 --- a/src/google_breakpad/processor/stack_frame_cpu.h
 +++ b/src/google_breakpad/processor/stack_frame_cpu.h
 @@ -514,6 +514,66 @@ struct StackFrameRISCV64 : public StackFrame {
@@ -993,7 +994,7 @@ index 086a6f5a..090b9306 100644
  
  #endif  // GOOGLE_BREAKPAD_PROCESSOR_STACK_FRAME_CPU_H__
 diff --git a/src/processor/dump_context.cc b/src/processor/dump_context.cc
-index 372fee5e..5e1da636 100644
+index 372fee5ee0ee2b0049db10025efc5600abda70da..5e1da63651d201ff7ce4ea6e785b03fc359f8d98 100644
 --- a/src/processor/dump_context.cc
 +++ b/src/processor/dump_context.cc
 @@ -161,6 +161,15 @@ const MDRawContextRISCV64* DumpContext::GetContextRISCV64() const {
@@ -1083,7 +1084,7 @@ index 372fee5e..5e1da636 100644
      default: {
        break;
 diff --git a/src/processor/minidump.cc b/src/processor/minidump.cc
-index 76310090..cfa3a370 100644
+index 763100902673c53dd319df99ff91599877875602..cfa3a37041d7891900b02d80e0c2d4eded47c9fa 100644
 --- a/src/processor/minidump.cc
 +++ b/src/processor/minidump.cc
 @@ -115,6 +115,8 @@ bool IsContextSizeUnique(uint32_t context_size) {
@@ -1187,7 +1188,7 @@ index 76310090..cfa3a370 100644
          *context_cpu_flags = 0;
          break;
 diff --git a/src/processor/minidump_processor.cc b/src/processor/minidump_processor.cc
-index 00a1aa6a..b361fe4f 100644
+index 00a1aa6abc1aee030887c0e9388d431a8e8628f3..b361fe4fdd8786e352b43f64c0d04923d4b22995 100644
 --- a/src/processor/minidump_processor.cc
 +++ b/src/processor/minidump_processor.cc
 @@ -445,6 +445,7 @@ static uint64_t GetAddressForArchitecture(const MDCPUArchitecture architecture,
@@ -1211,7 +1212,7 @@ index 00a1aa6a..b361fe4f 100644
        // Assign the numeric architecture ID into the CPU string.
        char cpu_string[7];
 diff --git a/src/processor/stackwalk_common.cc b/src/processor/stackwalk_common.cc
-index 094f6112..97906a2f 100644
+index 094f61126e79068f93bc493df6a4600957242f28..97906a2ff74220ca3b72679b2bf30bc902994f66 100644
 --- a/src/processor/stackwalk_common.cc
 +++ b/src/processor/stackwalk_common.cc
 @@ -1062,7 +1062,147 @@ static void PrintStack(const CallStack* stack, const std::string& cpu,
@@ -1364,7 +1365,7 @@ index 094f6112..97906a2f 100644
      printf("\n    Found by: %s\n", frame->trust_description().c_str());
  
 diff --git a/src/processor/stackwalker.cc b/src/processor/stackwalker.cc
-index 0390f22f..e875eae5 100644
+index 0390f22fb1bc88030288ae641d3fd099faac3c9c..e875eae54b4f216e93528217206d80db77b27a0e 100644
 --- a/src/processor/stackwalker.cc
 +++ b/src/processor/stackwalker.cc
 @@ -61,6 +61,7 @@
@@ -1390,7 +1391,7 @@ index 0390f22f..e875eae5 100644
        int fp_register = -1;
 diff --git a/src/processor/stackwalker_loongarch64.cc b/src/processor/stackwalker_loongarch64.cc
 new file mode 100644
-index 00000000..1ba493be
+index 0000000000000000000000000000000000000000..1ba493be0cff97b6816d794de987f0b19bf92a21
 --- /dev/null
 +++ b/src/processor/stackwalker_loongarch64.cc
 @@ -0,0 +1,289 @@
@@ -1685,7 +1686,7 @@ index 00000000..1ba493be
 +}  // namespace google_breakpad
 diff --git a/src/processor/stackwalker_loongarch64.h b/src/processor/stackwalker_loongarch64.h
 new file mode 100644
-index 00000000..16991e18
+index 0000000000000000000000000000000000000000..16991e182ef56a3d973930ad08195a1c5cd1c4ab
 --- /dev/null
 +++ b/src/processor/stackwalker_loongarch64.h
 @@ -0,0 +1,83 @@
@@ -1774,7 +1775,7 @@ index 00000000..16991e18
 +#endif  // PROCESSOR_STACKWALKER_LOONGARCH64_H__
 diff --git a/src/processor/stackwalker_loongarch64_unittest.cc b/src/processor/stackwalker_loongarch64_unittest.cc
 new file mode 100644
-index 00000000..3b30bb19
+index 0000000000000000000000000000000000000000..3b30bb199e0b64bfa87d68e0684b533f023c96bb
 --- /dev/null
 +++ b/src/processor/stackwalker_loongarch64_unittest.cc
 @@ -0,0 +1,717 @@
@@ -2496,7 +2497,7 @@ index 00000000..3b30bb19
 +  ASSERT_EQ(1U, frames->size());
 +}
 diff --git a/src/processor/synth_minidump.h b/src/processor/synth_minidump.h
-index 3681c429..e48f4307 100644
+index 3681c4291de1b87bd7ecbb69598493e861e0520e..e48f4307014a8d64e3154a47502a38596db2d000 100644
 --- a/src/processor/synth_minidump.h
 +++ b/src/processor/synth_minidump.h
 @@ -227,6 +227,7 @@ class Context: public Section {
@@ -2508,7 +2509,7 @@ index 3681c429..e48f4307 100644
    Context(const Dump& dump) : Section(dump) {}
    // Add constructors for other architectures here. Remember to byteswap.
 diff --git a/src/tools/linux/md2core/minidump-2-core.cc b/src/tools/linux/md2core/minidump-2-core.cc
-index 59ee589f..bbb6e949 100644
+index 59ee589fbc4ec3b3ede57bd803f232bb8392aab8..bbb6e949464235c074319cd9a753104c39964e5b 100644
 --- a/src/tools/linux/md2core/minidump-2-core.cc
 +++ b/src/tools/linux/md2core/minidump-2-core.cc
 @@ -82,6 +82,8 @@

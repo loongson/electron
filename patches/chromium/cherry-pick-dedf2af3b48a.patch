@@ -3,7 +3,7 @@ From: mjackson <mjackson@microsoft.com>
 Date: Thu, 22 Oct 2026 14:37:31 -0700
 Subject: Prevent cross-origin pixels in ImageDocument copy commands
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Before copying an image from an image document, check the image the page

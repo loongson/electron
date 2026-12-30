@@ -1,11 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Tue, 24 Nov 2026 02:05:19 +0000
-Subject: [PATCH 08/12] skia/blink: LoongArch LSX workarounds for LLVM 22
- ABI1.0
+Subject: skia/blink: LoongArch LSX workarounds for LLVM 22 ABI1.0
+
 
 diff --git a/skia/BUILD.gn b/skia/BUILD.gn
-index ef4a697c98bc0..c0e3ff1d5e306 100644
+index ef4a697c98bc0291fd4fe5005807a3c3c057e8ea..c0e3ff1d5e3063672a938f42ad91ec6c2cd750c7 100644
 --- a/skia/BUILD.gn
 +++ b/skia/BUILD.gn
 @@ -6,6 +6,7 @@ import("//build/buildflag_header.gni")
@@ -115,7 +115,7 @@ index ef4a697c98bc0..c0e3ff1d5e306 100644
      if (skia_use_dawn) {
        sources += skia_graphite_dawn_sources
 diff --git a/third_party/blink/renderer/platform/BUILD.gn b/third_party/blink/renderer/platform/BUILD.gn
-index ed813b366c709..1c17147029c70 100644
+index ed813b366c7097a69d1356722d2f2f4c92107498..1c17147029c70f7520aa25d2b892ad0cf2cf4a7f 100644
 --- a/third_party/blink/renderer/platform/BUILD.gn
 +++ b/third_party/blink/renderer/platform/BUILD.gn
 @@ -6,6 +6,7 @@ import("//base/trace_event/tracing.gni")
@@ -136,7 +136,7 @@ index ed813b366c709..1c17147029c70 100644
        "-mlsx",
        "-flax-vector-conversions=all",
 diff --git a/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h b/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h
-index 114f3c112e8d5..66f8f54e399bd 100644
+index 114f3c112e8d597ce1a026172e80c1dcc2e3e1bd..66f8f54e399bd94d8589c1dda4a73eb0b3c1906a 100644
 --- a/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h
 +++ b/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h
 @@ -7,7 +7,7 @@
@@ -157,7 +157,7 @@ index 114f3c112e8d5..66f8f54e399bd 100644
  
  #endif  // THIRD_PARTY_BLINK_RENDERER_PLATFORM_GRAPHICS_CPU_LOONGARCH64_WEBGL_IMAGE_CONVERSION_LSX_H_
 diff --git a/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc b/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc
-index 8a4681163a111..2728afc196b74 100644
+index 8a4681163a111f72e4d5c0cc58130b5b6e2394b3..2728afc196b7441fb835cc993d6719a7af4839e2 100644
 --- a/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc
 +++ b/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc
 @@ -912,7 +912,7 @@ void Unpack<WebGLImageConversion::kDataFormatBGRA8, uint8_t, uint8_t>(

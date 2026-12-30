@@ -1,11 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Mon, 21 Dec 2026 02:45:37 +0000
-Subject: [PATCH] loongarch64: enable LoongGPU acceleration and avoid its
- timer-query crash
+Subject: loongarch64: enable LoongGPU acceleration and avoid its timer-query
+ crash
 
 diff --git a/gpu/config/gpu_driver_bug_list.json b/gpu/config/gpu_driver_bug_list.json
-index 4cac0c6c20863..70faac0b7a205 100644
+index 4cac0c6c2086373e3c93923a451d38f8a61fef18..70faac0b7a2052330152e69473b8557d1d666cbf 100644
 --- a/gpu/config/gpu_driver_bug_list.json
 +++ b/gpu/config/gpu_driver_bug_list.json
 @@ -4020,6 +4020,23 @@
@@ -33,7 +33,7 @@ index 4cac0c6c20863..70faac0b7a205 100644
    ]
  }
 diff --git a/gpu/config/software_rendering_list.json b/gpu/config/software_rendering_list.json
-index 06c0ecd23ca72..df964be8ae674 100644
+index 06c0ecd23ca728d1b8a65d388b617ec098de9db4..df964be8ae6742e273f44dda1c2eedef04566501 100644
 --- a/gpu/config/software_rendering_list.json
 +++ b/gpu/config/software_rendering_list.json
 @@ -1550,24 +1550,6 @@

@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 10:26:01 +0000
-Subject: [PATCH 3/3] regenerate loong64 ffmpeg config for Chromium 156
+Subject: regenerate loong64 ffmpeg config for Chromium 156
+
 
 diff --git a/chromium/config/Chrome/linux/loong64/config.h b/chromium/config/Chrome/linux/loong64/config.h
-index 2dca57da29..e66438228d 100644
+index 2dca57da29021049596ff38f37963bd903e4ac14..e66438228da92c028ebbd1b3807fe218ec56c0e4 100644
 --- a/chromium/config/Chrome/linux/loong64/config.h
 +++ b/chromium/config/Chrome/linux/loong64/config.h
 @@ -1,12 +1,12 @@
@@ -71,7 +72,7 @@ index 2dca57da29..e66438228d 100644
 +#define ARCH_RISCV32 0
 +#define ARCH_RISCV64 0
 diff --git a/chromium/config/Chrome/linux/loong64/config_components.h b/chromium/config/Chrome/linux/loong64/config_components.h
-index 5737f74785..7168328656 100644
+index 5737f7478551a523189ffc22b169e983ea75aa3b..716832865615ef94de78d91aa49ce970314e4273 100644
 --- a/chromium/config/Chrome/linux/loong64/config_components.h
 +++ b/chromium/config/Chrome/linux/loong64/config_components.h
 @@ -453,6 +453,7 @@
@@ -91,7 +92,7 @@ index 5737f74785..7168328656 100644
  #define CONFIG_LIBRTMP_PROTOCOL 0
  #define CONFIG_LIBRTMPE_PROTOCOL 0
 diff --git a/chromium/config/Chrome/linux/loong64/libavutil/ffversion.h b/chromium/config/Chrome/linux/loong64/libavutil/ffversion.h
-index 585e7864ed..e443efbb4c 100644
+index 585e7864edbe4897dbac677b12e5032ca9ba210a..e443efbb4c25b4de41d9147a779c092c790c122a 100644
 --- a/chromium/config/Chrome/linux/loong64/libavutil/ffversion.h
 +++ b/chromium/config/Chrome/linux/loong64/libavutil/ffversion.h
 @@ -1,5 +1,5 @@

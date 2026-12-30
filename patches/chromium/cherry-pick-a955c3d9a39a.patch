@@ -4,7 +4,7 @@ Date: Wed, 11 Nov 2026 05:40:35 -0800
 Subject: [M156] [ImageCapture] Scope device session lookups to the requesting
  frame
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

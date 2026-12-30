@@ -1,15 +1,16 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:21 +0000
-Subject: [PATCH 04/12] build: adapt compiler, linker and sanitizer flags for
- LoongArch64 ABI 2.0
+Subject: build: adapt compiler, linker and sanitizer flags for LoongArch64 ABI
+ 2.0
 
 Drop the LoongArch -mcmodel=large (ABI 2.0 does not need it and LLVM 21
 rejects it for some triples), gate the UBSan hardening and the newer clang
 warning flags so the ABI 2.0 toolchain accepts them. Corresponds to ABI 1.0
 patches 0011/0014/0015.
+
 diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
-index 2a107602b8d5f..bc41721d50f91 100644
+index 2a107602b8d5f96bf1a161caf8d8f3c7b6078510..bc41721d50f91fce4e993d934e43baceb47d5efc 100644
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
 @@ -284,8 +284,8 @@ assert(is_bot ||
@@ -98,7 +99,7 @@ index 2a107602b8d5f..bc41721d50f91 100644
  }
  
 diff --git a/build/config/compiler_cpu_abi.gn b/build/config/compiler_cpu_abi.gn
-index ae62bab587e7d..621fc1827993b 100644
+index ae62bab587e7dd1727cc44550d9fad42a23cf3ce..621fc1827993b6a7677a1a0608a9f66067279590 100644
 --- a/build/config/compiler_cpu_abi.gn
 +++ b/build/config/compiler_cpu_abi.gn
 @@ -351,10 +351,6 @@ if ((is_posix && !is_apple) || is_fuchsia) {
@@ -113,7 +114,7 @@ index ae62bab587e7d..621fc1827993b 100644
      if (is_clang && current_os != "zos") {
        cpu_abi_cflags += [ "--target=s390x-unknown-linux-gnu" ]
 diff --git a/build/config/sanitizers/sanitizers.gni b/build/config/sanitizers/sanitizers.gni
-index d06cc2953efa8..2d2d3099cc5ee 100644
+index d06cc2953efa84e09b39fd5e8df24e3bebaf072d..2d2d3099cc5ee60229ab7bba5ec6be7cced64c44 100644
 --- a/build/config/sanitizers/sanitizers.gni
 +++ b/build/config/sanitizers/sanitizers.gni
 @@ -526,7 +526,11 @@ template("ubsan_hardening") {
@@ -130,7 +131,7 @@ index d06cc2953efa8..2d2d3099cc5ee 100644
        _condition = invoker.condition && _condition
      }
 diff --git a/build/toolchain/toolchain.gni b/build/toolchain/toolchain.gni
-index 9aafac89f7fc3..d59c313330511 100644
+index 9aafac89f7fc34b817a35bd0b1fd7f8bd9ba981b..d59c313330511dff1f7cd3f94435451d22cceba6 100644
 --- a/build/toolchain/toolchain.gni
 +++ b/build/toolchain/toolchain.gni
 @@ -41,7 +41,7 @@ declare_args() {

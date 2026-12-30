@@ -1,11 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Tue, 24 Nov 2026 17:12:01 +0000
-Subject: [PATCH 11/12] resources: drop absolute toolchain paths from allowlist
- depfile
+Subject: resources: drop absolute toolchain paths from allowlist depfile
+
 
 diff --git a/tools/resources/generate_resource_allowlist.py b/tools/resources/generate_resource_allowlist.py
-index d10a0ec2428b3..79d1304622fe1 100755
+index d10a0ec2428b36d461b50a53817c75a7f583dc19..79d1304622fe13f119a899206d7c19bac6cbd796 100755
 --- a/tools/resources/generate_resource_allowlist.py
 +++ b/tools/resources/generate_resource_allowlist.py
 @@ -169,6 +169,10 @@ def WriteResourceAllowlist(args):

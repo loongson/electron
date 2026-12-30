@@ -3,7 +3,7 @@ From: Victor Gomes <victorgomes@chromium.org>
 Date: Thu, 5 Nov 2026 16:06:12 +0100
 Subject: [maglev] Use WithFallback in VisitIntrinsicAsyncFunctionAwait
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Introduce SubgraphBase::WithFallback and use it in

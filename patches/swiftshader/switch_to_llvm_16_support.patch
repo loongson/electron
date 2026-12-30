@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Wed, 24 Jul 2024 07:19:25 +0000
-Subject: [PATCH 1/3] switch to llvm-16 support
+Subject: switch to llvm-16 support
+
 
 diff --git a/src/Reactor/BUILD.gn b/src/Reactor/BUILD.gn
-index 67dfeb0ec..dcb13614a 100644
+index 67dfeb0ec886da072ad8b0aae84685aebcc68e23..dcb13614ab159774735d3632b86f6952807747ff 100644
 --- a/src/Reactor/BUILD.gn
 +++ b/src/Reactor/BUILD.gn
 @@ -307,7 +307,7 @@ if (supports_subzero) {

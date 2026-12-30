@@ -3,7 +3,7 @@ From: Samuel Attard <sattard@anthropic.com>
 Date: Wed, 13 May 2026 11:54:44 -0700
 Subject: feat: carry embedder startup data in CreateNewWindowReply
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 When a renderer calls window.open() with no URL, the new window's

@@ -1,14 +1,15 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:30 +0000
-Subject: [PATCH 09/12] crashpad: add LoongArch64 ABI 2.0 support
+Subject: crashpad: add LoongArch64 ABI 2.0 support
 
 ABI 2.0 mcontext_t keeps the vector/floating point state in an extended
 context chain instead of inline in mcontext, and ucontext_t orders uc_sigmask
 before uc_mcontext. Add the LoongArch64 register/minidump plumbing, handle
 LSX/LASX extended context entries and resolve DT_* pointers correctly.
+
 diff --git a/third_party/crashpad/crashpad/BUILD.gn b/third_party/crashpad/crashpad/BUILD.gn
-index deb58e0ba0e0f..24ef39575e6fb 100644
+index deb58e0ba0e0fa3575b81e32430f6bf4dbd4580d..24ef39575e6fb14392d24e2a180afb5df2b1e923 100644
 --- a/third_party/crashpad/crashpad/BUILD.gn
 +++ b/third_party/crashpad/crashpad/BUILD.gn
 @@ -84,6 +84,12 @@ if (crashpad_is_in_chromium || crashpad_is_in_fuchsia) {
@@ -25,7 +26,7 @@ index deb58e0ba0e0f..24ef39575e6fb 100644
  
    if (crashpad_is_in_fuchsia) {
 diff --git a/third_party/crashpad/crashpad/client/crashpad_client_linux.cc b/third_party/crashpad/crashpad/client/crashpad_client_linux.cc
-index 32138082de408..83f61d52af2cc 100644
+index 32138082de4081a5e3cc2768a43d4d0effd2a34e..83f61d52af2cc419cf446f62ed3016e61e0234dc 100644
 --- a/third_party/crashpad/crashpad/client/crashpad_client_linux.cc
 +++ b/third_party/crashpad/crashpad/client/crashpad_client_linux.cc
 @@ -747,6 +747,10 @@ void CrashpadClient::DumpWithoutCrash(NativeCPUContext* context) {
@@ -40,7 +41,7 @@ index 32138082de408..83f61d52af2cc 100644
  
    siginfo_t siginfo;
 diff --git a/third_party/crashpad/crashpad/compat/linux/sys/ptrace.h b/third_party/crashpad/crashpad/compat/linux/sys/ptrace.h
-index 604a46ab06ac1..068a7c9799560 100644
+index 604a46ab06ac1f07db1e00b006238726e8127aaf..068a7c97995609f56bf40b89ffd1b12b2a63a0cd 100644
 --- a/third_party/crashpad/crashpad/compat/linux/sys/ptrace.h
 +++ b/third_party/crashpad/crashpad/compat/linux/sys/ptrace.h
 @@ -38,6 +38,10 @@ static constexpr __ptrace_request PTRACE_GET_THREAD_AREA =
@@ -55,7 +56,7 @@ index 604a46ab06ac1..068a7c9799560 100644
  #endif  // !PTRACE_GET_THREAD_AREA && !PT_GET_THREAD_AREA && defined(__GLIBC__)
  
 diff --git a/third_party/crashpad/crashpad/compat/non_win/winnt.h b/third_party/crashpad/crashpad/compat/non_win/winnt.h
-index 5fd78b0d8e08d..66ca6332744cd 100644
+index 5fd78b0d8e08ded2faa161a06f9113c126bd23c6..66ca6332744cd1bdb6a80d01e56470f13235201f 100644
 --- a/third_party/crashpad/crashpad/compat/non_win/winnt.h
 +++ b/third_party/crashpad/crashpad/compat/non_win/winnt.h
 @@ -67,6 +67,7 @@
@@ -67,7 +68,7 @@ index 5fd78b0d8e08d..66ca6332744cd 100644
  //! \}
  
 diff --git a/third_party/crashpad/crashpad/handler/BUILD.gn b/third_party/crashpad/crashpad/handler/BUILD.gn
-index 7b7b446e847f4..596d8829ba11a 100644
+index 7b7b446e847f47c6dee76371c46b1bfa0f3090b9..596d8829ba11acb81ea8ade7261b3517a58f4278 100644
 --- a/third_party/crashpad/crashpad/handler/BUILD.gn
 +++ b/third_party/crashpad/crashpad/handler/BUILD.gn
 @@ -253,6 +253,11 @@ if (!crashpad_is_ios) {
@@ -83,7 +84,7 @@ index 7b7b446e847f4..596d8829ba11a 100644
  }
  
 diff --git a/third_party/crashpad/crashpad/minidump/minidump_context.h b/third_party/crashpad/crashpad/minidump/minidump_context.h
-index 9dcbcb468cbf1..858027c2112ed 100644
+index 9dcbcb468cbf120aad208caf0c4e486c223cf8aa..858027c2112ed7f15ea4a1cd5d235b3954490c68 100644
 --- a/third_party/crashpad/crashpad/minidump/minidump_context.h
 +++ b/third_party/crashpad/crashpad/minidump/minidump_context.h
 @@ -686,6 +686,56 @@ struct MinidumpContextRISCV64 {
@@ -144,7 +145,7 @@ index 9dcbcb468cbf1..858027c2112ed 100644
  
  #endif  // CRASHPAD_MINIDUMP_MINIDUMP_CONTEXT_H_
 diff --git a/third_party/crashpad/crashpad/minidump/minidump_context_writer.cc b/third_party/crashpad/crashpad/minidump/minidump_context_writer.cc
-index 4a6130b63e954..eefd3dba5f0f6 100644
+index 4a6130b63e954d11d6778a6d1320380c7098cf60..eefd3dba5f0f6fc1fe58841563345d2968ed9b68 100644
 --- a/third_party/crashpad/crashpad/minidump/minidump_context_writer.cc
 +++ b/third_party/crashpad/crashpad/minidump/minidump_context_writer.cc
 @@ -110,6 +110,13 @@ MinidumpContextWriter::CreateFromSnapshot(const CPUContext* context_snapshot) {
@@ -206,7 +207,7 @@ index 4a6130b63e954..eefd3dba5f0f6 100644
 +
  }  // namespace crashpad
 diff --git a/third_party/crashpad/crashpad/minidump/minidump_context_writer.h b/third_party/crashpad/crashpad/minidump/minidump_context_writer.h
-index 8e39c6692f294..d72021357e711 100644
+index 8e39c6692f2949560140f85e57f1cf482fb5f880..d72021357e7111ddee287540c46fff1578c56da5 100644
 --- a/third_party/crashpad/crashpad/minidump/minidump_context_writer.h
 +++ b/third_party/crashpad/crashpad/minidump/minidump_context_writer.h
 @@ -22,6 +22,14 @@
@@ -272,7 +273,7 @@ index 8e39c6692f294..d72021357e711 100644
  
  #endif  // CRASHPAD_MINIDUMP_MINIDUMP_CONTEXT_WRITER_H_
 diff --git a/third_party/crashpad/crashpad/minidump/minidump_context_writer_test.cc b/third_party/crashpad/crashpad/minidump/minidump_context_writer_test.cc
-index 277bd4d3476f9..3368b4a26ad1f 100644
+index 277bd4d3476f9a625cd463e620b2477a33f6f674..3368b4a26ad1f283ca52ead876ca0f4ee05af8b3 100644
 --- a/third_party/crashpad/crashpad/minidump/minidump_context_writer_test.cc
 +++ b/third_party/crashpad/crashpad/minidump/minidump_context_writer_test.cc
 @@ -322,6 +322,23 @@ TYPED_TEST(MinidumpContextWriter, RISCV64_FromSnapshot) {
@@ -300,7 +301,7 @@ index 277bd4d3476f9..3368b4a26ad1f 100644
  }  // namespace test
  }  // namespace crashpad
 diff --git a/third_party/crashpad/crashpad/minidump/minidump_extensions.h b/third_party/crashpad/crashpad/minidump/minidump_extensions.h
-index 55af5fa25b68e..68be5e0420427 100644
+index 55af5fa25b68e47ccabf0aa3fdc3162e8b5e7228..68be5e04204272dcff95c50c1eaa0aec4664dc7e 100644
 --- a/third_party/crashpad/crashpad/minidump/minidump_extensions.h
 +++ b/third_party/crashpad/crashpad/minidump/minidump_extensions.h
 @@ -154,6 +154,8 @@ enum MinidumpCPUArchitecture : uint16_t {
@@ -313,7 +314,7 @@ index 55af5fa25b68e..68be5e0420427 100644
  
    //! \brief 32-bit PowerPC.
 diff --git a/third_party/crashpad/crashpad/minidump/minidump_misc_info_writer.cc b/third_party/crashpad/crashpad/minidump/minidump_misc_info_writer.cc
-index 1abb46c318142..d69fcd7e07bc1 100644
+index 1abb46c318142d6bce7209d76b221b57864a035a..d69fcd7e07bc17db3f870a887222f2f54b8a7db6 100644
 --- a/third_party/crashpad/crashpad/minidump/minidump_misc_info_writer.cc
 +++ b/third_party/crashpad/crashpad/minidump/minidump_misc_info_writer.cc
 @@ -177,6 +177,8 @@ std::string MinidumpMiscInfoDebugBuildString() {
@@ -326,7 +327,7 @@ index 1abb46c318142..d69fcd7e07bc1 100644
  #error define kCPU for this CPU
  #endif
 diff --git a/third_party/crashpad/crashpad/minidump/minidump_system_info_writer.cc b/third_party/crashpad/crashpad/minidump/minidump_system_info_writer.cc
-index e9e05124aa111..47c9f5017cf41 100644
+index e9e05124aa111fb044571a33833bc25aaade0157..47c9f5017cf415c7abd0c94d3aa5fbb9d6c1cf18 100644
 --- a/third_party/crashpad/crashpad/minidump/minidump_system_info_writer.cc
 +++ b/third_party/crashpad/crashpad/minidump/minidump_system_info_writer.cc
 @@ -135,6 +135,9 @@ void MinidumpSystemInfoWriter::InitializeFromSnapshot(
@@ -340,7 +341,7 @@ index e9e05124aa111..47c9f5017cf41 100644
        NOTREACHED();
    }
 diff --git a/third_party/crashpad/crashpad/minidump/test/minidump_context_test_util.cc b/third_party/crashpad/crashpad/minidump/test/minidump_context_test_util.cc
-index b40558cf288d6..39f970b67b4a4 100644
+index b40558cf288d6ee766625ad9cf62d5902a89372f..39f970b67b4a43f2e2e602a869342f21edda26e4 100644
 --- a/third_party/crashpad/crashpad/minidump/test/minidump_context_test_util.cc
 +++ b/third_party/crashpad/crashpad/minidump/test/minidump_context_test_util.cc
 @@ -297,6 +297,31 @@ void InitializeMinidumpContextRISCV64(MinidumpContextRISCV64* context,
@@ -403,7 +404,7 @@ index b40558cf288d6..39f970b67b4a4 100644
  }  // namespace test
  }  // namespace crashpad
 diff --git a/third_party/crashpad/crashpad/minidump/test/minidump_context_test_util.h b/third_party/crashpad/crashpad/minidump/test/minidump_context_test_util.h
-index 4ce5c1e1c39a9..db0c63693719d 100644
+index 4ce5c1e1c39a9fde05b48a607363c457552c474f..db0c63693719d1dda076e254eb6ecc4ac2a733d1 100644
 --- a/third_party/crashpad/crashpad/minidump/test/minidump_context_test_util.h
 +++ b/third_party/crashpad/crashpad/minidump/test/minidump_context_test_util.h
 @@ -49,6 +49,8 @@ void InitializeMinidumpContextMIPS64(MinidumpContextMIPS* context,
@@ -426,7 +427,7 @@ index 4ce5c1e1c39a9..db0c63693719d 100644
  
  }  // namespace test
 diff --git a/third_party/crashpad/crashpad/snapshot/BUILD.gn b/third_party/crashpad/crashpad/snapshot/BUILD.gn
-index 456fc659403f5..6e05d5fbd3bb0 100644
+index 456fc659403f5a34e5917f60659ae879bcbd3b69..6e05d5fbd3bb022e8d8f25dbc2792ab8cacc1c22 100644
 --- a/third_party/crashpad/crashpad/snapshot/BUILD.gn
 +++ b/third_party/crashpad/crashpad/snapshot/BUILD.gn
 @@ -470,7 +470,8 @@ source_set("snapshot_test") {
@@ -489,7 +490,7 @@ index 456fc659403f5..6e05d5fbd3bb0 100644
      testonly = true
      sources = [ "hash_types_test.cc" ]
 diff --git a/third_party/crashpad/crashpad/snapshot/capture_memory.cc b/third_party/crashpad/crashpad/snapshot/capture_memory.cc
-index f2ff5d74bb96a..3ffe67a96a5bd 100644
+index f2ff5d74bb96a9e65437d5d95c7e58dd62716f33..3ffe67a96a5bd70affa4c11de1dffe4cc44f357c 100644
 --- a/third_party/crashpad/crashpad/snapshot/capture_memory.cc
 +++ b/third_party/crashpad/crashpad/snapshot/capture_memory.cc
 @@ -123,6 +123,10 @@ void CaptureMemory::PointedToByContext(const CPUContext& context,
@@ -504,7 +505,7 @@ index f2ff5d74bb96a..3ffe67a96a5bd 100644
  #error Port.
  #endif
 diff --git a/third_party/crashpad/crashpad/snapshot/cpu_architecture.h b/third_party/crashpad/crashpad/snapshot/cpu_architecture.h
-index 26d45f841229a..775457972c9be 100644
+index 26d45f841229a72c0b927b2c49a2eee99713c84f..775457972c9be5a4c562718381f304a7dab67ad1 100644
 --- a/third_party/crashpad/crashpad/snapshot/cpu_architecture.h
 +++ b/third_party/crashpad/crashpad/snapshot/cpu_architecture.h
 @@ -47,6 +47,10 @@ enum CPUArchitecture {
@@ -519,7 +520,7 @@ index 26d45f841229a..775457972c9be 100644
  
  }  // namespace crashpad
 diff --git a/third_party/crashpad/crashpad/snapshot/cpu_context.cc b/third_party/crashpad/crashpad/snapshot/cpu_context.cc
-index 6b69edefd5326..86a374cecfcdd 100644
+index 6b69edefd532630ac5d2d9fc3dc1d43dab16eec8..86a374cecfcddd3bfef8d667675a13467653d26a 100644
 --- a/third_party/crashpad/crashpad/snapshot/cpu_context.cc
 +++ b/third_party/crashpad/crashpad/snapshot/cpu_context.cc
 @@ -173,6 +173,8 @@ uint64_t CPUContext::InstructionPointer() const {
@@ -549,7 +550,7 @@ index 6b69edefd5326..86a374cecfcdd 100644
      case kCPUArchitectureX86:
      case kCPUArchitectureARM:
 diff --git a/third_party/crashpad/crashpad/snapshot/cpu_context.h b/third_party/crashpad/crashpad/snapshot/cpu_context.h
-index c3640c328c645..52f50e4d58e39 100644
+index c3640c328c64530828d242ac1b8429c1b1649f99..52f50e4d58e39ec948e490200e3541e3bf7f30ca 100644
 --- a/third_party/crashpad/crashpad/snapshot/cpu_context.h
 +++ b/third_party/crashpad/crashpad/snapshot/cpu_context.h
 @@ -371,6 +371,22 @@ struct CPUContextRISCV64 {
@@ -584,7 +585,7 @@ index c3640c328c645..52f50e4d58e39 100644
  };
  
 diff --git a/third_party/crashpad/crashpad/snapshot/elf/elf_image_reader.cc b/third_party/crashpad/crashpad/snapshot/elf/elf_image_reader.cc
-index b0340e5fbddbf..1d57ea1e0775d 100644
+index b0340e5fbddbf059732d2604cdb703b7c967a537..1d57ea1e0775d0f117cbb06afba35d92d81ebbc8 100644
 --- a/third_party/crashpad/crashpad/snapshot/elf/elf_image_reader.cc
 +++ b/third_party/crashpad/crashpad/snapshot/elf/elf_image_reader.cc
 @@ -597,6 +597,11 @@ bool ElfImageReader::ReadDynamicStringTableAtOffset(VMSize offset,
@@ -624,7 +625,7 @@ index b0340e5fbddbf..1d57ea1e0775d 100644
    // https://sourceware.org/ml/binutils/2006-10/msg00377.html.
    struct {
 diff --git a/third_party/crashpad/crashpad/snapshot/elf/elf_symbol_table_reader.cc b/third_party/crashpad/crashpad/snapshot/elf/elf_symbol_table_reader.cc
-index 4c59d74599498..cbe1602522653 100644
+index 4c59d74599498378785425ce15f9a32157bd1eb4..cbe16025226536914772193caaa9fa6da56c7d19 100644
 --- a/third_party/crashpad/crashpad/snapshot/elf/elf_symbol_table_reader.cc
 +++ b/third_party/crashpad/crashpad/snapshot/elf/elf_symbol_table_reader.cc
 @@ -72,16 +72,20 @@ bool ElfSymbolTableReader::ScanSymbolTable(const std::string& name,
@@ -658,7 +659,7 @@ index 4c59d74599498..cbe1602522653 100644
      // TODO(scottmg): This should respect DT_SYMENT if present.
      address += sizeof(entry);
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/cpu_context_linux.cc b/third_party/crashpad/crashpad/snapshot/linux/cpu_context_linux.cc
-index 6c4cb3ebce6c5..b780e65f0f897 100644
+index 6c4cb3ebce6c53c6231b4c1ce2cac562ad36cbc3..b780e65f0f897a156b0f615f2bf324373aaf6373 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/cpu_context_linux.cc
 +++ b/third_party/crashpad/crashpad/snapshot/linux/cpu_context_linux.cc
 @@ -281,6 +281,40 @@ void InitializeCPUContextRISCV64(const ThreadContext::t64_t& thread_context,
@@ -703,7 +704,7 @@ index 6c4cb3ebce6c5..b780e65f0f897 100644
  
  }  // namespace internal
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/cpu_context_linux.h b/third_party/crashpad/crashpad/snapshot/linux/cpu_context_linux.h
-index 507d1b44dd0e5..acf936edd8380 100644
+index 507d1b44dd0e5521872392a95aab6004242a5644..acf936edd8380a4e25d9d1eb4152995f6611a49e 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/cpu_context_linux.h
 +++ b/third_party/crashpad/crashpad/snapshot/linux/cpu_context_linux.h
 @@ -188,6 +188,44 @@ void InitializeCPUContextRISCV64(const ThreadContext::t64_t& thread_context,
@@ -752,7 +753,7 @@ index 507d1b44dd0e5..acf936edd8380 100644
  }  // namespace crashpad
  
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.cc b/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.cc
-index 677afdaa77362..173575487b10f 100644
+index 677afdaa77362bb0ea83ad5c4fa82dd5dc27da46..173575487b10f759c99682cf026122c399dc1690 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.cc
 +++ b/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.cc
 @@ -15,6 +15,7 @@
@@ -865,7 +866,7 @@ index 677afdaa77362..173575487b10f 100644
          !ReadSiginfo<Traits32>(process_reader, siginfo_address)) {
        return false;
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.h b/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.h
-index e08fce59a1721..9962e3c3ec80f 100644
+index e08fce59a172146e9a87728e2b3a78d87d7e8594..9962e3c3ec80fadd0c720f4807376c6454d8178c 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.h
 +++ b/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.h
 @@ -94,6 +94,8 @@ class ExceptionSnapshotLinux final : public ExceptionSnapshot {
@@ -878,7 +879,7 @@ index e08fce59a1721..9962e3c3ec80f 100644
    } context_union_;
    CPUContext context_;
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux_test.cc b/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux_test.cc
-index a17b4c41e9187..09dabb7512090 100644
+index a17b4c41e9187a4a757cf7db7d6e7cff221dcd6a..09dabb75120901920a9b4f67e8fc4b18075f416a 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux_test.cc
 +++ b/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux_test.cc
 @@ -327,6 +327,25 @@ void ExpectContext(const CPUContext& actual, const NativeCPUContext& expected) {
@@ -908,7 +909,7 @@ index a17b4c41e9187..09dabb7512090 100644
  #error Port.
  #endif
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/process_reader_linux.cc b/third_party/crashpad/crashpad/snapshot/linux/process_reader_linux.cc
-index 45713386d953e..3afcd51478922 100644
+index 45713386d953e4bbf67599fd2727c602f9a5b127..3afcd51478922129731037f6d5bec720e78f6c0a 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/process_reader_linux.cc
 +++ b/third_party/crashpad/crashpad/snapshot/linux/process_reader_linux.cc
 @@ -129,6 +129,8 @@ void ProcessReaderLinux::Thread::InitializeStack(ProcessReaderLinux* reader) {
@@ -921,7 +922,7 @@ index 45713386d953e..3afcd51478922 100644
  #error Port.
  #endif
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/signal_context.h b/third_party/crashpad/crashpad/snapshot/linux/signal_context.h
-index a76852e20edfa..34cdc6861e122 100644
+index a76852e20edfac46d0ef8af0531b0d31421ca49f..34cdc6861e122df373e1d66543cfb9fd8dcdd2f4 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/signal_context.h
 +++ b/third_party/crashpad/crashpad/snapshot/linux/signal_context.h
 @@ -41,7 +41,7 @@ union Sigval {
@@ -979,7 +980,7 @@ index a76852e20edfa..34cdc6861e122 100644
  #error Port.
  #endif  // ARCH_CPU_X86_FAMILY
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/system_snapshot_linux.cc b/third_party/crashpad/crashpad/snapshot/linux/system_snapshot_linux.cc
-index 99c35b3aaf179..8b9011cc0b4dc 100644
+index 99c35b3aaf179eb458f1f49f64fbc428ac37807e..8b9011cc0b4dcecc5b383155958cab9c7a02374f 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/system_snapshot_linux.cc
 +++ b/third_party/crashpad/crashpad/snapshot/linux/system_snapshot_linux.cc
 @@ -229,6 +229,8 @@ CPUArchitecture SystemSnapshotLinux::GetCPUArchitecture() const {
@@ -1022,7 +1023,7 @@ index 99c35b3aaf179..8b9011cc0b4dc 100644
  #error Port.
  #endif  // ARCH_CPU_X86_FAMILY
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/test_modules.cc b/third_party/crashpad/crashpad/snapshot/linux/test_modules.cc
-index f269a6bd8218c..12715fbebbe2d 100644
+index f269a6bd8218c696a4894000704616d80fc8ac83..12715fbebbe2d9e61a207828cf67d1b89a1adad4 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/test_modules.cc
 +++ b/third_party/crashpad/crashpad/snapshot/linux/test_modules.cc
 @@ -113,6 +113,9 @@ bool WriteTestModule(const base::FilePath& module_path,
@@ -1036,7 +1037,7 @@ index f269a6bd8218c..12715fbebbe2d 100644
  
  #if defined(ARCH_CPU_RISCV64)
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/thread_snapshot_linux.cc b/third_party/crashpad/crashpad/snapshot/linux/thread_snapshot_linux.cc
-index 85882e8ee464f..7960bead0e495 100644
+index 85882e8ee464f77fe398371c15919940407724a6..7960bead0e495c8456f9027b5f8d39b4185c1070 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/thread_snapshot_linux.cc
 +++ b/third_party/crashpad/crashpad/snapshot/linux/thread_snapshot_linux.cc
 @@ -196,6 +196,12 @@ bool ThreadSnapshotLinux::Initialize(
@@ -1053,7 +1054,7 @@ index 85882e8ee464f..7960bead0e495 100644
  #error Port.
  #endif
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/thread_snapshot_linux.h b/third_party/crashpad/crashpad/snapshot/linux/thread_snapshot_linux.h
-index 66d8c3e1d0c30..c45b8c6b0a939 100644
+index 66d8c3e1d0c30051971287e8d71ddacc1ec56175..c45b8c6b0a9396920377e7a516a9608e28a6b22d 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/thread_snapshot_linux.h
 +++ b/third_party/crashpad/crashpad/snapshot/linux/thread_snapshot_linux.h
 @@ -79,6 +79,8 @@ class ThreadSnapshotLinux final : public ThreadSnapshot {
@@ -1066,7 +1067,7 @@ index 66d8c3e1d0c30..c45b8c6b0a939 100644
  #error Port.
  #endif  // ARCH_CPU_X86_FAMILY
 diff --git a/third_party/crashpad/crashpad/snapshot/minidump/minidump_context_converter.cc b/third_party/crashpad/crashpad/snapshot/minidump/minidump_context_converter.cc
-index ec02dff126678..92d9c6f78a915 100644
+index ec02dff1266785d98dc119a9cfa9e3980a02d84f..92d9c6f78a915427ee993b35f33a4b00b8f6f020 100644
 --- a/third_party/crashpad/crashpad/snapshot/minidump/minidump_context_converter.cc
 +++ b/third_party/crashpad/crashpad/snapshot/minidump/minidump_context_converter.cc
 @@ -293,6 +293,30 @@ bool MinidumpContextConverter::Initialize(
@@ -1101,7 +1102,7 @@ index ec02dff126678..92d9c6f78a915 100644
      // Architecture is listed as "unknown".
      DLOG(ERROR) << "Unknown architecture";
 diff --git a/third_party/crashpad/crashpad/snapshot/minidump/system_snapshot_minidump.cc b/third_party/crashpad/crashpad/snapshot/minidump/system_snapshot_minidump.cc
-index b7c7bfd0a8664..94ff318903cfc 100644
+index b7c7bfd0a86642aa7f4fefe24734cd7442a2a933..94ff318903cfc8adda0c02645532b6fa55bb80d0 100644
 --- a/third_party/crashpad/crashpad/snapshot/minidump/system_snapshot_minidump.cc
 +++ b/third_party/crashpad/crashpad/snapshot/minidump/system_snapshot_minidump.cc
 @@ -70,6 +70,8 @@ CPUArchitecture SystemSnapshotMinidump::GetCPUArchitecture() const {
@@ -1114,7 +1115,7 @@ index b7c7bfd0a8664..94ff318903cfc 100644
      default:
        return CPUArchitecture::kCPUArchitectureUnknown;
 diff --git a/third_party/crashpad/crashpad/snapshot/test/test_cpu_context.cc b/third_party/crashpad/crashpad/snapshot/test/test_cpu_context.cc
-index 9982294663904..505666dde367f 100644
+index 9982294663904ff4259cc24d4393244abd8fce50..505666dde367f6e836965b73557ba00c557d5e9b 100644
 --- a/third_party/crashpad/crashpad/snapshot/test/test_cpu_context.cc
 +++ b/third_party/crashpad/crashpad/snapshot/test/test_cpu_context.cc
 @@ -317,5 +317,30 @@ void InitializeCPUContextRISCV64(CPUContext* context, uint32_t seed) {
@@ -1149,7 +1150,7 @@ index 9982294663904..505666dde367f 100644
  }  // namespace test
  }  // namespace crashpad
 diff --git a/third_party/crashpad/crashpad/snapshot/test/test_cpu_context.h b/third_party/crashpad/crashpad/snapshot/test/test_cpu_context.h
-index 053dec28bc807..a920aa1cb024c 100644
+index 053dec28bc807c5fa6ffa6580bf387ec9973a908..a920aa1cb024cc2fafae226ff23d5acf5ba173f7 100644
 --- a/third_party/crashpad/crashpad/snapshot/test/test_cpu_context.h
 +++ b/third_party/crashpad/crashpad/snapshot/test/test_cpu_context.h
 @@ -64,6 +64,7 @@ void InitializeCPUContextARM64(CPUContext* context, uint32_t seed);
@@ -1161,7 +1162,7 @@ index 053dec28bc807..a920aa1cb024c 100644
  
  }  // namespace test
 diff --git a/third_party/crashpad/crashpad/test/linux/get_tls.cc b/third_party/crashpad/crashpad/test/linux/get_tls.cc
-index 405976eaa9bbf..f3c9f83cae6a1 100644
+index 405976eaa9bbfbb778caff4972d6dce22a8502c7..f3c9f83cae6a1549b14c15e55f9c43b4a27a1651 100644
 --- a/third_party/crashpad/crashpad/test/linux/get_tls.cc
 +++ b/third_party/crashpad/crashpad/test/linux/get_tls.cc
 @@ -51,6 +51,9 @@ LinuxVMAddress GetTLS() {
@@ -1175,7 +1176,7 @@ index 405976eaa9bbf..f3c9f83cae6a1 100644
  #error Port.
  #endif  // ARCH_CPU_ARMEL
 diff --git a/third_party/crashpad/crashpad/test/multiprocess_posix.cc b/third_party/crashpad/crashpad/test/multiprocess_posix.cc
-index eb7cf9cd15c56..9a7fdf64756db 100644
+index eb7cf9cd15c56087f76cb3b89b890c98a760f0d9..9a7fdf64756dbe8062beeaaeaf9bccd4d48bfbc2 100644
 --- a/third_party/crashpad/crashpad/test/multiprocess_posix.cc
 +++ b/third_party/crashpad/crashpad/test/multiprocess_posix.cc
 @@ -162,7 +162,8 @@ void Multiprocess::SetExpectedChildTermination(TerminationReason reason,
@@ -1189,7 +1190,7 @@ index eb7cf9cd15c56..9a7fdf64756db 100644
  #else
    SetExpectedChildTermination(kTerminationSignal, SIGILL);
 diff --git a/third_party/crashpad/crashpad/util/linux/exception_handler_client.cc b/third_party/crashpad/crashpad/util/linux/exception_handler_client.cc
-index c6d0870911aff..dd2c0447b8688 100644
+index c6d0870911aff0726a4b85070296537a6de4946d..dd2c0447b868870247f8bee72c265cc155d42ccf 100644
 --- a/third_party/crashpad/crashpad/util/linux/exception_handler_client.cc
 +++ b/third_party/crashpad/crashpad/util/linux/exception_handler_client.cc
 @@ -37,9 +37,9 @@ namespace {
@@ -1243,7 +1244,7 @@ index c6d0870911aff..dd2c0447b8688 100644
      return errno;
    }
 diff --git a/third_party/crashpad/crashpad/util/linux/ptracer.cc b/third_party/crashpad/crashpad/util/linux/ptracer.cc
-index 83fa6824c8bbd..4e261680f8765 100644
+index 83fa6824c8bbdcb35178de7765b3eed67deee3d8..4e261680f87654b0fa366c9ee23efd96e90926a1 100644
 --- a/third_party/crashpad/crashpad/util/linux/ptracer.cc
 +++ b/third_party/crashpad/crashpad/util/linux/ptracer.cc
 @@ -432,6 +432,60 @@ bool GetThreadArea64(pid_t tid,
@@ -1308,7 +1309,7 @@ index 83fa6824c8bbd..4e261680f8765 100644
  #error Port.
  #endif  // ARCH_CPU_X86_FAMILY
 diff --git a/third_party/crashpad/crashpad/util/linux/thread_info.h b/third_party/crashpad/crashpad/util/linux/thread_info.h
-index 629a533a137b8..cb69b6b6cf70f 100644
+index 629a533a137b8dd1ee17289126b6365c9b7c89af..cb69b6b6cf70fbd93c9e716474d2b2faa26d5abb 100644
 --- a/third_party/crashpad/crashpad/util/linux/thread_info.h
 +++ b/third_party/crashpad/crashpad/util/linux/thread_info.h
 @@ -87,6 +87,8 @@ union ThreadContext {
@@ -1382,7 +1383,7 @@ index 629a533a137b8..cb69b6b6cf70f 100644
  #elif defined(ARCH_CPU_RISCV64)
    static_assert(sizeof(f64) == sizeof(__riscv_d_ext_state), "Size mismatch");
 diff --git a/third_party/crashpad/crashpad/util/misc/capture_context.h b/third_party/crashpad/crashpad/util/misc/capture_context.h
-index ac7707b48cab5..9cb67de7da814 100644
+index ac7707b48cab5d8d2901c11b0fb5d962356cd976..9cb67de7da814bdf45cad852e9a4326408e954f6 100644
 --- a/third_party/crashpad/crashpad/util/misc/capture_context.h
 +++ b/third_party/crashpad/crashpad/util/misc/capture_context.h
 @@ -24,6 +24,9 @@
@@ -1419,7 +1420,7 @@ index ac7707b48cab5..9cb67de7da814 100644
  //!     Additionally, the value `LR` on ARM/ARM64 will be the return address of
  //!     this function.
 diff --git a/third_party/crashpad/crashpad/util/misc/capture_context_linux.S b/third_party/crashpad/crashpad/util/misc/capture_context_linux.S
-index cfad85738e572..9548c04abe8f2 100644
+index cfad85738e572d9cb99221b22d0e9b6d877f5e17..9548c04abe8f27112b13a95ad0ded4b03c77377f 100644
 --- a/third_party/crashpad/crashpad/util/misc/capture_context_linux.S
 +++ b/third_party/crashpad/crashpad/util/misc/capture_context_linux.S
 @@ -24,16 +24,19 @@
@@ -1501,7 +1502,7 @@ index cfad85738e572..9548c04abe8f2 100644
 +  jirl $zero, $ra, 0
  #endif  // __i386__
 diff --git a/third_party/crashpad/crashpad/util/misc/capture_context_test.cc b/third_party/crashpad/crashpad/util/misc/capture_context_test.cc
-index 2cd92c841aa88..4b95f86ddc8cc 100644
+index 2cd92c841aa88a80fa97180ccb51b70bcb3a8563..4b95f86ddc8cc6817f17bf0613a6b9ab37e46d53 100644
 --- a/third_party/crashpad/crashpad/util/misc/capture_context_test.cc
 +++ b/third_party/crashpad/crashpad/util/misc/capture_context_test.cc
 @@ -48,7 +48,7 @@ void TestCaptureContext() {
@@ -1514,7 +1515,7 @@ index 2cd92c841aa88..4b95f86ddc8cc 100644
    // likely fail.
    const uintptr_t kReferencePC =
 diff --git a/third_party/crashpad/crashpad/util/misc/capture_context_test_util_linux.cc b/third_party/crashpad/crashpad/util/misc/capture_context_test_util_linux.cc
-index 9b357ada95a2b..52398577f3e16 100644
+index 9b357ada95a2bb717113853dd5485f3398e78cde..52398577f3e16ec5dbcd25c5e298080dd26bdd38 100644
 --- a/third_party/crashpad/crashpad/util/misc/capture_context_test_util_linux.cc
 +++ b/third_party/crashpad/crashpad/util/misc/capture_context_test_util_linux.cc
 @@ -39,6 +39,8 @@ void SanityCheckContext(const NativeCPUContext& context) {
@@ -1545,7 +1546,7 @@ index 9b357ada95a2b..52398577f3e16 100644
  }
  
 diff --git a/third_party/crashpad/crashpad/util/net/http_transport_libcurl.cc b/third_party/crashpad/crashpad/util/net/http_transport_libcurl.cc
-index df63a77296d04..f688ba0c9e5fc 100644
+index df63a77296d045975884c132a9657e9c1d57d4d2..f688ba0c9e5fc916125d56ab2fd0298929224f2f 100644
 --- a/third_party/crashpad/crashpad/util/net/http_transport_libcurl.cc
 +++ b/third_party/crashpad/crashpad/util/net/http_transport_libcurl.cc
 @@ -239,6 +239,8 @@ std::string UserAgent() {
