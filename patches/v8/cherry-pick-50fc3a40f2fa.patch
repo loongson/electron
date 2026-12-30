@@ -4,7 +4,7 @@ Date: Wed, 29 Jul 2026 17:43:31 +0200
 Subject: [M150] [parser] Use creation-time scope in
  VariableDeclarationParsingScope
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

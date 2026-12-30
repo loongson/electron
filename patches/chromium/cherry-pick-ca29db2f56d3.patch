@@ -3,7 +3,7 @@ From: Rune Lillesveen <futhark@chromium.org>
 Date: Wed, 27 May 2026 03:24:10 -0700
 Subject: Make readonly attributes on CSSFontFeatureValuesRule [SameObject]
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 This is based on the proposal in [1] and makes it straightforward to

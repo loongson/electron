@@ -4,7 +4,7 @@ Date: Wed, 12 Aug 2026 16:47:26 +0200
 Subject: [M150] [compiler] Avoid data race when reading outer ScopeInfo in bg
  merge
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

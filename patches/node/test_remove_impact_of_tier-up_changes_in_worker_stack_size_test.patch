@@ -3,7 +3,7 @@ From: Joyee Cheung <joyeec9h3@gmail.com>
 Date: Tue, 7 Jul 2026 13:53:27 +0200
 Subject: test: remove impact of tier-up changes in worker stack size test
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 The depth of the stack depends not only on the stack size, but

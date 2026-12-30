@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 19:07:18 +0000
-Subject: [PATCH] boringssl add support for loongarch64
+Subject: boringssl add support for loongarch64
+
 
 diff --git a/crypto/rand/getrandom_fillin.h b/crypto/rand/getrandom_fillin.h
-index 29ab78a4f..663b5f6df 100644
+index 29ab78a4f67b4b830a2af2a6160ac68f197db4ce..663b5f6df478d6f32d040a8d62e5a31f18e28836 100644
 --- a/crypto/rand/getrandom_fillin.h
 +++ b/crypto/rand/getrandom_fillin.h
 @@ -32,6 +32,8 @@
@@ -17,7 +18,7 @@ index 29ab78a4f..663b5f6df 100644
  
  #if defined(EXPECTED_NR_getrandom)
 diff --git a/include/openssl/target.h b/include/openssl/target.h
-index 8d4763d0b..6f61270ad 100644
+index 8d4763d0b3d62adde571fccd77f50fb9a799089a..6f61270ad755037d10f40e95d85ec592c5582e96 100644
 --- a/include/openssl/target.h
 +++ b/include/openssl/target.h
 @@ -54,6 +54,9 @@

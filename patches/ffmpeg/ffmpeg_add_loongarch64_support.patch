@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 19:08:51 +0000
-Subject: [PATCH] ffmpeg: add LoongArch64 support
+Subject: ffmpeg: add LoongArch64 support
+
 
 diff --git a/BUILD.gn b/BUILD.gn
-index 57fafe6ab2..2f9dfaf014 100644
+index 57fafe6ab203d6383b84267181ecfd5ee116a4e6..2f9dfaf014d2c6a5ca7989400ce12ac0ec104b1b 100644
 --- a/BUILD.gn
 +++ b/BUILD.gn
 @@ -326,6 +326,10 @@ target(link_target_type, "ffmpeg_internal") {
@@ -20,7 +21,7 @@ index 57fafe6ab2..2f9dfaf014 100644
    if (is_fuchsia || (is_posix && !is_mac)) {
 diff --git a/chromium/config/Chrome/linux/loong64/config.h b/chromium/config/Chrome/linux/loong64/config.h
 new file mode 100644
-index 0000000000..87012afe88
+index 0000000000000000000000000000000000000000..87012afe885511d0c61bf68fd5eba235c95b7feb
 --- /dev/null
 +++ b/chromium/config/Chrome/linux/loong64/config.h
 @@ -0,0 +1,841 @@
@@ -867,7 +868,7 @@ index 0000000000..87012afe88
 +#endif /* FFMPEG_CONFIG_H */
 diff --git a/chromium/config/Chrome/linux/loong64/config_components.h b/chromium/config/Chrome/linux/loong64/config_components.h
 new file mode 100644
-index 0000000000..e05905e756
+index 0000000000000000000000000000000000000000..e05905e756e88027778b35d3305d0e25841da8c9
 --- /dev/null
 +++ b/chromium/config/Chrome/linux/loong64/config_components.h
 @@ -0,0 +1,2308 @@
@@ -3181,7 +3182,7 @@ index 0000000000..e05905e756
 +#endif /* FFMPEG_CONFIG_COMPONENTS_H */
 diff --git a/chromium/config/Chrome/linux/loong64/libavcodec/bsf_list.c b/chromium/config/Chrome/linux/loong64/libavcodec/bsf_list.c
 new file mode 100644
-index 0000000000..7ff70c6e2d
+index 0000000000000000000000000000000000000000..7ff70c6e2d601734d335e33114f18ef17a6cf74b
 --- /dev/null
 +++ b/chromium/config/Chrome/linux/loong64/libavcodec/bsf_list.c
 @@ -0,0 +1,2 @@
@@ -3189,7 +3190,7 @@ index 0000000000..7ff70c6e2d
 +    NULL };
 diff --git a/chromium/config/Chrome/linux/loong64/libavcodec/codec_list.c b/chromium/config/Chrome/linux/loong64/libavcodec/codec_list.c
 new file mode 100644
-index 0000000000..fe5adb0d92
+index 0000000000000000000000000000000000000000..fe5adb0d923023e0c408627e324f4c799489a1da
 --- /dev/null
 +++ b/chromium/config/Chrome/linux/loong64/libavcodec/codec_list.c
 @@ -0,0 +1,17 @@
@@ -3212,7 +3213,7 @@ index 0000000000..fe5adb0d92
 +    NULL };
 diff --git a/chromium/config/Chrome/linux/loong64/libavcodec/parser_list.c b/chromium/config/Chrome/linux/loong64/libavcodec/parser_list.c
 new file mode 100644
-index 0000000000..e3684b3b3d
+index 0000000000000000000000000000000000000000..e3684b3b3d3328e09f744ad750f97b330ea9cccd
 --- /dev/null
 +++ b/chromium/config/Chrome/linux/loong64/libavcodec/parser_list.c
 @@ -0,0 +1,9 @@
@@ -3227,7 +3228,7 @@ index 0000000000..e3684b3b3d
 +    NULL };
 diff --git a/chromium/config/Chrome/linux/loong64/libavformat/demuxer_list.c b/chromium/config/Chrome/linux/loong64/libavformat/demuxer_list.c
 new file mode 100644
-index 0000000000..29f1f59381
+index 0000000000000000000000000000000000000000..29f1f5938185eb39ecb89b8d75da5004c274f075
 --- /dev/null
 +++ b/chromium/config/Chrome/linux/loong64/libavformat/demuxer_list.c
 @@ -0,0 +1,9 @@
@@ -3242,7 +3243,7 @@ index 0000000000..29f1f59381
 +    NULL };
 diff --git a/chromium/config/Chrome/linux/loong64/libavformat/muxer_list.c b/chromium/config/Chrome/linux/loong64/libavformat/muxer_list.c
 new file mode 100644
-index 0000000000..ae54c39f23
+index 0000000000000000000000000000000000000000..ae54c39f23d86d82a59e5c06ac66f9d5cc99056a
 --- /dev/null
 +++ b/chromium/config/Chrome/linux/loong64/libavformat/muxer_list.c
 @@ -0,0 +1,2 @@
@@ -3250,7 +3251,7 @@ index 0000000000..ae54c39f23
 +    NULL };
 diff --git a/chromium/config/Chrome/linux/loong64/libavformat/protocol_list.c b/chromium/config/Chrome/linux/loong64/libavformat/protocol_list.c
 new file mode 100644
-index 0000000000..247e1e4c3a
+index 0000000000000000000000000000000000000000..247e1e4c3a2895996fbe9d6bc51ac6fcca38f751
 --- /dev/null
 +++ b/chromium/config/Chrome/linux/loong64/libavformat/protocol_list.c
 @@ -0,0 +1,2 @@
@@ -3258,7 +3259,7 @@ index 0000000000..247e1e4c3a
 +    NULL };
 diff --git a/chromium/config/Chrome/linux/loong64/libavutil/avconfig.h b/chromium/config/Chrome/linux/loong64/libavutil/avconfig.h
 new file mode 100644
-index 0000000000..c289fbb551
+index 0000000000000000000000000000000000000000..c289fbb551c1f89b72e8090b81139d8fb745af08
 --- /dev/null
 +++ b/chromium/config/Chrome/linux/loong64/libavutil/avconfig.h
 @@ -0,0 +1,6 @@
@@ -3270,7 +3271,7 @@ index 0000000000..c289fbb551
 +#endif /* AVUTIL_AVCONFIG_H */
 diff --git a/chromium/config/Chrome/linux/loong64/libavutil/ffversion.h b/chromium/config/Chrome/linux/loong64/libavutil/ffversion.h
 new file mode 100644
-index 0000000000..47faf09a35
+index 0000000000000000000000000000000000000000..47faf09a35b403997aa0e27997f74eef2ab84aa7
 --- /dev/null
 +++ b/chromium/config/Chrome/linux/loong64/libavutil/ffversion.h
 @@ -0,0 +1,5 @@
@@ -3280,7 +3281,7 @@ index 0000000000..47faf09a35
 +#define FFMPEG_VERSION "git-2026-03-16-f550b3be13"
 +#endif /* AVUTIL_FFVERSION_H */
 diff --git a/ffmpeg_generated.gni b/ffmpeg_generated.gni
-index c584bfe8fb..eab1d6c884 100644
+index c584bfe8fb7f9d18156fb0c4b4d86daf6a1d2657..eab1d6c884c6054ce99c540e820324a12a01c94e 100644
 --- a/ffmpeg_generated.gni
 +++ b/ffmpeg_generated.gni
 @@ -290,6 +290,7 @@ if (current_cpu == "arm64" || current_cpu == "arm64e" || current_cpu == "x64" ||

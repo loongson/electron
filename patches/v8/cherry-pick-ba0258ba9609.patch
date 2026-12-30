@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Simon=20Z=C3=BCnd?= <szuend@chromium.org>
+From: =?utf-8?q?Simon=20Z=C3=BCnd?= <szuend@chromium.org>
 Date: Fri, 27 Feb 2026 05:20:14 +0000
 Subject: [inspector] Use std::shared_ptr for InspectedContext
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Unfortunately at this point we are not able to move `InspectedContext`

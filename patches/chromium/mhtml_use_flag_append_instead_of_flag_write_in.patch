@@ -4,7 +4,7 @@ Date: Wed, 1 Apr 2026 09:30:04 -0700
 Subject: [mhtml] Use `FLAG_APPEND` instead of `FLAG_WRITE` in
  `CreateMHTMLFile`,
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 MHTML files are always written sequentially - there is no need to seek

@@ -4,7 +4,7 @@ Date: Fri, 29 May 2026 18:05:31 -0700
 Subject: [Extensions] Better track uncommitted frames in
  ScriptInjectionTracker
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 ScriptInjectionTracker tracks when extensions run scripts in various

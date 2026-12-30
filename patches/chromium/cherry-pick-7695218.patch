@@ -3,7 +3,7 @@ From: Daniel Cheng <dcheng@chromium.org>
 Date: Wed, 13 May 2026 13:42:33 -0700
 Subject: Avoid unsafe buffers in StringView(view, offset, length) constructor.
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Use the subspan() method which will perform these bounds checks

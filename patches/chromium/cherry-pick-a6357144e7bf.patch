@@ -3,7 +3,7 @@ From: Lukasz Anforowicz <lukasza@chromium.org>
 Date: Wed, 1 Apr 2026 15:44:32 -0700
 Subject: [rust png] Invalidate `already_started_frame_` after clearing frames.
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 This CL ensures that `already_started_frame_` doesn't become stale

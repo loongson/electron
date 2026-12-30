@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 19:09:02 +0000
-Subject: [PATCH] skia: LoongArch64 LSX support and LASX init guards
+Subject: skia: LoongArch64 LSX support and LASX init guards
+
 
 diff --git a/modules/skcms/src/skcms_internals.h b/modules/skcms/src/skcms_internals.h
-index 02aa7b77a5..7666d6c7cc 100644
+index 02aa7b77a586c9e0e13e366aa43cdb563a57341b..7666d6c7ccdbe8ea582f47ef9c2d4e14fda9c54a 100644
 --- a/modules/skcms/src/skcms_internals.h
 +++ b/modules/skcms/src/skcms_internals.h
 @@ -53,6 +53,7 @@ extern "C" {
@@ -16,7 +17,7 @@ index 02aa7b77a5..7666d6c7cc 100644
              #define SKCMS_HAS_MUSTTAIL 1
          #endif
 diff --git a/src/core/SkBitmapProcState_opts.cpp b/src/core/SkBitmapProcState_opts.cpp
-index 3961d720bb..9f305aa35d 100644
+index 3961d720bbc656f6a012459be6eda82db88d640b..9f305aa35d18ade1b05cd51dee2d0ffdb26994e7 100644
 --- a/src/core/SkBitmapProcState_opts.cpp
 +++ b/src/core/SkBitmapProcState_opts.cpp
 @@ -32,7 +32,7 @@ namespace SkOpts {
@@ -29,7 +30,7 @@ index 3961d720bb..9f305aa35d 100644
          #endif
      #endif
 diff --git a/src/core/SkBlitRow_opts.cpp b/src/core/SkBlitRow_opts.cpp
-index 6b125ac834..a01ff8da4a 100644
+index 6b125ac83461cc50fc10e0bb5727b98d911e4fcf..a01ff8da4a99f87d075d48004e9dfac99d00cf05 100644
 --- a/src/core/SkBlitRow_opts.cpp
 +++ b/src/core/SkBlitRow_opts.cpp
 @@ -32,7 +32,7 @@ namespace SkOpts {
@@ -42,7 +43,7 @@ index 6b125ac834..a01ff8da4a 100644
          #endif
      #endif
 diff --git a/src/core/SkCpu.cpp b/src/core/SkCpu.cpp
-index cdac7db2be..f27abb0062 100644
+index cdac7db2be2c7595cae5d6493efc3cc2c167ea8b..f27abb00627a6e80896e26ce99e13c632fb1e5aa 100644
 --- a/src/core/SkCpu.cpp
 +++ b/src/core/SkCpu.cpp
 @@ -73,6 +73,7 @@
@@ -54,7 +55,7 @@ index cdac7db2be..f27abb0062 100644
      {
          uint64_t features = 0;
 diff --git a/src/core/SkOpts.cpp b/src/core/SkOpts.cpp
-index 6b48eb6357..8f02abeb6e 100644
+index 6b48eb6357ad63a7d0e30aba8c617287f2085694..8f02abeb6e17cebe51f35f34eb9ddc0faadc7bb6 100644
 --- a/src/core/SkOpts.cpp
 +++ b/src/core/SkOpts.cpp
 @@ -61,7 +61,7 @@ namespace SkOpts {
@@ -67,7 +68,7 @@ index 6b48eb6357..8f02abeb6e 100644
          #endif
      #endif
 diff --git a/src/core/SkRasterPipeline.h b/src/core/SkRasterPipeline.h
-index 2a2fd2cc42..7d0cbc8136 100644
+index 2a2fd2cc423362490b4b3b6c5043c6b8bcb9fbbf..7d0cbc8136cc0d5f9d539f8b70f5f38dd96369bd 100644
 --- a/src/core/SkRasterPipeline.h
 +++ b/src/core/SkRasterPipeline.h
 @@ -28,7 +28,7 @@ struct skcms_TransferFunction;
@@ -80,7 +81,7 @@ index 2a2fd2cc42..7d0cbc8136 100644
      // causes crashes (This is probably related to http://crbug.com/1505442).
      #define SK_HAS_MUSTTAIL 1
 diff --git a/src/core/SkSwizzler_opts.cpp b/src/core/SkSwizzler_opts.cpp
-index 0665a19fbb..03aea97c9c 100644
+index 0665a19fbbfaae69cb4030e548fa9c4e8b11fa6c..03aea97c9c3c3455d0635a2e9d843e703cd2a021 100644
 --- a/src/core/SkSwizzler_opts.cpp
 +++ b/src/core/SkSwizzler_opts.cpp
 @@ -47,7 +47,7 @@ namespace SkOpts {
