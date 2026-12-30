@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 04:12:41 +0000
-Subject: [PATCH] loongarch64: enable LSX for Skia/libyuv, keep LASX off
+Subject: loongarch64: enable LSX for Skia/libyuv, keep LASX off
+
 
 diff --git a/skia/BUILD.gn b/skia/BUILD.gn
-index 55557976ba36e..f8fac1170ca74 100644
+index 55557976ba36e7de5ec358c8fab1104c04c8fbda..f8fac1170ca74b73f9fddf7d4c77285b4e3a2031 100644
 --- a/skia/BUILD.gn
 +++ b/skia/BUILD.gn
 @@ -18,7 +18,7 @@ import("//third_party/skia/gn/shared_sources.gni")
@@ -178,7 +179,7 @@ index 55557976ba36e..f8fac1170ca74 100644
 +}
 diff --git a/skia/lasx_stubs.cc b/skia/lasx_stubs.cc
 new file mode 100644
-index 0000000000000..44f9002007cd2
+index 0000000000000000000000000000000000000000..44f9002007cd21f3b1f17c348cc22c1f40cf88c0
 --- /dev/null
 +++ b/skia/lasx_stubs.cc
 @@ -0,0 +1,12 @@
@@ -195,7 +196,7 @@ index 0000000000000..44f9002007cd2
 +
 +}  // namespace SkOpts
 diff --git a/third_party/blink/renderer/platform/BUILD.gn b/third_party/blink/renderer/platform/BUILD.gn
-index 6357038c3dbd0..304c1f162068b 100644
+index 6357038c3dbd0491e8e756be7c9f9756a444c60a..304c1f162068bdf70c5db2c3cb765d0877c69996 100644
 --- a/third_party/blink/renderer/platform/BUILD.gn
 +++ b/third_party/blink/renderer/platform/BUILD.gn
 @@ -1728,13 +1728,6 @@ component("platform") {

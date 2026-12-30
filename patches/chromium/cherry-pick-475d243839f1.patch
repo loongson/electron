@@ -3,7 +3,7 @@ From: Stefan Zager <szager@chromium.org>
 Date: Tue, 29 Sep 2026 11:37:56 -0700
 Subject: [M152] Reinsert PatternData into pattern map after reconstruction
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

@@ -3,7 +3,7 @@ From: Toon Verwaest <verwaest@chromium.org>
 Date: Fri, 18 Sep 2026 11:07:05 +0200
 Subject: [maglev] Mark sloppy eval context extension slot as mutable
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 In MaglevReducer::GetContextMaybeAssigned, header slots up to

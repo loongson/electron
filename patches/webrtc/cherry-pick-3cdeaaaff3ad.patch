@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Erik=20Spr=C3=A5ng?= <sprang@webrtc.org>
+From: =?utf-8?q?Erik=20Spr=C3=A5ng?= <sprang@webrtc.org>
 Date: Fri, 16 Oct 2026 13:49:41 +0200
 Subject: Enforce kMaxFrameSidePixels on decoded video frames
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Check that decoded frame width and height do not exceed

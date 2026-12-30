@@ -3,7 +3,7 @@ From: Toon Verwaest <verwaest@chromium.org>
 Date: Thu, 17 Sep 2026 14:10:48 +0200
 Subject: [interpreter] Initialize private accessors early in BuildClassLiteral
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Private accessors were previously initialized after evaluating the

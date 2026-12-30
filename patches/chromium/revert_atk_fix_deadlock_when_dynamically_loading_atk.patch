@@ -1,14 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:25 +0000
-Subject: [PATCH 07/11] Revert "[ATK] Fix deadlock when dynamically loading ATK
- symbols"
+Subject: Revert "[ATK] Fix deadlock when dynamically loading ATK symbols"
 
 The ATK shipped with the LoongArch ABI 2.0 sysroot does not provide all the
 symbols the upstream patch relies on, so restore the dlsym()-based loading.
 Corresponds to ABI 1.0 patch 0007.
+
 diff --git a/content/browser/accessibility/accessibility_auralinux_browsertest.cc b/content/browser/accessibility/accessibility_auralinux_browsertest.cc
-index de5d16130b7e8..49f9c1f48cae7 100644
+index de5d16130b7e8503eb4ae24d530cadc31dcedcd6..49f9c1f48cae74b2df414f786c16bfa7615911ca 100644
 --- a/content/browser/accessibility/accessibility_auralinux_browsertest.cc
 +++ b/content/browser/accessibility/accessibility_auralinux_browsertest.cc
 @@ -3,6 +3,7 @@
@@ -389,7 +389,7 @@ index de5d16130b7e8..49f9c1f48cae7 100644
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
  // Flaky on crbug.com/1026149
 diff --git a/ui/accessibility/platform/ax_platform_node_auralinux.cc b/ui/accessibility/platform/ax_platform_node_auralinux.cc
-index 22bf36e993352..6bdf0f2bcb465 100644
+index 22bf36e9933526516ba08257d6ac7caaa144db8d..6bdf0f2bcb465746c938f65e7fff72bfda919542 100644
 --- a/ui/accessibility/platform/ax_platform_node_auralinux.cc
 +++ b/ui/accessibility/platform/ax_platform_node_auralinux.cc
 @@ -4,6 +4,7 @@
@@ -926,7 +926,7 @@ index 22bf36e993352..6bdf0f2bcb465 100644
      default:
        return point;
 diff --git a/ui/accessibility/platform/ax_platform_node_auralinux.h b/ui/accessibility/platform/ax_platform_node_auralinux.h
-index 0b0ef5f90a6b9..e3a2b17a7de46 100644
+index 0b0ef5f90a6b931db6e5e31e824bfe78a34a1748..e3a2b17a7de46c1079965573a573ddc9266bbb42 100644
 --- a/ui/accessibility/platform/ax_platform_node_auralinux.h
 +++ b/ui/accessibility/platform/ax_platform_node_auralinux.h
 @@ -64,6 +64,31 @@ struct FindInPageResultInfo {
@@ -962,7 +962,7 @@ index 0b0ef5f90a6b9..e3a2b17a7de46 100644
  // interfaces that an AXPlatformNodeAuraLinux's ATKObject implements.
  class ImplementedAtkInterfaces {
 diff --git a/ui/accessibility/platform/ax_platform_node_auralinux_unittest.cc b/ui/accessibility/platform/ax_platform_node_auralinux_unittest.cc
-index 8bfcb4b822123..958c20afbe193 100644
+index 8bfcb4b8221236b647d4007db0917adae04f7df0..958c20afbe1936366a00dcce9e2275d815d417d7 100644
 --- a/ui/accessibility/platform/ax_platform_node_auralinux_unittest.cc
 +++ b/ui/accessibility/platform/ax_platform_node_auralinux_unittest.cc
 @@ -5,6 +5,7 @@
@@ -1039,7 +1039,7 @@ index 8bfcb4b822123..958c20afbe193 100644
                              &height, ATK_XY_SCREEN);
    EXPECT_EQ(0, x_left);
 diff --git a/ui/accessibility/platform/inspect/ax_tree_formatter_auralinux.cc b/ui/accessibility/platform/inspect/ax_tree_formatter_auralinux.cc
-index df862e147ecec..ce563fcd3b4eb 100644
+index df862e147ececfb92b795b617aa5afaaf2f70823..ce563fcd3b4ebfa5e408b9a835ebc73c6a5845f1 100644
 --- a/ui/accessibility/platform/inspect/ax_tree_formatter_auralinux.cc
 +++ b/ui/accessibility/platform/inspect/ax_tree_formatter_auralinux.cc
 @@ -481,18 +481,34 @@ void AXTreeFormatterAuraLinux::AddTableCellProperties(

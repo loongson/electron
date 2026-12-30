@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Henrik=20Bostr=C3=B6m?= <hbos@google.com>
+From: =?utf-8?q?Henrik=20Bostr=C3=B6m?= <hbos@google.com>
 Date: Fri, 16 Oct 2026 01:17:57 -0700
 Subject: Stop all matching clients in `VideoCaptureController::StopSession`.
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Previously, `VideoCaptureController::StopSession` used

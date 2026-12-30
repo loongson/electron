@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Olivier=20Fl=C3=BCckiger?= <olivf@chromium.org>
+From: =?utf-8?q?Olivier=20Fl=C3=BCckiger?= <olivf@chromium.org>
 Date: Mon, 26 Oct 2026 14:53:29 +0000
 Subject: Normalize non-extensible root maps in MapUpdater
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 A root map can already be non-extensible when an elements kind

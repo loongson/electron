@@ -3,7 +3,7 @@ From: Toon Verwaest <verwaest@chromium.org>
 Date: Wed, 23 Sep 2026 12:59:38 +0200
 Subject: [scopes] Mark saved class variable as MaybeAssigned
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 When a class has static private methods or accessors that require

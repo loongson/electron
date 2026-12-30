@@ -1,15 +1,16 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:28 +0000
-Subject: [PATCH 09/11] build: fall back from Crubit Rust components and work
- around LLVM LSX bugs
+Subject: build: fall back from Crubit Rust components and work around LLVM LSX
+ bugs
 
 Rust 1.99 has no cc_bindings_from_rs/rs_bindings_from_cc, so web_package,
 font format, IFT, ATHM, ORB, QR, net brotli and base rust_logger fall back to
 the C++/cxx-bridge implementations; Skia/Blink LSX sources are gated because
 LLVM miscompiles some of them. Corresponds to ABI 1.0 patches 0016/0017.
+
 diff --git a/components/cbor/BUILD.gn b/components/cbor/BUILD.gn
-index 91fbfffd3c143..123b25f023079 100644
+index 91fbfffd3c143587dd35cb2c83b31dcfcbce086b..123b25f0230791e34055db4afdef5af657014aac 100644
 --- a/components/cbor/BUILD.gn
 +++ b/components/cbor/BUILD.gn
 @@ -4,6 +4,7 @@
@@ -39,7 +40,7 @@ index 91fbfffd3c143..123b25f023079 100644
        "//build/rust/crubit",
        "//components/cbor/rust:cbor_rust_bindings",
 diff --git a/skia/BUILD.gn b/skia/BUILD.gn
-index a60e48a67d9eb..55557976ba36e 100644
+index a60e48a67d9ebebf3d189ac645bc90c87b2a3703..55557976ba36e7de5ec358c8fab1104c04c8fbda 100644
 --- a/skia/BUILD.gn
 +++ b/skia/BUILD.gn
 @@ -6,6 +6,7 @@ import("//build/buildflag_header.gni")
@@ -154,7 +155,7 @@ index a60e48a67d9eb..55557976ba36e 100644
        sources += skia_graphite_dawn_sources
      }
 diff --git a/third_party/blink/renderer/platform/BUILD.gn b/third_party/blink/renderer/platform/BUILD.gn
-index d2a6eb9caa233..6357038c3dbd0 100644
+index d2a6eb9caa23307971208771e2c47b34e2f8c590..6357038c3dbd0491e8e756be7c9f9756a444c60a 100644
 --- a/third_party/blink/renderer/platform/BUILD.gn
 +++ b/third_party/blink/renderer/platform/BUILD.gn
 @@ -6,6 +6,7 @@ import("//base/trace_event/tracing.gni")
@@ -175,7 +176,7 @@ index d2a6eb9caa233..6357038c3dbd0 100644
        "-mlsx",
        "-flax-vector-conversions=all",
 diff --git a/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h b/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h
-index 114f3c112e8d5..66f8f54e399bd 100644
+index 114f3c112e8d597ce1a026172e80c1dcc2e3e1bd..66f8f54e399bd94d8589c1dda4a73eb0b3c1906a 100644
 --- a/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h
 +++ b/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h
 @@ -7,7 +7,7 @@
@@ -196,7 +197,7 @@ index 114f3c112e8d5..66f8f54e399bd 100644
  
  #endif  // THIRD_PARTY_BLINK_RENDERER_PLATFORM_GRAPHICS_CPU_LOONGARCH64_WEBGL_IMAGE_CONVERSION_LSX_H_
 diff --git a/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc b/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc
-index cd4a96cf772b3..a66e4b388e6ad 100644
+index cd4a96cf772b35510f458af241219539caced873..a66e4b388e6ad5629caad47d69588da9590dba63 100644
 --- a/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc
 +++ b/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc
 @@ -915,7 +915,7 @@ void Unpack<WebGLImageConversion::kDataFormatBGRA8, uint8_t, uint8_t>(

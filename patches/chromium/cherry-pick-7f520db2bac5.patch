@@ -3,7 +3,7 @@ From: Guido Urdaneta <guidou@chromium.org>
 Date: Mon, 9 Nov 2026 08:53:34 -0800
 Subject: [ImageCapture] Scope device session lookups to the requesting frame
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 MediaStreamManager::VideoDeviceIdToSessionId() searched all active

@@ -3,7 +3,7 @@ From: Philip Pfaffe <pfaffe@chromium.org>
 Date: Fri, 30 Oct 2026 15:22:13 +0000
 Subject: Defer debugger break in optimized Wasm frames
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Debug::HandleDebugBreak deoptimizes the top JavaScript frame before it

@@ -3,7 +3,7 @@ From: Calvin Watford <clavin@electronjs.org>
 Date: Fri, 12 Jun 2026 17:55:13 -0700
 Subject: fix: use a dedicated CppHeapPointerTag for cppgc wrappables
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 V8 removed CppHeapPointerTag::kDefaultTag for sandbox-enabled builds in

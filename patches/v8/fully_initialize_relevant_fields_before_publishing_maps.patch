@@ -3,7 +3,7 @@ From: Igor Sheludko <ishell@chromium.org>
 Date: Wed, 28 Oct 2026 11:57:49 +0100
 Subject: Fully initialize relevant fields before publishing maps
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Ensure concurrent compiler threads cannot observe maps with unupdated

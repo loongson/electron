@@ -1,13 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:18 +0000
-Subject: [PATCH 02/11] Chromium: build configuration for LoongArch64 and
- mips64el
+Subject: Chromium: build configuration for LoongArch64 and mips64el
 
 Breakpad/libaom/dav1d build files and partition_alloc 64-bit pointer support
 used by the loong64 and mips64el configurations.
+
 diff --git a/base/allocator/partition_allocator/partition_alloc.gni b/base/allocator/partition_allocator/partition_alloc.gni
-index 4f8d896b82f43..00d66533bbe5d 100644
+index 4f8d896b82f43ab0912ddee6c9d986f310787ee7..00d66533bbe5d7d5525b2f36a63f3fd88f5617b5 100644
 --- a/base/allocator/partition_allocator/partition_alloc.gni
 +++ b/base/allocator/partition_allocator/partition_alloc.gni
 @@ -89,7 +89,8 @@ is_clang_or_gcc = is_clang || !is_win
@@ -21,7 +21,7 @@ index 4f8d896b82f43..00d66533bbe5d 100644
    has_64_bit_pointers = true
  } else if (current_cpu == "x86" || current_cpu == "arm" ||
 diff --git a/base/allocator/partition_allocator/src/partition_alloc/page_allocator_constants.h b/base/allocator/partition_allocator/src/partition_alloc/page_allocator_constants.h
-index 96ecd22df1319..80a99414a3af8 100644
+index 96ecd22df13199c334d0305f7f39c1abe4b75afa..80a99414a3af89cdfe7f7449abd1b5e588d66abe 100644
 --- a/base/allocator/partition_allocator/src/partition_alloc/page_allocator_constants.h
 +++ b/base/allocator/partition_allocator/src/partition_alloc/page_allocator_constants.h
 @@ -28,7 +28,8 @@
@@ -53,7 +53,7 @@ index 96ecd22df1319..80a99414a3af8 100644
  #elif PA_BUILDFLAG(IS_APPLE) && PA_BUILDFLAG(PA_ARCH_CPU_64_BITS)
    return static_cast<size_t>(vm_page_shift);
 diff --git a/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_constants.h b/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_constants.h
-index e03d030b1220a..25709e1550929 100644
+index e03d030b1220a3ceda4a7b646cccea831906ed5d..25709e15509297eec81e15b4c74873eff3dbab1c 100644
 --- a/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_constants.h
 +++ b/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_constants.h
 @@ -124,7 +124,7 @@ PA_ALWAYS_INLINE PAGE_ALLOCATOR_CONSTANTS_DECLARE_CONSTEXPR size_t
@@ -66,7 +66,7 @@ index e03d030b1220a..25709e1550929 100644
  PartitionPageShift() {
    return 16;  // 64 KiB
 diff --git a/third_party/breakpad/BUILD.gn b/third_party/breakpad/BUILD.gn
-index 3dbe8e3301674..26639c0b4ab60 100644
+index 3dbe8e33016741a08ee1f99d795e760512eb9c08..26639c0b4ab6069cc2e04f58e1c99530ef1922a4 100644
 --- a/third_party/breakpad/BUILD.gn
 +++ b/third_party/breakpad/BUILD.gn
 @@ -247,6 +247,8 @@ if (!is_win) {
@@ -79,7 +79,7 @@ index 3dbe8e3301674..26639c0b4ab60 100644
          "breakpad/src/processor/stackwalker_mips.h",
          "breakpad/src/processor/stackwalker_ppc.cc",
 diff --git a/third_party/dav1d/config/linux-noasm/generic/config.h b/third_party/dav1d/config/linux-noasm/generic/config.h
-index 354b0e47ab54f..7fe7e1590645f 100644
+index 354b0e47ab54f8d7293fdaf54944eb5b97106b65..7fe7e1590645faa3144fca6792d6139e175366c7 100644
 --- a/third_party/dav1d/config/linux-noasm/generic/config.h
 +++ b/third_party/dav1d/config/linux-noasm/generic/config.h
 @@ -5,6 +5,8 @@
@@ -92,7 +92,7 @@ index 354b0e47ab54f..7fe7e1590645f 100644
  
  #define ARCH_ARM 0
 diff --git a/third_party/libaom/BUILD.gn b/third_party/libaom/BUILD.gn
-index d8dbb5b38859f..78fd5b79bf65d 100644
+index d8dbb5b38859fd854f4c371309ad041516244f17..78fd5b79bf65d054c926c97c5d6ed667e524b6c7 100644
 --- a/third_party/libaom/BUILD.gn
 +++ b/third_party/libaom/BUILD.gn
 @@ -31,6 +31,8 @@ if (current_cpu == "x86") {

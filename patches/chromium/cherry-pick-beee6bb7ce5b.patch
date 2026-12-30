@@ -3,7 +3,7 @@ From: Philip Rogers <pdr@chromium.org>
 Date: Thu, 8 Oct 2026 01:45:06 -0700
 Subject: Ensure gradient data pointers remain safe to use
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 This patch avoids holding a reference into `gradient_map_` across

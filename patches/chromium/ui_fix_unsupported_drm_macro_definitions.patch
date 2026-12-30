@@ -1,12 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:26 +0000
-Subject: [PATCH 08/11] ui: fix unsupported DRM macro definitions
+Subject: ui: fix unsupported DRM macro definitions
 
 Guard DRM format macros that the ABI 2.0 sysroot's libdrm does not define.
 Corresponds to ABI 1.0 patch 0005.
+
 diff --git a/ui/gfx/linux/drm_util_linux.cc b/ui/gfx/linux/drm_util_linux.cc
-index 2b8d1d394cc87..c8bf9d08697b8 100644
+index 2b8d1d394cc87df23b5fff1968696c5602101d1b..c8bf9d08697b8fb0ba5cb43a04e3d8179f38169e 100644
 --- a/ui/gfx/linux/drm_util_linux.cc
 +++ b/ui/gfx/linux/drm_util_linux.cc
 @@ -48,18 +48,22 @@ int GetFourCCFormatFromSharedImageFormat(const viz::SharedImageFormat& format) {

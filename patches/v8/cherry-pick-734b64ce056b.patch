@@ -3,7 +3,7 @@ From: Victor Gomes <victorgomes@chromium.org>
 Date: Thu, 5 Nov 2026 12:10:18 +0100
 Subject: [maglev] Check that SubgraphBase::Label is bound before destruction
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Bug: 580867734, 558240761

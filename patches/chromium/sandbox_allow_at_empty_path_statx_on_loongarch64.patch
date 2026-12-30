@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 04:12:44 +0000
-Subject: [PATCH] sandbox: allow AT_EMPTY_PATH statx on LoongArch64
+Subject: sandbox: allow AT_EMPTY_PATH statx on LoongArch64
+
 
 diff --git a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
-index 588311279ae67..6cc8eebff16e4 100644
+index 588311279ae677b94ac1a8736dea618747f6822f..6cc8eebff16e4596e3963acbd260d3d58d2f7ebd 100644
 --- a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
 +++ b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
 @@ -320,9 +320,22 @@ ResultExpr EvaluateSyscallImpl(int fs_denied_errno,

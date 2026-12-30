@@ -1,13 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:17 +0000
-Subject: [PATCH 01/11] Chromium: add LoongArch64 support
+Subject: Chromium: add LoongArch64 support
 
 Sandbox/seccomp policy, syscall tables, GPU blocklist, PDFium wrappers, simdutf,
 extension runtime API, installer deps and sysroot plumbing for loong64.
 Corresponds to the Electron 44 ABI 1.0 patches 0001/0002/0009/0010.
+
 diff --git a/build/build_config.h b/build/build_config.h
-index 0e3bcb4558393..4189479263407 100644
+index 0e3bcb4558393b36ac8b5b62693ed1fcbdf13e6b..418947926340722cfc7aa83f985d7bb373e3b5ac 100644
 --- a/build/build_config.h
 +++ b/build/build_config.h
 @@ -363,7 +363,7 @@
@@ -20,7 +21,7 @@ index 0e3bcb4558393..4189479263407 100644
  #define ARCH_CPU_64_BITS 1
  #else
 diff --git a/build/config/sysroot.gni b/build/config/sysroot.gni
-index e7aaa18479d47..a9dc07b609e63 100644
+index e7aaa18479d47958d6407f4d22bbe7ea939e1f92..a9dc07b609e631049ee6d366d73ec5fdeed103a6 100644
 --- a/build/config/sysroot.gni
 +++ b/build/config/sysroot.gni
 @@ -46,6 +46,8 @@ if (sysroot == "") {
@@ -33,7 +34,7 @@ index e7aaa18479d47..a9dc07b609e63 100644
        assert(false, "No linux sysroot for cpu: $target_cpu")
      }
 diff --git a/build/linux/sysroot_scripts/install-sysroot.py b/build/linux/sysroot_scripts/install-sysroot.py
-index 31589722c664d..5261cadca899a 100755
+index 31589722c664daa67d7d73db2c6e87cd0cfd2bca..5261cadca899acf5d44c21a8ec7a370e7624e446 100755
 --- a/build/linux/sysroot_scripts/install-sysroot.py
 +++ b/build/linux/sysroot_scripts/install-sysroot.py
 @@ -37,7 +37,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -62,7 +63,7 @@ index 31589722c664d..5261cadca899a 100755
  
  DEFAULT_SYSROOTS_PATH = os.path.join(os.path.relpath(SCRIPT_DIR, SRC_DIR),
 diff --git a/build/linux/sysroot_scripts/sysroots.json b/build/linux/sysroot_scripts/sysroots.json
-index a9388a65c87e9..875a76307d8b5 100644
+index a9388a65c87e93e9baabdd1ddd1bbf8ad2788171..875a76307d8b52d1332fbc574733ef5e75d1cf80 100644
 --- a/build/linux/sysroot_scripts/sysroots.json
 +++ b/build/linux/sysroot_scripts/sysroots.json
 @@ -35,6 +35,12 @@
@@ -79,7 +80,7 @@ index a9388a65c87e9..875a76307d8b5 100644
          "Sha256Sum": "8b37b8eefac38284c327146c05fa315b392c90a559888790a12b05a28fbcee40",
          "SysrootDir": "debian_bullseye_ppc64el-sysroot",
 diff --git a/chrome/browser/extensions/api/runtime/chrome_runtime_api_delegate.cc b/chrome/browser/extensions/api/runtime/chrome_runtime_api_delegate.cc
-index 8f5948574fe90..5ab5377f4e52c 100644
+index 8f5948574fe90cacb63726733738becc3cd48748..5ab5377f4e52c3556b5495c5052ccc5928092212 100644
 --- a/chrome/browser/extensions/api/runtime/chrome_runtime_api_delegate.cc
 +++ b/chrome/browser/extensions/api/runtime/chrome_runtime_api_delegate.cc
 @@ -349,6 +349,8 @@ extensions::api::runtime::PlatformNaclArch GetPlatformInfoNaClArch() {
@@ -101,7 +102,7 @@ index 8f5948574fe90..5ab5377f4e52c 100644
      NOTREACHED();
    }
 diff --git a/chrome/installer/linux/debian/calculate_package_deps.py b/chrome/installer/linux/debian/calculate_package_deps.py
-index bccffe5fc6011..47d336a075245 100755
+index bccffe5fc6011c54b6e6062dd17e72e1fc9a6c80..47d336a0752451345307cb036a5fe94e61be9d54 100755
 --- a/chrome/installer/linux/debian/calculate_package_deps.py
 +++ b/chrome/installer/linux/debian/calculate_package_deps.py
 @@ -71,6 +71,11 @@ elif arch == 'riscv64':
@@ -117,7 +118,7 @@ index bccffe5fc6011..47d336a075245 100755
      print('Unsupported architecture ' + arch)
      sys.exit(1)
 diff --git a/extensions/common/api/runtime.json b/extensions/common/api/runtime.json
-index 54536762821b8..be83a07e9c64b 100644
+index 54536762821b85733d3980ea1f2dac6dcad68fba..be83a07e9c64b037b166e61a9888916e68f349c6 100644
 --- a/extensions/common/api/runtime.json
 +++ b/extensions/common/api/runtime.json
 @@ -98,6 +98,8 @@
@@ -141,7 +142,7 @@ index 54536762821b8..be83a07e9c64b 100644
        },
        {
 diff --git a/gpu/config/software_rendering_list.json b/gpu/config/software_rendering_list.json
-index a7c3a650d5469..06c0ecd23ca72 100644
+index a7c3a650d5469d03301abad28fe8245ee1d20207..06c0ecd23ca728d1b8a65d388b617ec098de9db4 100644
 --- a/gpu/config/software_rendering_list.json
 +++ b/gpu/config/software_rendering_list.json
 @@ -1549,6 +1549,51 @@
@@ -197,7 +198,7 @@ index a7c3a650d5469..06c0ecd23ca72 100644
    ]
  }
 diff --git a/pdf/pdfium/pdfium_api_wrappers.cc b/pdf/pdfium/pdfium_api_wrappers.cc
-index ccefd79eb5d0f..d7f142ad130d2 100644
+index ccefd79eb5d0f34931cdf260cd6c7833fb912a32..d7f142ad130d2c9045273ce0cadae9af8afb3a1b 100644
 --- a/pdf/pdfium/pdfium_api_wrappers.cc
 +++ b/pdf/pdfium/pdfium_api_wrappers.cc
 @@ -192,7 +192,7 @@ std::u16string GetPageObjectMarkName(FPDF_PAGEOBJECTMARK mark) {
@@ -210,7 +211,7 @@ index ccefd79eb5d0f..d7f142ad130d2 100644
    unsigned long actual_buflen_bytes = 0;  // NOLINT(runtime/int)
    bool result =
 diff --git a/sandbox/features.gni b/sandbox/features.gni
-index 8c5db2c6fa6cf..1d084c0c8d28d 100644
+index 8c5db2c6fa6cf772a1329be016ba00a82e4d69e4..1d084c0c8d28dae7148c6dc010efef4d6c3f2d4d 100644
 --- a/sandbox/features.gni
 +++ b/sandbox/features.gni
 @@ -9,4 +9,5 @@
@@ -221,7 +222,7 @@ index 8c5db2c6fa6cf..1d084c0c8d28d 100644
 +                   current_cpu == "mipsel" || current_cpu == "mips64el" ||
 +                   current_cpu == "loong64")
 diff --git a/sandbox/linux/BUILD.gn b/sandbox/linux/BUILD.gn
-index 1fe96111cefaa..9b86f9c7755d1 100644
+index 1fe96111cefaaf7aeec9b645186f2187da10a5e7..9b86f9c7755d1fed15045fa806db5f499bd77c15 100644
 --- a/sandbox/linux/BUILD.gn
 +++ b/sandbox/linux/BUILD.gn
 @@ -395,6 +395,7 @@ source_set("sandbox_services_headers") {
@@ -233,7 +234,7 @@ index 1fe96111cefaa..9b86f9c7755d1 100644
  }
  
 diff --git a/sandbox/linux/bpf_dsl/linux_syscall_ranges.h b/sandbox/linux/bpf_dsl/linux_syscall_ranges.h
-index 1d0590b7dd6ce..5169ad3c82de7 100644
+index 1d0590b7dd6ce003c20d45b3b108261182bb841a..5169ad3c82de7c606d78c220812c57d2070795eb 100644
 --- a/sandbox/linux/bpf_dsl/linux_syscall_ranges.h
 +++ b/sandbox/linux/bpf_dsl/linux_syscall_ranges.h
 @@ -56,6 +56,13 @@
@@ -251,7 +252,7 @@ index 1d0590b7dd6ce..5169ad3c82de7 100644
  #error "Unsupported architecture"
  #endif
 diff --git a/sandbox/linux/bpf_dsl/seccomp_macros.h b/sandbox/linux/bpf_dsl/seccomp_macros.h
-index 87d5825aa3ddb..44d5b3a8d264f 100644
+index 87d5825aa3ddb43e666e8e70deb6f4c429468023..44d5b3a8d264f2585aa940abab7501a2e20d51eb 100644
 --- a/sandbox/linux/bpf_dsl/seccomp_macros.h
 +++ b/sandbox/linux/bpf_dsl/seccomp_macros.h
 @@ -343,6 +343,48 @@ struct regs_struct {
@@ -304,7 +305,7 @@ index 87d5825aa3ddb..44d5b3a8d264f 100644
  #error Unsupported target platform
  
 diff --git a/sandbox/linux/integration_tests/bpf_dsl_seccomp_unittest.cc b/sandbox/linux/integration_tests/bpf_dsl_seccomp_unittest.cc
-index c8f266166632a..abe8199607249 100644
+index c8f266166632ab09666831ee6e891be5ae230b33..abe819960724913d79884567f9ab49a69adf60bb 100644
 --- a/sandbox/linux/integration_tests/bpf_dsl_seccomp_unittest.cc
 +++ b/sandbox/linux/integration_tests/bpf_dsl_seccomp_unittest.cc
 @@ -1928,7 +1928,8 @@ BPF_TEST_C(SandboxBPF, PthreadBitMask, PthreadPolicyBitMask) {
@@ -327,7 +328,7 @@ index c8f266166632a..abe8199607249 100644
    //        in this test and enable it.
    printf("This test is currently disabled on MIPS.");
 diff --git a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
-index 4a7d0aca03d40..588311279ae67 100644
+index 4a7d0aca03d402aef6a2284c5f98c9113ea58f86..588311279ae677b94ac1a8736dea618747f6822f 100644
 --- a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
 +++ b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
 @@ -186,9 +186,11 @@ ResultExpr EvaluateSyscallImpl(int fs_denied_errno,
@@ -352,7 +353,7 @@ index 4a7d0aca03d40..588311279ae67 100644
      return RestrictMmapFlags();
  #endif
 diff --git a/sandbox/linux/seccomp-bpf-helpers/baseline_policy_unittest.cc b/sandbox/linux/seccomp-bpf-helpers/baseline_policy_unittest.cc
-index b05ee1eb4701d..e6e562fa2f523 100644
+index b05ee1eb4701df63eb0bff0094f304fb371cb887..e6e562fa2f5231b6c005f782639485abd3d8e8cf 100644
 --- a/sandbox/linux/seccomp-bpf-helpers/baseline_policy_unittest.cc
 +++ b/sandbox/linux/seccomp-bpf-helpers/baseline_policy_unittest.cc
 @@ -279,7 +279,7 @@ BPF_TEST_C(BaselinePolicy, GetRandom, BaselinePolicy) {
@@ -383,7 +384,7 @@ index b05ee1eb4701d..e6e562fa2f523 100644
  TEST_BASELINE_SIGSYS(__NR_vserver)
  #endif
 diff --git a/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.cc b/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.cc
-index 71be492e70979..abb4ff35de6dd 100644
+index 71be492e7097990a4d9c289fe31f21c67e29a745..abb4ff35de6ddbb0132f330e2378798370286d6e 100644
 --- a/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.cc
 +++ b/sandbox/linux/seccomp-bpf-helpers/syscall_parameters_restrictions.cc
 @@ -44,12 +44,14 @@
@@ -425,7 +426,7 @@ index 71be492e70979..abb4ff35de6dd 100644
        argIndex = 3;
        break;
 diff --git a/sandbox/linux/seccomp-bpf-helpers/syscall_sets.cc b/sandbox/linux/seccomp-bpf-helpers/syscall_sets.cc
-index cbc2dfc609929..9d50dce15bfcf 100644
+index cbc2dfc6099294fe5bbdcfbcc945508f4c4dd4cd..9d50dce15bfcfbc16e610bdb4c918f1065991ab7 100644
 --- a/sandbox/linux/seccomp-bpf-helpers/syscall_sets.cc
 +++ b/sandbox/linux/seccomp-bpf-helpers/syscall_sets.cc
 @@ -103,7 +103,7 @@ bool SyscallSets::IsUmask(int sysno) {
@@ -694,7 +695,7 @@ index cbc2dfc609929..9d50dce15bfcf 100644
  #endif
        return true;
 diff --git a/sandbox/linux/seccomp-bpf-helpers/syscall_sets.h b/sandbox/linux/seccomp-bpf-helpers/syscall_sets.h
-index fa49942cb8a9e..7e9015b5e3fa8 100644
+index fa49942cb8a9e91e2190b8ce5f42546bd923d0d9..7e9015b5e3fa84dad6d53e6ada5860e8b7efd906 100644
 --- a/sandbox/linux/seccomp-bpf-helpers/syscall_sets.h
 +++ b/sandbox/linux/seccomp-bpf-helpers/syscall_sets.h
 @@ -52,7 +52,7 @@ class SANDBOX_EXPORT SyscallSets {
@@ -732,7 +733,7 @@ index fa49942cb8a9e..7e9015b5e3fa8 100644
  #endif
  
 diff --git a/sandbox/linux/seccomp-bpf/syscall.cc b/sandbox/linux/seccomp-bpf/syscall.cc
-index b0cdc71b8f972..ec77eecb11076 100644
+index b0cdc71b8f9721c2ba944e53f7bfa4b9370ddb77..ec77eecb110761e799151e59fc06443d183dee7c 100644
 --- a/sandbox/linux/seccomp-bpf/syscall.cc
 +++ b/sandbox/linux/seccomp-bpf/syscall.cc
 @@ -19,7 +19,7 @@ namespace sandbox {
@@ -789,7 +790,7 @@ index b0cdc71b8f972..ec77eecb11076 100644
  #error "Unimplemented architecture"
  #endif
 diff --git a/sandbox/linux/services/credentials.cc b/sandbox/linux/services/credentials.cc
-index baeb313a6d958..bc9e932518528 100644
+index baeb313a6d958d5a9aa005423198b317dfa68354..bc9e9325185285cb38ec75c5aefe587d4f495340 100644
 --- a/sandbox/linux/services/credentials.cc
 +++ b/sandbox/linux/services/credentials.cc
 @@ -85,7 +85,7 @@ bool ChrootToSafeEmptyDir() {
@@ -802,7 +803,7 @@ index baeb313a6d958..bc9e932518528 100644
    // downward on these architectures, this is the topmost address of the memory
    // space for the stack, and the address will not be dereferenced.
 diff --git a/sandbox/linux/services/syscall_wrappers.cc b/sandbox/linux/services/syscall_wrappers.cc
-index b7f4349b5c164..eedf12970ba17 100644
+index b7f4349b5c16444b85ceec2ad1d54c9336c936ee..eedf12970ba17fe9af537baa53372b3b60e83689 100644
 --- a/sandbox/linux/services/syscall_wrappers.cc
 +++ b/sandbox/linux/services/syscall_wrappers.cc
 @@ -63,7 +63,7 @@ long sys_clone(unsigned long flags,
@@ -815,7 +816,7 @@ index b7f4349b5c164..eedf12970ba17 100644
    return syscall(__NR_clone, flags, child_stack, ptid, tls, ctid);
  #endif
 diff --git a/sandbox/linux/syscall_broker/broker_process.cc b/sandbox/linux/syscall_broker/broker_process.cc
-index 4c4259eb7ca22..c344fbac76d1f 100644
+index 4c4259eb7ca22f45c9aaa8f89758beae7dad2894..c344fbac76d1ff116d298e67bc7a93a435b12392 100644
 --- a/sandbox/linux/syscall_broker/broker_process.cc
 +++ b/sandbox/linux/syscall_broker/broker_process.cc
 @@ -119,44 +119,46 @@ bool BrokerProcess::IsSyscallBrokerable(int sysno, bool fast_check) const {
@@ -891,7 +892,7 @@ index 4c4259eb7ca22..c344fbac76d1f 100644
        return !fast_check || policy_->allowed_command_set.test(COMMAND_UNLINK);
  #endif
 diff --git a/sandbox/linux/syscall_broker/broker_process_unittest.cc b/sandbox/linux/syscall_broker/broker_process_unittest.cc
-index b84898ebe1e78..878f35f15cbd5 100644
+index b84898ebe1e78a2d0b908ee08689c38941948c94..878f35f15cbd584f79874533c54027aaf880488c 100644
 --- a/sandbox/linux/syscall_broker/broker_process_unittest.cc
 +++ b/sandbox/linux/syscall_broker/broker_process_unittest.cc
 @@ -2070,12 +2070,14 @@ TEST(BrokerProcess, IsSyscallAllowed) {
@@ -910,7 +911,7 @@ index b84898ebe1e78..878f35f15cbd5 100644
         {__NR_unlinkat,
  #if defined(__NR_unlink) && !BUILDFLAG(IS_ANDROID)
 diff --git a/sandbox/linux/system_headers/linux_seccomp.h b/sandbox/linux/system_headers/linux_seccomp.h
-index 8ebf4045d11d7..4d34a856e17b6 100644
+index 8ebf4045d11d7bb1ebdb7be9ab0da848050c3582..4d34a856e17b6c94402319030c1812dc14637910 100644
 --- a/sandbox/linux/system_headers/linux_seccomp.h
 +++ b/sandbox/linux/system_headers/linux_seccomp.h
 @@ -39,6 +39,10 @@
@@ -936,7 +937,7 @@ index 8ebf4045d11d7..4d34a856e17b6 100644
  #ifndef PR_SET_SECCOMP
  #define PR_SET_SECCOMP               22
 diff --git a/sandbox/linux/system_headers/linux_signal.h b/sandbox/linux/system_headers/linux_signal.h
-index 69ccaf1081578..68ff665b1ed78 100644
+index 69ccaf108157863ecfa326f8c8e01fd698c882be..68ff665b1ed78ca17de15e169d5ef2822fc96e23 100644
 --- a/sandbox/linux/system_headers/linux_signal.h
 +++ b/sandbox/linux/system_headers/linux_signal.h
 @@ -13,7 +13,7 @@
@@ -965,7 +966,7 @@ index 69ccaf1081578..68ff665b1ed78 100644
  typedef uint64_t LinuxSigSet;
  #endif
 diff --git a/sandbox/linux/system_headers/linux_stat.h b/sandbox/linux/system_headers/linux_stat.h
-index 3aae8cbced775..fb261d31d58ce 100644
+index 3aae8cbced775eed6ffa0eb4c5e18776b5554bf3..fb261d31d58ce16abdb7b4855270745fb9eba1d3 100644
 --- a/sandbox/linux/system_headers/linux_stat.h
 +++ b/sandbox/linux/system_headers/linux_stat.h
 @@ -150,7 +150,7 @@ struct kernel_stat {
@@ -978,7 +979,7 @@ index 3aae8cbced775..fb261d31d58ce 100644
    unsigned long st_dev;
    unsigned long st_ino;
 diff --git a/sandbox/linux/system_headers/linux_syscalls.h b/sandbox/linux/system_headers/linux_syscalls.h
-index 450fe3b5427a6..10bce37249705 100644
+index 450fe3b5427a6ceefc20b0429f5f3f335ac03be9..10bce37249705c57678d3b26e96fd56de7ef9081 100644
 --- a/sandbox/linux/system_headers/linux_syscalls.h
 +++ b/sandbox/linux/system_headers/linux_syscalls.h
 @@ -44,4 +44,8 @@
@@ -992,7 +993,7 @@ index 450fe3b5427a6..10bce37249705 100644
  #endif  // SANDBOX_LINUX_SYSTEM_HEADERS_LINUX_SYSCALLS_H_
 diff --git a/sandbox/linux/system_headers/loong64_linux_syscalls.h b/sandbox/linux/system_headers/loong64_linux_syscalls.h
 new file mode 100644
-index 0000000000000..4df4b984bc5a9
+index 0000000000000000000000000000000000000000..4df4b984bc5a94d239804bf94374bbff656dddd3
 --- /dev/null
 +++ b/sandbox/linux/system_headers/loong64_linux_syscalls.h
 @@ -0,0 +1,1141 @@
@@ -2138,7 +2139,7 @@ index 0000000000000..4df4b984bc5a9
 +
 +#endif  // SANDBOX_LINUX_SYSTEM_HEADERS_LOONG64_LINUX_SYSCALLS_H_
 diff --git a/sandbox/policy/linux/bpf_cros_amd_gpu_policy_linux.cc b/sandbox/policy/linux/bpf_cros_amd_gpu_policy_linux.cc
-index 1ea2f0f6bee56..c62f6081bdac4 100644
+index 1ea2f0f6bee5634dea808c4130c259749b01a6fc..c62f6081bdac4b9c125930d601a6c478737c50aa 100644
 --- a/sandbox/policy/linux/bpf_cros_amd_gpu_policy_linux.cc
 +++ b/sandbox/policy/linux/bpf_cros_amd_gpu_policy_linux.cc
 @@ -39,7 +39,7 @@ ResultExpr CrosAmdGpuProcessPolicy::EvaluateSyscall(int sysno) const {
@@ -2151,7 +2152,7 @@ index 1ea2f0f6bee56..c62f6081bdac4 100644
      case __NR_stat:
  #endif
 diff --git a/sandbox/policy/linux/bpf_gpu_policy_linux.cc b/sandbox/policy/linux/bpf_gpu_policy_linux.cc
-index 5725da248d2aa..9b722f6c2b3dc 100644
+index 5725da248d2aa80cde98262b3690dadf3e837d6f..9b722f6c2b3dcda33a598c12a153b1416ddb6caf 100644
 --- a/sandbox/policy/linux/bpf_gpu_policy_linux.cc
 +++ b/sandbox/policy/linux/bpf_gpu_policy_linux.cc
 @@ -74,7 +74,7 @@ ResultExpr GpuProcessPolicy::EvaluateSyscall(int sysno) const {
@@ -2164,7 +2165,7 @@ index 5725da248d2aa..9b722f6c2b3dc 100644
  #endif
      case __NR_getdents64:
 diff --git a/sandbox/policy/linux/bpf_network_policy_linux.cc b/sandbox/policy/linux/bpf_network_policy_linux.cc
-index 9d300e7292354..4739116ab3779 100644
+index 9d300e7292354022fdf0c32b051e8ee1b5edc179..4739116ab3779c54ebad70b0526dda457bb963d0 100644
 --- a/sandbox/policy/linux/bpf_network_policy_linux.cc
 +++ b/sandbox/policy/linux/bpf_network_policy_linux.cc
 @@ -274,7 +274,7 @@ ResultExpr NetworkProcessPolicy::EvaluateSyscall(int sysno) const {
@@ -2177,7 +2178,7 @@ index 9d300e7292354..4739116ab3779 100644
  #endif
      case __NR_getdents64:
 diff --git a/third_party/simdutf/simdutf.h b/third_party/simdutf/simdutf.h
-index a7a27a6697988..5b421a32b1bbe 100644
+index a7a27a6697988672a8a8cd2d4650e1c8a1c334bb..5b421a32b1bbe8c80a8b5e27b336ed13d51046f3 100644
 --- a/third_party/simdutf/simdutf.h
 +++ b/third_party/simdutf/simdutf.h
 @@ -874,8 +874,8 @@ struct simdutf_riscv_hwprobe {
@@ -2192,7 +2193,7 @@ index a7a27a6697988..5b421a32b1bbe 100644
  
  namespace simdutf {
 diff --git a/ui/gl/features.gni b/ui/gl/features.gni
-index 7a788bdb7739c..bd1aadd7e1a8b 100644
+index 7a788bdb7739c5327a58081cdfb14db1f173470c..bd1aadd7e1a8b74db7b4e45bb4c2bd0676b1aff3 100644
 --- a/ui/gl/features.gni
 +++ b/ui/gl/features.gni
 @@ -28,5 +28,5 @@ declare_args() {

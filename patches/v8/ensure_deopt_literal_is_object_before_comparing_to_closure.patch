@@ -3,7 +3,7 @@ From: Darius Mercadier <dmercadier@chromium.org>
 Date: Wed, 28 Oct 2026 15:42:48 +0100
 Subject: Ensure deopt literal is object before comparing to closure
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

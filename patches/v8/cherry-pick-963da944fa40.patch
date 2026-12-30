@@ -3,7 +3,7 @@ From: Victor Gomes <victorgomes@chromium.org>
 Date: Mon, 2 Nov 2026 14:38:33 +0100
 Subject: [maglev] Do not unwrap lossy conversions in KNA
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 NodeInfo tracks a NodeType without tracking representation, even though

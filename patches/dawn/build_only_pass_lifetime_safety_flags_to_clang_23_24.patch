@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Tue, 24 Nov 2026 07:30:24 +0000
-Subject: [PATCH] build: only pass lifetime-safety flags to clang 23/24
+Subject: build: only pass lifetime-safety flags to clang 23/24
+
 
 diff --git a/src/utils/BUILD.gn b/src/utils/BUILD.gn
-index b9f0be693e..39dba634a2 100644
+index b9f0be693eea5aacdac6f7940642a29e0205c7a9..39dba634a25011b3f1a26345ed522be42d6f935f 100644
 --- a/src/utils/BUILD.gn
 +++ b/src/utils/BUILD.gn
 @@ -32,6 +32,7 @@

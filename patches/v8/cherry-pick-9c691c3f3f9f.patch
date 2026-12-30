@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Marja=20H=C3=B6ltt=C3=A4?= <marja@chromium.org>
+From: =?utf-8?q?Marja=20H=C3=B6ltt=C3=A4?= <marja@chromium.org>
 Date: Wed, 4 Nov 2026 08:15:07 +0100
 Subject: [maglev] Fix bailouts messing up non-escaping use counting
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Fixed: 577242082

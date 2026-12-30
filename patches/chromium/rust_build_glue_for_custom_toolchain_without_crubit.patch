@@ -1,14 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:22 +0000
-Subject: [PATCH 05/11] rust: build glue for a custom Rust toolchain without
- Crubit
+Subject: rust: build glue for a custom Rust toolchain without Crubit
 
 rust.gni gate for Crubit, filter unsupported clang arguments for bindgen and
 teach rustc_wrapper.py about -l: linker arguments. Corresponds to ABI 1.0
 patches 0015/0017.
+
 diff --git a/build/config/rust.gni b/build/config/rust.gni
-index 3b5db82dd161e..18ea927c799b3 100644
+index 3b5db82dd161e47b261450a216e168997eb0948c..18ea927c799b3e3972209380350ee7b62b7be724 100644
 --- a/build/config/rust.gni
 +++ b/build/config/rust.gni
 @@ -235,6 +235,8 @@ if (is_linux || is_chromeos) {
@@ -21,7 +21,7 @@ index 3b5db82dd161e..18ea927c799b3 100644
      # Best guess for other future platforms.
      rust_abi_target = current_cpu + "-unknown-linux-gnu"
 diff --git a/build/rust/gni_impl/filter_clang_args.py b/build/rust/gni_impl/filter_clang_args.py
-index ddbc35bcae478..caedb6d9de8f7 100644
+index ddbc35bcae47822b0e89ff59bd0008957ca04b09..caedb6d9de8f7e3dfc58b7d99e3ec36cafe56d6f 100644
 --- a/build/rust/gni_impl/filter_clang_args.py
 +++ b/build/rust/gni_impl/filter_clang_args.py
 @@ -27,6 +27,20 @@ def filter_clang_args(clangargs):
@@ -46,7 +46,7 @@ index ddbc35bcae478..caedb6d9de8f7 100644
          yield args[i]
        i += 1
 diff --git a/build/rust/gni_impl/rustc_wrapper.py b/build/rust/gni_impl/rustc_wrapper.py
-index 3b540b80cd6dc..2228fa6e60a3a 100755
+index 3b540b80cd6dc78c55dbed30017c763af0e78ed5..2228fa6e60a3a1ead15ff7ba0d9d8f6b37766c7f 100755
 --- a/build/rust/gni_impl/rustc_wrapper.py
 +++ b/build/rust/gni_impl/rustc_wrapper.py
 @@ -124,6 +124,14 @@ def remove_lib_suffix_from_extern_args(text):
@@ -74,7 +74,7 @@ index 3b540b80cd6dc..2228fa6e60a3a 100755
    rsp_args = _ExpandNestedRustStyleRspFiles(rsp_args)
    out_rsp = str(args.rsp) + ".rust"
 diff --git a/build/rust/tests/test_cpp_api_from_rust/BUILD.gn b/build/rust/tests/test_cpp_api_from_rust/BUILD.gn
-index 5152b13c018e9..0e77d4a33fa03 100644
+index 5152b13c018e959e901ebcb5b3b7e4f0673a53d3..0e77d4a33fa0316631e1f9dc2226635e80a7db5d 100644
 --- a/build/rust/tests/test_cpp_api_from_rust/BUILD.gn
 +++ b/build/rust/tests/test_cpp_api_from_rust/BUILD.gn
 @@ -2,9 +2,11 @@

@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Fri, 10 Apr 2026 09:45:30 +0000
-Subject: [PATCH] support LoongArch64 and mips64el
+Subject: support LoongArch64 and mips64el
+
 
 diff --git a/BUILD.gn b/BUILD.gn
-index 442d5f212f..544db548f4 100644
+index 442d5f212f856c377816ff9dd2a6216aa127d12a..544db548f497e8aad01aa43108edbb110ad1205a 100644
 --- a/BUILD.gn
 +++ b/BUILD.gn
 @@ -458,6 +458,14 @@ config("common_config") {
@@ -23,7 +24,7 @@ index 442d5f212f..544db548f4 100644
      defines += [ "WEBRTC_ARCH_ARM" ]
      if (arm_version >= 7) {
 diff --git a/rtc_base/platform_thread_types.cc b/rtc_base/platform_thread_types.cc
-index 20bf4afc44..614f20809b 100644
+index 20bf4afc44c82cfa659ee14666984f92f9c713ed..614f20809bc3aceaded27c8c347c69b6efd8691f 100644
 --- a/rtc_base/platform_thread_types.cc
 +++ b/rtc_base/platform_thread_types.cc
 @@ -16,7 +16,7 @@

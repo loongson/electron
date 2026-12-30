@@ -3,7 +3,7 @@ From: Leszek Swirski <leszeks@chromium.org>
 Date: Mon, 5 Oct 2026 14:17:37 +0200
 Subject: Only treat PREVIOUS_INDEX loads from InitialValue as non-aliasing
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 KnownNodeAspects caches context slot values in `loaded_context_slots_`

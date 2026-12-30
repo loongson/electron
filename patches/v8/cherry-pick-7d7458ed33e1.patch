@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Olivier=20Fl=C3=BCckiger?= <olivf@chromium.org>
+From: =?utf-8?q?Olivier=20Fl=C3=BCckiger?= <olivf@chromium.org>
 Date: Wed, 14 Oct 2026 15:36:45 +0000
 Subject: [intl] Bound BigInt and decimal string inputs to NumberFormat
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Reject overly large BigInts and decimal strings before passing them to

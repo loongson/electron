@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Fri, 25 Jul 2025 09:36:05 +0000
-Subject: [PATCH 2/3] skia fix loongarch64 build
+Subject: skia fix loongarch64 build
+
 
 diff --git a/src/core/SkCpu.cpp b/src/core/SkCpu.cpp
-index 07afa2d4e8..154008c4eb 100644
+index 07afa2d4e87008181e6a0e49c6de724f4306afa9..154008c4ebf588ffb34b5e8587c1736a34fed05a 100644
 --- a/src/core/SkCpu.cpp
 +++ b/src/core/SkCpu.cpp
 @@ -32,6 +32,7 @@

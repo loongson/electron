@@ -3,7 +3,7 @@ From: Kateryna Prokopenko <kprokopenko@google.com>
 Date: Tue, 3 Nov 2026 12:27:38 +0000
 Subject: [profiler] Relax AllocationNode name DCHECK for script functions
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 In SamplingHeapProfiler::FindOrAddChildNode, nodes with a valid

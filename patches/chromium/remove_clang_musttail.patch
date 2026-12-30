@@ -1,12 +1,13 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:23 +0000
-Subject: [PATCH 06/11] remove clang::musttail
+Subject: remove clang::musttail
 
 LLVM rejects musttail on LoongArch64 (failed tail call elimination), so
 disable the attribute. Corresponds to ABI 1.0 patch 0008.
+
 diff --git a/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h b/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h
-index 05ec5eb9e3f36..7043652902825 100644
+index 05ec5eb9e3f36043a22ddfa69827353908865f3f..7043652902825f62e2847506b9a2712f557520cc 100644
 --- a/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h
 +++ b/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h
 @@ -163,7 +163,7 @@
@@ -19,7 +20,7 @@ index 05ec5eb9e3f36..7043652902825 100644
  #else
  #define PA_MUSTTAIL
 diff --git a/base/compiler_specific.h b/base/compiler_specific.h
-index ac8063e2d1e32..27376fdb31c2e 100644
+index ac8063e2d1e32203cdcf3e0620e25383d7a218b9..27376fdb31c2ebe6dd49a16ba28e2d9fd543d72a 100644
 --- a/base/compiler_specific.h
 +++ b/base/compiler_specific.h
 @@ -198,7 +198,7 @@

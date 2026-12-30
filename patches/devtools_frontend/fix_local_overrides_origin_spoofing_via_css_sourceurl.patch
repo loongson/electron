@@ -3,7 +3,7 @@ From: Eric Leese <leese@chromium.org>
 Date: Thu, 1 Oct 2026 00:26:45 -0700
 Subject: Fix Local Overrides origin spoofing via CSS sourceURL
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Fixes two issues that allowed a page to spoof local override paths in

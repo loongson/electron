@@ -4,7 +4,7 @@ Date: Mon, 26 Oct 2026 16:38:49 -0700
 Subject: [M156] [MediaStream] Fix UAF in
  MediaStream(Audio|Video)Track::StopAndNotify
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

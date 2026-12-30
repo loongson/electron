@@ -1,15 +1,16 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 26 Nov 2026 09:46:21 +0000
-Subject: [PATCH 04/11] build: adapt compiler, linker and sanitizer flags for
- LoongArch64 ABI 2.0
+Subject: build: adapt compiler, linker and sanitizer flags for LoongArch64 ABI
+ 2.0
 
 Drop the LoongArch -mcmodel=large (ABI 2.0 does not need it and LLVM 21
 rejects it for some triples), gate the UBSan hardening and the newer clang
 warning flags so the ABI 2.0 toolchain accepts them. Corresponds to ABI 1.0
 patches 0011/0014/0015.
+
 diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
-index 4af0e71f164f7..4298766bd81a5 100644
+index 4af0e71f164f7fb43bf58967ec692959ed6b0312..4298766bd81a5f8945aa87a65844fe0d34e5c922 100644
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
 @@ -284,8 +284,8 @@ assert(is_bot ||
@@ -98,7 +99,7 @@ index 4af0e71f164f7..4298766bd81a5 100644
  }
  
 diff --git a/build/config/compiler_cpu_abi.gn b/build/config/compiler_cpu_abi.gn
-index ae62bab587e7d..621fc1827993b 100644
+index ae62bab587e7dd1727cc44550d9fad42a23cf3ce..621fc1827993b6a7677a1a0608a9f66067279590 100644
 --- a/build/config/compiler_cpu_abi.gn
 +++ b/build/config/compiler_cpu_abi.gn
 @@ -351,10 +351,6 @@ if ((is_posix && !is_apple) || is_fuchsia) {
@@ -113,7 +114,7 @@ index ae62bab587e7d..621fc1827993b 100644
      if (is_clang && current_os != "zos") {
        cpu_abi_cflags += [ "--target=s390x-unknown-linux-gnu" ]
 diff --git a/build/config/sanitizers/sanitizers.gni b/build/config/sanitizers/sanitizers.gni
-index f2001569785d1..fb6fbc2538203 100644
+index f2001569785d178db2cc0b83dbdd0710a0f8215f..fb6fbc25382039d1a1981c8fc8c1c1d3bc4518db 100644
 --- a/build/config/sanitizers/sanitizers.gni
 +++ b/build/config/sanitizers/sanitizers.gni
 @@ -532,11 +532,17 @@ template("ubsan_hardening") {
@@ -137,7 +138,7 @@ index f2001569785d1..fb6fbc2538203 100644
          # from evaluating true. Configs defined here are intended to
          # be usable even in release builds, i.e. as widely as possible.
 diff --git a/build/toolchain/toolchain.gni b/build/toolchain/toolchain.gni
-index d3bddf98dac49..7fcfb0c1e5a4d 100644
+index d3bddf98dac496f99c5858ad4e923a71cd6d4954..7fcfb0c1e5a4d01daf1ab3135eb41a44359dbf54 100644
 --- a/build/toolchain/toolchain.gni
 +++ b/build/toolchain/toolchain.gni
 @@ -45,7 +45,7 @@ declare_args() {

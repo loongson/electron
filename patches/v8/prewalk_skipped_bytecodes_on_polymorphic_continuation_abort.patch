@@ -3,7 +3,7 @@ From: Leszek Swirski <leszeks@chromium.org>
 Date: Thu, 22 Oct 2026 11:12:36 +0200
 Subject: Prewalk skipped bytecodes on polymorphic continuation abort
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 When a polymorphic property-load continuation aborts partway through

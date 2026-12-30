@@ -3,7 +3,7 @@ From: Markus Handell <handellm@webrtc.org>
 Date: Tue, 15 Sep 2026 17:36:25 +0200
 Subject: VideoFrameBuffer: introduce ToI420ForInspection
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Under pure-hardware-encoding conditions, corruption detection
