@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Fri, 25 Jul 2025 09:15:40 +0000
-Subject: [PATCH 07/16] remove clang::musttail
+Subject: remove clang::musttail
+
 
 diff --git a/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h b/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h
-index 05ec5eb9e3f36..7043652902825 100644
+index 05ec5eb9e3f36043a22ddfa69827353908865f3f..7043652902825f62e2847506b9a2712f557520cc 100644
 --- a/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h
 +++ b/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_base/compiler_specific.h
 @@ -163,7 +163,7 @@
@@ -17,7 +18,7 @@ index 05ec5eb9e3f36..7043652902825 100644
  #else
  #define PA_MUSTTAIL
 diff --git a/base/compiler_specific.h b/base/compiler_specific.h
-index 07ca0f252a833..a821f78b7e81b 100644
+index 07ca0f252a833a10e07bbec87591fad9cd95e21b..a821f78b7e81b006572f98a4518d707bd0e36f39 100644
 --- a/base/compiler_specific.h
 +++ b/base/compiler_specific.h
 @@ -198,7 +198,7 @@

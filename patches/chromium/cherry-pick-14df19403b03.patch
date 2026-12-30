@@ -3,7 +3,7 @@ From: Emmanuele Bassi <ebassi@igalia.com>
 Date: Fri, 18 Sep 2026 09:36:37 -0700
 Subject: Defer XMLDocumentParser::Finish() while inside ParseChunk
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 XMLDocumentParser buffers data that arrives while ParseChunk() is

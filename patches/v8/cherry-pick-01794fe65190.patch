@@ -1,9 +1,9 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Marja=20H=C3=B6ltt=C3=A4?= <marja@chromium.org>
+From: =?utf-8?q?Marja=20H=C3=B6ltt=C3=A4?= <marja@chromium.org>
 Date: Fri, 2 Oct 2026 15:11:18 +0200
 Subject: Fix DefineNamedOwnProperty to invalidate constness correctly
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 DefineNamedOwnProperty was used in object literals, spread object

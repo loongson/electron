@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Fri, 10 Apr 2026 09:39:24 +0000
-Subject: [PATCH 10/16] support mips64el build
+Subject: support mips64el build
+
 
 diff --git a/build/config/clang/BUILD.gn b/build/config/clang/BUILD.gn
-index c38670a24486e..4b2b84c753f4c 100644
+index c38670a24486e5be075a1f508ea671416b637c85..4b2b84c753f4c82220ec16a1b7bd95680e23fe0f 100644
 --- a/build/config/clang/BUILD.gn
 +++ b/build/config/clang/BUILD.gn
 @@ -198,6 +198,8 @@ template("clang_lib") {
@@ -26,7 +27,7 @@ index c38670a24486e..4b2b84c753f4c 100644
            assert(false)  # Unhandled cpu type
          }
 diff --git a/build/config/rust.gni b/build/config/rust.gni
-index 72565862a4d34..cb36ded884447 100644
+index 72565862a4d34b40a22be098276e891a4fbd3418..cb36ded884447adf51e3d8df588c6178b044da10 100644
 --- a/build/config/rust.gni
 +++ b/build/config/rust.gni
 @@ -247,6 +247,8 @@ if (is_linux || is_chromeos) {

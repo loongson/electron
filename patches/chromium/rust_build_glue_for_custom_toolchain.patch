@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Tue, 24 Nov 2026 02:05:18 +0000
-Subject: [PATCH 13/16] rust: Rust 1.99 compatibility fixes for LoongArch
+Subject: rust: Rust 1.99 compatibility fixes for LoongArch
+
 
 diff --git a/build/rust/gni_impl/filter_clang_args.py b/build/rust/gni_impl/filter_clang_args.py
-index ddbc35bcae478..caedb6d9de8f7 100644
+index ddbc35bcae47822b0e89ff59bd0008957ca04b09..caedb6d9de8f7e3dfc58b7d99e3ec36cafe56d6f 100644
 --- a/build/rust/gni_impl/filter_clang_args.py
 +++ b/build/rust/gni_impl/filter_clang_args.py
 @@ -27,6 +27,20 @@ def filter_clang_args(clangargs):
@@ -29,7 +30,7 @@ index ddbc35bcae478..caedb6d9de8f7 100644
          yield args[i]
        i += 1
 diff --git a/build/rust/gni_impl/rustc_wrapper.py b/build/rust/gni_impl/rustc_wrapper.py
-index f1f3276e61448..139ce1d9f8566 100755
+index f1f3276e61448daf13b4d67c204b55f92fbde4cf..139ce1d9f8566ea213ae1bc19d17a4a12f8e8fb4 100755
 --- a/build/rust/gni_impl/rustc_wrapper.py
 +++ b/build/rust/gni_impl/rustc_wrapper.py
 @@ -124,6 +124,14 @@ def remove_lib_suffix_from_extern_args(text):

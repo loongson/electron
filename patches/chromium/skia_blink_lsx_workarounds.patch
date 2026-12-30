@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Tue, 24 Nov 2026 02:05:19 +0000
-Subject: [PATCH 14/16] skia/blink: LoongArch LSX workarounds for LLVM 22
+Subject: skia/blink: LoongArch LSX workarounds for LLVM 22
+
 
 diff --git a/third_party/blink/renderer/platform/BUILD.gn b/third_party/blink/renderer/platform/BUILD.gn
-index 977ddc19b62f6..27e7a9ef009c9 100644
+index 977ddc19b62f618d85ffe50fbf5686e695033f89..27e7a9ef009c9642b710413085703d295e413522 100644
 --- a/third_party/blink/renderer/platform/BUILD.gn
 +++ b/third_party/blink/renderer/platform/BUILD.gn
 @@ -6,6 +6,7 @@ import("//base/trace_event/tracing.gni")
@@ -25,7 +26,7 @@ index 977ddc19b62f6..27e7a9ef009c9 100644
        "-mlsx",
        "-flax-vector-conversions=all",
 diff --git a/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h b/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h
-index 114f3c112e8d5..66f8f54e399bd 100644
+index 114f3c112e8d597ce1a026172e80c1dcc2e3e1bd..66f8f54e399bd94d8589c1dda4a73eb0b3c1906a 100644
 --- a/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h
 +++ b/third_party/blink/renderer/platform/graphics/cpu/loongarch64/webgl_image_conversion_lsx.h
 @@ -7,7 +7,7 @@
@@ -46,7 +47,7 @@ index 114f3c112e8d5..66f8f54e399bd 100644
  
  #endif  // THIRD_PARTY_BLINK_RENDERER_PLATFORM_GRAPHICS_CPU_LOONGARCH64_WEBGL_IMAGE_CONVERSION_LSX_H_
 diff --git a/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc b/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc
-index cd4a96cf772b3..a66e4b388e6ad 100644
+index cd4a96cf772b35510f458af241219539caced873..a66e4b388e6ad5629caad47d69588da9590dba63 100644
 --- a/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc
 +++ b/third_party/blink/renderer/platform/graphics/gpu/webgl_image_conversion.cc
 @@ -915,7 +915,7 @@ void Unpack<WebGLImageConversion::kDataFormatBGRA8, uint8_t, uint8_t>(

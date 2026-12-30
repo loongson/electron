@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Tue, 3 Nov 2026 09:13:56 +0000
-Subject: [PATCH 3/3] LoongArch: do not call Lasx init when LSX is disabled
+Subject: LoongArch: do not call Lasx init when LSX is disabled
+
 
 diff --git a/src/core/SkBitmapProcState_opts.cpp b/src/core/SkBitmapProcState_opts.cpp
-index 58cbdda37b..15f97a5910 100644
+index 58cbdda37bc4eef1c1a8d36d7865c8edde2645e4..15f97a591009a8266c45619ab0b019e5f0c90fc5 100644
 --- a/src/core/SkBitmapProcState_opts.cpp
 +++ b/src/core/SkBitmapProcState_opts.cpp
 @@ -32,7 +32,7 @@ namespace SkOpts {
@@ -17,7 +18,7 @@ index 58cbdda37b..15f97a5910 100644
          #endif
      #endif
 diff --git a/src/core/SkBlitRow_opts.cpp b/src/core/SkBlitRow_opts.cpp
-index da48a55d0c..055d9cc4d8 100644
+index da48a55d0ccd3f24462125ff7aea26915eefebcf..055d9cc4d85c1f575e0debc6b35f84b756dca7c9 100644
 --- a/src/core/SkBlitRow_opts.cpp
 +++ b/src/core/SkBlitRow_opts.cpp
 @@ -32,7 +32,7 @@ namespace SkOpts {
@@ -30,7 +31,7 @@ index da48a55d0c..055d9cc4d8 100644
          #endif
      #endif
 diff --git a/src/core/SkOpts.cpp b/src/core/SkOpts.cpp
-index adfbdc30f0..08be087d62 100644
+index adfbdc30f07437c90ffb77abe043377f779e1870..08be087d6293898d195d24e1d5c5ed2ef53b50c4 100644
 --- a/src/core/SkOpts.cpp
 +++ b/src/core/SkOpts.cpp
 @@ -64,7 +64,7 @@ namespace SkOpts {
@@ -43,7 +44,7 @@ index adfbdc30f0..08be087d62 100644
          #endif
      #endif
 diff --git a/src/core/SkSwizzler_opts.cpp b/src/core/SkSwizzler_opts.cpp
-index 6d37af434f..9efb8299ea 100644
+index 6d37af434f823604da2f294014d5ddbef053f789..9efb8299ea9da6a63dd0737307345f938d281287 100644
 --- a/src/core/SkSwizzler_opts.cpp
 +++ b/src/core/SkSwizzler_opts.cpp
 @@ -47,7 +47,7 @@ namespace SkOpts {

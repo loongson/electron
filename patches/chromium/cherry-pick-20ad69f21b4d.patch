@@ -1,5 +1,5 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Fran=C3=A7ois=20Doray?= <fdoray@chromium.org>
+From: =?utf-8?q?Fran=C3=A7ois=20Doray?= <fdoray@chromium.org>
 Date: Thu, 8 Oct 2026 00:04:53 -0700
 Subject: Fix use-after-free in FileSystemAccessLockManager
 

@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mingtao Zhou <zhoumingtao@loongson.cn>
 Date: Thu, 10 Aug 2023 02:46:30 +0000
-Subject: [PATCH 03/16] chromium add support for mips64el
+Subject: chromium add support for mips64el
+
 
 diff --git a/base/allocator/partition_allocator/src/partition_alloc/page_allocator_constants.h b/base/allocator/partition_allocator/src/partition_alloc/page_allocator_constants.h
-index 96ecd22df1319..80a99414a3af8 100644
+index 96ecd22df13199c334d0305f7f39c1abe4b75afa..80a99414a3af89cdfe7f7449abd1b5e588d66abe 100644
 --- a/base/allocator/partition_allocator/src/partition_alloc/page_allocator_constants.h
 +++ b/base/allocator/partition_allocator/src/partition_alloc/page_allocator_constants.h
 @@ -28,7 +28,8 @@
@@ -36,7 +37,7 @@ index 96ecd22df1319..80a99414a3af8 100644
  #elif PA_BUILDFLAG(IS_APPLE) && PA_BUILDFLAG(PA_ARCH_CPU_64_BITS)
    return static_cast<size_t>(vm_page_shift);
 diff --git a/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_constants.h b/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_constants.h
-index 3aa85a948b6ce..a8f8c54a33ae7 100644
+index 3aa85a948b6cef0f47ab24ae729f5ca7def815ff..a8f8c54a33ae723e23efbd7f4f151cf7c1aff044 100644
 --- a/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_constants.h
 +++ b/base/allocator/partition_allocator/src/partition_alloc/partition_alloc_constants.h
 @@ -117,7 +117,7 @@ PA_ALWAYS_INLINE PAGE_ALLOCATOR_CONSTANTS_DECLARE_CONSTEXPR size_t
@@ -49,7 +50,7 @@ index 3aa85a948b6ce..a8f8c54a33ae7 100644
  PartitionPageShift() {
    return 16;  // 64 KiB
 diff --git a/build/config/sysroot.gni b/build/config/sysroot.gni
-index e7aaa18479d47..a9dc07b609e63 100644
+index e7aaa18479d47958d6407f4d22bbe7ea939e1f92..a9dc07b609e631049ee6d366d73ec5fdeed103a6 100644
 --- a/build/config/sysroot.gni
 +++ b/build/config/sysroot.gni
 @@ -46,6 +46,8 @@ if (sysroot == "") {
@@ -62,7 +63,7 @@ index e7aaa18479d47..a9dc07b609e63 100644
        assert(false, "No linux sysroot for cpu: $target_cpu")
      }
 diff --git a/build/linux/sysroot_scripts/install-sysroot.py b/build/linux/sysroot_scripts/install-sysroot.py
-index 31589722c664d..5261cadca899a 100755
+index 31589722c664daa67d7d73db2c6e87cd0cfd2bca..5261cadca899acf5d44c21a8ec7a370e7624e446 100755
 --- a/build/linux/sysroot_scripts/install-sysroot.py
 +++ b/build/linux/sysroot_scripts/install-sysroot.py
 @@ -37,7 +37,7 @@ SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -91,7 +92,7 @@ index 31589722c664d..5261cadca899a 100755
  
  DEFAULT_SYSROOTS_PATH = os.path.join(os.path.relpath(SCRIPT_DIR, SRC_DIR),
 diff --git a/third_party/crashpad/crashpad/util/net/http_transport_libcurl.cc b/third_party/crashpad/crashpad/util/net/http_transport_libcurl.cc
-index df63a77296d04..f688ba0c9e5fc 100644
+index df63a77296d045975884c132a9657e9c1d57d4d2..f688ba0c9e5fc916125d56ab2fd0298929224f2f 100644
 --- a/third_party/crashpad/crashpad/util/net/http_transport_libcurl.cc
 +++ b/third_party/crashpad/crashpad/util/net/http_transport_libcurl.cc
 @@ -239,6 +239,8 @@ std::string UserAgent() {
@@ -104,7 +105,7 @@ index df63a77296d04..f688ba0c9e5fc 100644
  #error Port
  #endif
 diff --git a/third_party/libaom/BUILD.gn b/third_party/libaom/BUILD.gn
-index d8dbb5b38859f..78fd5b79bf65d 100644
+index d8dbb5b38859fd854f4c371309ad041516244f17..78fd5b79bf65d054c926c97c5d6ed667e524b6c7 100644
 --- a/third_party/libaom/BUILD.gn
 +++ b/third_party/libaom/BUILD.gn
 @@ -31,6 +31,8 @@ if (current_cpu == "x86") {

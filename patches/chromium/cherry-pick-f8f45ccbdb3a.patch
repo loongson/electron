@@ -4,7 +4,7 @@ Date: Mon, 5 Oct 2026 03:58:54 -0700
 Subject: [M150-LTS][Media] Use HeapVector<Member<TextTrackCue>> for active
  cues
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 CueTimeline::currently_active_cues_ previously used a WTF::Vector of

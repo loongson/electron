@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 24 Dec 2026 02:30:37 +0000
-Subject: [PATCH] sandbox: allow AT_EMPTY_PATH statx on LoongArch64
+Subject: sandbox: allow AT_EMPTY_PATH statx on LoongArch64
 
 LoongArch64 glibc implements fstat() with statx() and has no fallback to
 the legacy fstat/fstatat syscalls when statx() returns ENOSYS. The renderer
@@ -12,8 +12,9 @@ base::File::GetInfo()/MemoryMappedFile used by the font data service).
 Allow the AT_EMPTY_PATH + STATX_BASIC_STATS form on LoongArch64 (equivalent
 to fstat() on an fd, which the policy already allows via __NR_fstat), while
 keeping path-based statx denied.
+
 diff --git a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
-index 588311279ae67..6cc8eebff16e4 100644
+index 588311279ae677b94ac1a8736dea618747f6822f..6cc8eebff16e4596e3963acbd260d3d58d2f7ebd 100644
 --- a/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
 +++ b/sandbox/linux/seccomp-bpf-helpers/baseline_policy.cc
 @@ -320,9 +320,22 @@ ResultExpr EvaluateSyscallImpl(int fs_denied_errno,

@@ -1,11 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Tue, 3 Nov 2026 02:44:05 +0000
-Subject: [PATCH 4/4] loong64: regenerate ffmpeg config from current riscv64
- config
+Subject: loong64: regenerate ffmpeg config from current riscv64 config
+
 
 diff --git a/chromium/config/Chrome/linux/loong64/config.h b/chromium/config/Chrome/linux/loong64/config.h
-index 9f86da28ff..406a871664 100644
+index 9f86da28ffa595a228e0534cdb22a768f0ebaaa3..406a87166490c507b2e9fc1c1565b980da609dee 100644
 --- a/chromium/config/Chrome/linux/loong64/config.h
 +++ b/chromium/config/Chrome/linux/loong64/config.h
 @@ -1,26 +1,20 @@
@@ -570,7 +570,7 @@ index 9f86da28ff..406a871664 100644
  #define CONFIG_WMA_FREQS 0
  #define CONFIG_WMV2DSP 0
 diff --git a/chromium/config/Chrome/linux/loong64/config_components.h b/chromium/config/Chrome/linux/loong64/config_components.h
-index 78ba358a27..ec99d9ce0c 100644
+index 78ba358a2718ac4bf6e7171cf036b27fff68d909..ec99d9ce0c74e00a4a2eb289ccda25b4d231f05c 100644
 --- a/chromium/config/Chrome/linux/loong64/config_components.h
 +++ b/chromium/config/Chrome/linux/loong64/config_components.h
 @@ -2,15 +2,20 @@

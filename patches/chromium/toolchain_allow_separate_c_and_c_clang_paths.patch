@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Tue, 24 Nov 2026 02:05:16 +0000
-Subject: [PATCH 11/16] toolchain: allow separate C and C++ clang paths
+Subject: toolchain: allow separate C and C++ clang paths
+
 
 diff --git a/build/config/clang/clang.gni b/build/config/clang/clang.gni
-index 48311fbb59664..1b6d219186b00 100644
+index 48311fbb596645fc9fc0544ad0055beac763683e..1b6d219186b00e3fe6b4dc713311bd239adc321a 100644
 --- a/build/config/clang/clang.gni
 +++ b/build/config/clang/clang.gni
 @@ -80,6 +80,13 @@ declare_args() {

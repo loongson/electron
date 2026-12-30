@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Fri, 10 Apr 2026 09:37:51 +0000
-Subject: [PATCH 09/16] Fix LoongArch64 build
+Subject: Fix LoongArch64 build
+
 
 diff --git a/build/config/compiler/BUILD.gn b/build/config/compiler/BUILD.gn
-index 537694da1276f..c7864f525e93d 100644
+index 537694da1276fdc1ab5646468d7b68540b98ee0f..c7864f525e93dbdce62e0d3977e2d9f2202670ea 100644
 --- a/build/config/compiler/BUILD.gn
 +++ b/build/config/compiler/BUILD.gn
 @@ -284,8 +284,8 @@ assert(is_bot ||
@@ -103,7 +104,7 @@ index 537694da1276f..c7864f525e93d 100644
  }
  
 diff --git a/build/toolchain/gcc_toolchain.gni b/build/toolchain/gcc_toolchain.gni
-index 1f434d4ead440..54ba1c18337b2 100644
+index 1f434d4ead440b5fe6e568b75ba03e1598a12241..54ba1c18337b258a386fb6a17e9311cbb9a595ac 100644
 --- a/build/toolchain/gcc_toolchain.gni
 +++ b/build/toolchain/gcc_toolchain.gni
 @@ -443,9 +443,13 @@ template("single_gcc_toolchain") {
@@ -152,7 +153,7 @@ index 1f434d4ead440..54ba1c18337b2 100644
      readelf = "${prefix}/llvm-readelf"
      ar = "${prefix}/llvm-ar"
 diff --git a/build/toolchain/toolchain.gni b/build/toolchain/toolchain.gni
-index 17d08eb0fa66e..52cc0b5466557 100644
+index 17d08eb0fa66ec3798e9ebe09a56d79c23ba74c2..52cc0b546655725ee461bf34720e3d8676f7426c 100644
 --- a/build/toolchain/toolchain.gni
 +++ b/build/toolchain/toolchain.gni
 @@ -41,7 +41,7 @@ declare_args() {
@@ -165,7 +166,7 @@ index 17d08eb0fa66e..52cc0b5466557 100644
  
  # Extension for shared library files (including leading dot).
 diff --git a/pdf/pdfium/pdfium_api_wrappers.cc b/pdf/pdfium/pdfium_api_wrappers.cc
-index 2ac530f59e42e..52884b2991b76 100644
+index 2ac530f59e42ebd7d5bcdd7beb9bb05c50d0e83c..52884b2991b764b0ad49c8b0123ae84cabc845bb 100644
 --- a/pdf/pdfium/pdfium_api_wrappers.cc
 +++ b/pdf/pdfium/pdfium_api_wrappers.cc
 @@ -190,7 +190,7 @@ std::u16string GetPageObjectMarkName(FPDF_PAGEOBJECTMARK mark) {
@@ -178,7 +179,7 @@ index 2ac530f59e42e..52884b2991b76 100644
    unsigned long actual_buflen_bytes = 0;  // NOLINT(runtime/int)
    bool result =
 diff --git a/third_party/simdutf/simdutf.h b/third_party/simdutf/simdutf.h
-index a7a27a6697988..5b421a32b1bbe 100644
+index a7a27a6697988672a8a8cd2d4650e1c8a1c334bb..5b421a32b1bbe8c80a8b5e27b336ed13d51046f3 100644
 --- a/third_party/simdutf/simdutf.h
 +++ b/third_party/simdutf/simdutf.h
 @@ -874,8 +874,8 @@ struct simdutf_riscv_hwprobe {

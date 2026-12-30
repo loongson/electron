@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Thu, 17 Jul 2025 12:12:53 +0000
-Subject: [PATCH 06/16] Revert "[ATK] Fix deadlock when dynamically loading ATK
+Subject: Revert "[ATK] Fix deadlock when dynamically loading ATK
+
 
 diff --git a/content/browser/accessibility/accessibility_auralinux_browsertest.cc b/content/browser/accessibility/accessibility_auralinux_browsertest.cc
-index bd0040ddde66c..5a327c2933ef0 100644
+index bd0040ddde66cf2d80b55e3755e7ae92fb2b5958..5a327c2933ef0fda8c3bc26b85406e894cdcfd2f 100644
 --- a/content/browser/accessibility/accessibility_auralinux_browsertest.cc
 +++ b/content/browser/accessibility/accessibility_auralinux_browsertest.cc
 @@ -3,6 +3,7 @@
@@ -385,7 +386,7 @@ index bd0040ddde66c..5a327c2933ef0 100644
  #if BUILDFLAG(IS_LINUX) || BUILDFLAG(IS_CHROMEOS)
  // Flaky on crbug.com/1026149
 diff --git a/ui/accessibility/platform/ax_platform_node_auralinux.cc b/ui/accessibility/platform/ax_platform_node_auralinux.cc
-index 60c21048e4b9a..84424a4237653 100644
+index 60c21048e4b9ad80c138ca905bd1cff9ed73248f..84424a4237653b96f21c7db90d27083564dd3f17 100644
 --- a/ui/accessibility/platform/ax_platform_node_auralinux.cc
 +++ b/ui/accessibility/platform/ax_platform_node_auralinux.cc
 @@ -4,6 +4,7 @@
@@ -922,7 +923,7 @@ index 60c21048e4b9a..84424a4237653 100644
      default:
        return point;
 diff --git a/ui/accessibility/platform/ax_platform_node_auralinux.h b/ui/accessibility/platform/ax_platform_node_auralinux.h
-index 4b6252acc6c95..f6485e1bafeab 100644
+index 4b6252acc6c95d07193c241d5163c9ca1a63da05..f6485e1bafeabc15a51d4febf7537eac9f8292cb 100644
 --- a/ui/accessibility/platform/ax_platform_node_auralinux.h
 +++ b/ui/accessibility/platform/ax_platform_node_auralinux.h
 @@ -64,6 +64,31 @@ struct FindInPageResultInfo {
@@ -958,7 +959,7 @@ index 4b6252acc6c95..f6485e1bafeab 100644
  // interfaces that an AXPlatformNodeAuraLinux's ATKObject implements.
  class ImplementedAtkInterfaces {
 diff --git a/ui/accessibility/platform/ax_platform_node_auralinux_unittest.cc b/ui/accessibility/platform/ax_platform_node_auralinux_unittest.cc
-index 8bfcb4b822123..958c20afbe193 100644
+index 8bfcb4b8221236b647d4007db0917adae04f7df0..958c20afbe1936366a00dcce9e2275d815d417d7 100644
 --- a/ui/accessibility/platform/ax_platform_node_auralinux_unittest.cc
 +++ b/ui/accessibility/platform/ax_platform_node_auralinux_unittest.cc
 @@ -5,6 +5,7 @@
@@ -1035,7 +1036,7 @@ index 8bfcb4b822123..958c20afbe193 100644
                              &height, ATK_XY_SCREEN);
    EXPECT_EQ(0, x_left);
 diff --git a/ui/accessibility/platform/inspect/ax_tree_formatter_auralinux.cc b/ui/accessibility/platform/inspect/ax_tree_formatter_auralinux.cc
-index 9da82da63b897..f398796fe089b 100644
+index 9da82da63b897dc8e02cd53591e069a79116f698..f398796fe089bb24f9c5c0c1dba194dd70d4e9f3 100644
 --- a/ui/accessibility/platform/inspect/ax_tree_formatter_auralinux.cc
 +++ b/ui/accessibility/platform/inspect/ax_tree_formatter_auralinux.cc
 @@ -481,18 +481,34 @@ void AXTreeFormatterAuraLinux::AddTableCellProperties(

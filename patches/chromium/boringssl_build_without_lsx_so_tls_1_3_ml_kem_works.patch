@@ -1,13 +1,14 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Fri, 27 Nov 2026 05:51:19 +0000
-Subject: [PATCH 16/16] boringssl: build without LSX so TLS 1.3 ML-KEM works
+Subject: boringssl: build without LSX so TLS 1.3 ML-KEM works
 
 LLVM miscompiles BoringSSL ML-KEM with LSX auto-vectorisation enabled; the
 X25519MLKEM768 key share is then rejected by servers. BoringSSL has no
 LoongArch assembly, so build it with -mno-lsx.
+
 diff --git a/net/socket/ssl_client_socket_impl.cc b/net/socket/ssl_client_socket_impl.cc
-index b3d4cb912fb44..d96263814605a 100644
+index b3d4cb912fb446a1a568f5fb75a26858d4136dcc..d96263814605a2654ac6a818bcc73286641ee6a0 100644
 --- a/net/socket/ssl_client_socket_impl.cc
 +++ b/net/socket/ssl_client_socket_impl.cc
 @@ -204,7 +204,7 @@ class SSLClientSocketImpl::SSLContext {
@@ -20,7 +21,7 @@ index b3d4cb912fb44..d96263814605a 100644
      // Deduplicate all certificates minted from the SSL_CTX in memory.
      SSL_CTX_set0_buffer_pool(ssl_ctx_.get(), x509_util::GetBufferPool());
 diff --git a/third_party/boringssl/BUILD.gn b/third_party/boringssl/BUILD.gn
-index 25be8463ba342..a460cd2d81235 100644
+index 25be8463ba34227e269ce40d38cd0105b8aef5b3..a460cd2d8123538ea52b6b1bc3a0316ae537dee9 100644
 --- a/third_party/boringssl/BUILD.gn
 +++ b/third_party/boringssl/BUILD.gn
 @@ -180,6 +180,12 @@ component("boringssl") {

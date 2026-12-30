@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mingtao Zhou <zhoumingtao@loongson.cn>
 Date: Fri, 6 May 2022 08:58:33 +0000
-Subject: [PATCH 02/16] Chromium build configuration adds loongarch64 support
+Subject: Chromium build configuration adds loongarch64 support
+
 
 diff --git a/build/config/compiler_cpu_abi.gn b/build/config/compiler_cpu_abi.gn
-index ae62bab587e7d..621fc1827993b 100644
+index ae62bab587e7dd1727cc44550d9fad42a23cf3ce..621fc1827993b6a7677a1a0608a9f66067279590 100644
 --- a/build/config/compiler_cpu_abi.gn
 +++ b/build/config/compiler_cpu_abi.gn
 @@ -351,10 +351,6 @@ if ((is_posix && !is_apple) || is_fuchsia) {
@@ -19,7 +20,7 @@ index ae62bab587e7d..621fc1827993b 100644
      if (is_clang && current_os != "zos") {
        cpu_abi_cflags += [ "--target=s390x-unknown-linux-gnu" ]
 diff --git a/build/linux/sysroot_scripts/sysroots.json b/build/linux/sysroot_scripts/sysroots.json
-index 06d88056a640a..bc9cbc1444562 100644
+index 06d88056a640acc6c0bef47dc70fe8cff78805c8..bc9cbc144456267b646bc811d7dd1d41ff8423f4 100644
 --- a/build/linux/sysroot_scripts/sysroots.json
 +++ b/build/linux/sysroot_scripts/sysroots.json
 @@ -35,6 +35,12 @@
@@ -36,7 +37,7 @@ index 06d88056a640a..bc9cbc1444562 100644
          "Sha256Sum": "8b37b8eefac38284c327146c05fa315b392c90a559888790a12b05a28fbcee40",
          "SysrootDir": "debian_bullseye_ppc64el-sysroot",
 diff --git a/third_party/breakpad/BUILD.gn b/third_party/breakpad/BUILD.gn
-index 3dbe8e3301674..26639c0b4ab60 100644
+index 3dbe8e33016741a08ee1f99d795e760512eb9c08..26639c0b4ab6069cc2e04f58e1c99530ef1922a4 100644
 --- a/third_party/breakpad/BUILD.gn
 +++ b/third_party/breakpad/BUILD.gn
 @@ -247,6 +247,8 @@ if (!is_win) {
@@ -49,7 +50,7 @@ index 3dbe8e3301674..26639c0b4ab60 100644
          "breakpad/src/processor/stackwalker_mips.h",
          "breakpad/src/processor/stackwalker_ppc.cc",
 diff --git a/third_party/dav1d/config/linux-noasm/generic/config.h b/third_party/dav1d/config/linux-noasm/generic/config.h
-index 354b0e47ab54f..7fe7e1590645f 100644
+index 354b0e47ab54f8d7293fdaf54944eb5b97106b65..7fe7e1590645faa3144fca6792d6139e175366c7 100644
 --- a/third_party/dav1d/config/linux-noasm/generic/config.h
 +++ b/third_party/dav1d/config/linux-noasm/generic/config.h
 @@ -5,6 +5,8 @@

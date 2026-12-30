@@ -3,7 +3,7 @@ From: Alex Rudenko <alexrudenko@chromium.org>
 Date: Thu, 27 Aug 2026 04:29:05 -0700
 Subject: Disable overlay tools correctly
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Fixed: 553130481

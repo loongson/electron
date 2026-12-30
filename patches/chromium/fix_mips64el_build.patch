@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Wed, 24 Jul 2024 06:26:10 +0000
-Subject: [PATCH 05/16] fix mips64el build
+Subject: fix mips64el build
+
 
 diff --git a/base/allocator/partition_allocator/partition_alloc.gni b/base/allocator/partition_allocator/partition_alloc.gni
-index 227334406f37b..c54f961394596 100644
+index 227334406f37bd8cff4a979ad402dfda30a46c10..c54f96139459610b1ca7fa8e7d0f92a7cf85e307 100644
 --- a/base/allocator/partition_allocator/partition_alloc.gni
 +++ b/base/allocator/partition_allocator/partition_alloc.gni
 @@ -88,7 +88,8 @@ is_clang_or_gcc = is_clang || !is_win
@@ -18,7 +19,7 @@ index 227334406f37b..c54f961394596 100644
    has_64_bit_pointers = true
  } else if (current_cpu == "x86" || current_cpu == "arm" ||
 diff --git a/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.cc b/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.cc
-index 677afdaa77362..173575487b10f 100644
+index 677afdaa77362bb0ea83ad5c4fa82dd5dc27da46..173575487b10f759c99682cf026122c399dc1690 100644
 --- a/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.cc
 +++ b/third_party/crashpad/crashpad/snapshot/linux/exception_snapshot_linux.cc
 @@ -15,6 +15,7 @@

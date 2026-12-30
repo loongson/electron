@@ -3,7 +3,7 @@ From: Stefan Zager <szager@chromium.org>
 Date: Tue, 6 Oct 2026 09:11:05 -0700
 Subject: Fix stale iterators during svg resource cycle check
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Fixed: 569038297

@@ -4,7 +4,7 @@ Date: Thu, 1 Oct 2026 06:47:49 +0000
 Subject: [M150-LTS] Harden payload capacity and reduction checks in RTP
  packetizers
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Original change's description:

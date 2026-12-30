@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Tue, 31 Dec 2024 06:02:15 +0000
-Subject: [PATCH 04/16] fix some unsupported macro definitions in drm
+Subject: fix some unsupported macro definitions in drm
+
 
 diff --git a/ui/gfx/linux/drm_util_linux.cc b/ui/gfx/linux/drm_util_linux.cc
-index 65740023d436e..1edd0c16bc531 100644
+index 65740023d436e6fb0059a309490fbb60bb10b3fa..1edd0c16bc53156bc54cdfe5cb9ce8aaeffd8c58 100644
 --- a/ui/gfx/linux/drm_util_linux.cc
 +++ b/ui/gfx/linux/drm_util_linux.cc
 @@ -55,18 +55,22 @@ int GetFourCCFormatFromSharedImageFormat(const viz::SharedImageFormat& format) {

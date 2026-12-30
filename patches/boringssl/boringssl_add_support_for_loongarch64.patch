@@ -1,14 +1,12 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mingtao Zhou <zhoumingtao@loongson.cn>
 Date: Mon, 26 Feb 2024 08:24:38 +0000
-Subject: [PATCH] boringssl add support for loongarch64
+Subject: boringssl add support for loongarch64
 
 add loongarch64 build configuration
 
-Patch-Dir: src/electron/patches/boringssl
-Patch-Filename: boringssl_add_support_for_loongarch64.patch
 diff --git a/include/openssl/target.h b/include/openssl/target.h
-index 2c03389c4..6464164d0 100644
+index 2c03389c4880a303de1ccab54d3ab3f569fa5484..6464164d00b3eca09ba07c7b3761b77074c270b2 100644
 --- a/include/openssl/target.h
 +++ b/include/openssl/target.h
 @@ -56,6 +56,9 @@

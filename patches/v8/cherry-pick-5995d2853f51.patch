@@ -3,7 +3,7 @@ From: Omer Katz <omerkatz@chromium.org>
 Date: Wed, 30 Sep 2026 17:31:34 +0200
 Subject: [M150-LTS][heap] Fix GetHash for JSWeakRef weak handling in Scavenger
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 For JSReceiver objects, we get the hash through a properties object.

@@ -1,10 +1,10 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
-From: =?UTF-8?q?Simon=20Z=C3=BCnd?= <szuend@chromium.org>
+From: =?utf-8?q?Simon=20Z=C3=BCnd?= <szuend@chromium.org>
 Date: Tue, 6 Oct 2026 05:26:19 +0000
 Subject: [parser] Restore parse restriction when reparsing Function
  constructor top-level
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
 Move the Script::CompilationKind::kFunctionConstructor check into

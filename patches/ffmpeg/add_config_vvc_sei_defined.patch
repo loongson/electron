@@ -1,10 +1,11 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: zhoumingtao <zhoumingtao@loongson.cn>
 Date: Fri, 10 Apr 2026 09:43:19 +0000
-Subject: [PATCH 3/4] add CONFIG_VVC_SEI defined
+Subject: add CONFIG_VVC_SEI defined
+
 
 diff --git a/chromium/config/Chrome/linux/loong64/config.h b/chromium/config/Chrome/linux/loong64/config.h
-index 3fb442dbb8..9f86da28ff 100644
+index 3fb442dbb89158197ec28c24ff27903d1c19e7cd..9f86da28ffa595a228e0534cdb22a768f0ebaaa3 100644
 --- a/chromium/config/Chrome/linux/loong64/config.h
 +++ b/chromium/config/Chrome/linux/loong64/config.h
 @@ -767,6 +767,7 @@
@@ -16,7 +17,7 @@ index 3fb442dbb8..9f86da28ff 100644
  #define CONFIG_WMV2DSP 0
  #endif /* FFMPEG_CONFIG_H */
 diff --git a/chromium/config/Chrome/linux/mips64el/config.h b/chromium/config/Chrome/linux/mips64el/config.h
-index 8a6457e75c..a67506a516 100644
+index 8a6457e75cf45c57bfd46ace8ab3d493b4316776..a67506a516f4e5833bc4361a427462d4e41c21a3 100644
 --- a/chromium/config/Chrome/linux/mips64el/config.h
 +++ b/chromium/config/Chrome/linux/mips64el/config.h
 @@ -767,6 +767,7 @@
